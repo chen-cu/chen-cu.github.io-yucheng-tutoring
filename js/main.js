@@ -3,23 +3,96 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   手機版右下角浮動泡泡按鈕:捲動到最終 CTA(表單)區塊時自動隱藏,避免重複
+   表單來源歸因:依網址 UTM 對應並存於 sessionStorage,改寫預約表單來源參數
+   -------------------------------------------------------------------------- */
+(function syncLeadSource() {
+  var STORAGE_KEY = "yc_lead_source";
+  var ENTRY_KEY = "entry.1670616827";
+
+  function mapLeadSource(source, campaign) {
+    if (campaign === "a1" || campaign === "a2") return "家教社團";
+    if (campaign === "c_level") return "地區社團";
+    if (source === "facebook" && campaign === "page") return "Facebook 主頁";
+    if (source === "instagram") return "其他";
+    return null;
+  }
+
+  var leadSource = null;
+
+  if ("URLSearchParams" in window) {
+    var params = new URLSearchParams(location.search);
+    var source = (params.get("utm_source") || "").trim().toLowerCase();
+    var campaign = (params.get("utm_campaign") || "").trim().toLowerCase();
+    var mapped = mapLeadSource(source, campaign);
+    if (mapped) {
+      leadSource = mapped;
+      try {
+        sessionStorage.setItem(STORAGE_KEY, mapped);
+      } catch (e) {}
+    }
+  }
+
+  if (!leadSource) {
+    try {
+      leadSource = sessionStorage.getItem(STORAGE_KEY);
+    } catch (e) {}
+  }
+
+  if (!leadSource) return;
+
+  var links = document.querySelectorAll('a[href*="docs.google.com/forms"]');
+  Array.prototype.forEach.call(links, function (a) {
+    try {
+      var url = new URL(a.href);
+      if (!url.searchParams.has(ENTRY_KEY)) return;
+      url.searchParams.set(ENTRY_KEY, leadSource);
+      a.href = url.toString();
+    } catch (e) {}
+  });
+})();
+
+/* --------------------------------------------------------------------------
+   手機版底部浮動按鈕列:捲過 #hero 前隱藏,捲動到 #contact 時也隱藏
    -------------------------------------------------------------------------- */
 (function mobileCtaVisibility() {
   var bar = document.getElementById("mobile-cta");
+  var hero = document.getElementById("hero");
   var contact = document.getElementById("contact");
-  if (!bar || !contact || !("IntersectionObserver" in window)) return;
+  if (!bar || (!hero && !contact) || !("IntersectionObserver" in window)) return;
 
-  var observer = new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (entry) {
-        bar.classList.toggle("is-hidden", entry.isIntersecting);
-      });
-    },
-    { threshold: 0.1 }
-  );
+  var inHero = Boolean(hero);
+  var inContact = false;
 
-  observer.observe(contact);
+  function update() {
+    bar.classList.toggle("is-hidden", inHero || inContact);
+  }
+
+  if (hero) {
+    update();
+    var heroObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          inHero = entry.isIntersecting;
+          update();
+        });
+      },
+      { threshold: 0 }
+    );
+    heroObserver.observe(hero);
+  }
+
+  if (contact) {
+    var contactObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          inContact = entry.isIntersecting;
+          update();
+        });
+      },
+      { threshold: 0.1 }
+    );
+    contactObserver.observe(contact);
+  }
 })();
 
 /* --------------------------------------------------------------------------
