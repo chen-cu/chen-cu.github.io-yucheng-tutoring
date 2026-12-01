@@ -61,11 +61,12 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 18px;
-  padding-bottom: 18px;
+  gap: 16px;
+  padding-top: 12px;
+  padding-bottom: 12px;
 }
-
 .brand {
+  flex: 0 0 auto;
   font-family: var(--serif);
   font-weight: 600;
   font-size: 1.125rem;
@@ -73,48 +74,57 @@ body {
   color: var(--ink);
   text-decoration: none;
 }
-
-/* ---------- 主選單(五頁共用) ---------- */
-
-.site-nav { border-top: 1px solid var(--line); }
-
+/* 主選單與品牌列合併；窄螢幕自動換到第二列 */
+.site-nav { border-top: 0; margin-left: auto; }
 .nav-list {
   list-style: none;
   display: flex;
-  gap: 4px 28px;
+  gap: 4px clamp(10px, 1.35vw, 20px);
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
-
 .nav-list::-webkit-scrollbar { display: none; }
-
 .nav-list a {
   display: block;
-  padding: 12px 0 10px;
-  font-size: 0.9375rem;
-  letter-spacing: 0.02em;
+  padding: 10px 0 8px;
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
   color: var(--muted);
   text-decoration: none;
   white-space: nowrap;
   border-bottom: 2px solid transparent;
   transition: color 0.2s, border-color 0.2s;
 }
-
 .nav-list a:hover { color: var(--ink); }
-
 .nav-list a[aria-current="page"] {
   color: var(--ink);
   font-weight: 500;
   border-bottom-color: var(--accent);
 }
-
-/* 手機:五個選項要一排放得下,不靠橫向捲動 */
-@media (max-width: 480px) {
-  .nav-list { gap: 4px 10px; justify-content: space-between; }
-  .nav-list a { font-size: clamp(0.8125rem, 3.6vw, 0.875rem); letter-spacing: 0; }
+.header-cta {
+  flex: 0 0 auto;
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  text-decoration: none;
+  border: 1px solid var(--ink);
+  padding: 8px 14px;
+  transition: background 0.2s, color 0.2s;
 }
-
+.header-cta:hover { background: var(--ink); color: #fff; }
+@media (max-width: 900px) {
+  .header-inner { flex-wrap: wrap; gap: 0 16px; padding-top: 12px; padding-bottom: 0; }
+  .brand { padding: 10px 0; }
+  .header-cta { margin-left: auto; }
+  .site-nav { order: 3; flex: 1 0 100%; width: 100%; margin-left: 0; }
+  .nav-list { gap: 4px 22px; }
+}
+@media (max-width: 480px) {
+  .header-cta { display: none; }
+  .nav-list { flex-wrap: wrap; overflow: visible; gap: 0 14px; justify-content: space-between; }
+  .nav-list a { font-size: 0.8125rem; letter-spacing: 0; }
+}
 /* ---------- 子頁標題 ---------- */
 
 .page-hero {
@@ -1129,18 +1139,62 @@ body {
   height: auto;
   display: block;
   border: 1px solid var(--line);
+  cursor: zoom-in;
 }
+.redpen-scroll-hint { display: none; }
 @media (max-width: 640px) {
-  .redpen-grid { grid-template-columns: 1fr 1fr; }
-  .redpen-grid img:last-child { display: none; }
+  .redpen-grid {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+    padding: 2px 2px 12px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .redpen-grid img {
+    flex: 0 0 min(78%, 280px);
+    width: min(78%, 280px);
+    scroll-snap-align: start;
+  }
+  .redpen-scroll-hint {
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 0.8125rem;
+  }
 }
-
-/* 手機不顯示嵌入表單,改用按鈕 */
-#contact .form-embed { margin-top: 48px; }
-@media (max-width: 767px) {
-  #contact .form-embed { display: none; }
+/* 點擊老師的紅筆圖片後顯示大圖 */
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  max-width: min(94vw, 900px);
+  max-height: 94vh;
+  margin: auto;
+  padding: 18px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--text);
+  box-shadow: 0 18px 60px rgba(0,0,0,.28);
 }
-
+.image-lightbox::backdrop { background: rgba(15, 22, 30, .82); }
+.image-lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(88vh - 48px);
+  object-fit: contain;
+  margin: 0 auto;
+}
+.lightbox-caption { margin-top: 10px; text-align: center; font-size: .875rem; }
+.lightbox-close {
+  display: block;
+  margin: 0 0 10px auto;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  padding: 4px 12px;
+  cursor: pointer;
+}
 /* ---------- 學習專欄 ---------- */
 
 .page-label a { color: inherit; text-decoration: none; }
@@ -1270,3 +1324,14 @@ body {
 
 /* 師資區副標:每個短句不可從中間斷行(手機只在句與句之間換行) */
 #teachers .section-lead .nb { display: inline-block; }
+
+
+/* 2026-12 conversion and reading improvements */
+@media (min-width: 901px) {
+  .hero-split { padding: 40px 0 48px; }
+  .hero-grid { gap: 32px; }
+  .hero-visual { max-width: 400px; }
+}
+@media (max-width: 900px) {
+  .hero-split { padding: 48px 0 56px; }
+}
