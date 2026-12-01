@@ -43,7 +43,21 @@
     source = labels[key] || sourceParam;
     try { sessionStorage.setItem("yucheng_form_source", source); } catch (e) {}
   } else {
-    try { source = sessionStorage.getItem("yucheng_form_source") || ""; } catch (e) {}
+    // 沒有 UTM 時，辨識外部搜尋引擎／社群網站的首次導入。
+    try {
+      var referrer = document.referrer ? new URL(document.referrer) : null;
+      if (referrer && referrer.hostname !== window.location.hostname) {
+        var host = referrer.hostname.toLowerCase();
+        if (/(^|\\.)google\\./.test(host) || host === "google.com") source = "Google";
+        else if (host.indexOf("bing.com") !== -1) source = "Bing";
+        else if (host.indexOf("yahoo.") !== -1) source = "Yahoo";
+        else if (host.indexOf("facebook.com") !== -1 || host.indexOf("fb.com") !== -1) source = "Facebook";
+        else if (host.indexOf("instagram.com") !== -1) source = "Instagram";
+        else if (host.indexOf("threads.net") !== -1) source = "Threads";
+        if (source) sessionStorage.setItem("yucheng_form_source", source);
+      }
+      if (!source) source = sessionStorage.getItem("yucheng_form_source") || "";
+    } catch (e) {}
   }
   if (!source) source = "官方網站";
   document.querySelectorAll('a[href*="docs.google.com/forms"], iframe[src*="docs.google.com/forms"]').forEach(function (el) {
