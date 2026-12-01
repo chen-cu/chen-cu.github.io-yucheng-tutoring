@@ -28,44 +28,51 @@
   contactObserver.observe(contact);
 })();
 
-/* 表單來源歸因:保留首次進站的 UTM 來源,填入 Google 表單來源欄位 */
-(function preserveFormAttribution() {
-  var sourceParam = new URLSearchParams(window.location.search).get("utm_source");
-  var source = "";
-  if (sourceParam) {
-    var key = sourceParam.toLowerCase();
-    var labels = {
-      facebook: "Facebook", fb: "Facebook",
-      instagram: "Instagram", ig: "Instagram",
-      google: "Google", threads: "Threads",
-      line: "LINE", youtube: "YouTube"
-    };
-    source = labels[key] || sourceParam;
-    try { sessionStorage.setItem("yucheng_form_source", source); } catch (e) {}
-  } else {
-    // 沒有 UTM 時，辨識外部搜尋引擎／社群網站的首次導入。
+/* --------------------------------------------------------------------------
+   表單來源歸因:依網址 UTM 對應並存於 sessionStorage,改寫預約表單來源參數
+   -------------------------------------------------------------------------- */
+(function syncLeadSource() {
+  var STORAGE_KEY = "yc_lead_source";
+  var ENTRY_KEY = "entry.1670616827";
+
+  function mapLeadSource(source, campaign) {
+    if (campaign === "a1" || campaign === "a2") return "家教社團";
+    if (campaign === "c_level") return "地區社團";
+    if (source === "facebook" && campaign === "page") return "Facebook 主頁";
+    if (source === "instagram") return "其他";
+    return null;
+  }
+
+  var leadSource = null;
+
+  if ("URLSearchParams" in window) {
+    var params = new URLSearchParams(location.search);
+    var source = (params.get("utm_source") || "").trim().toLowerCase();
+    var campaign = (params.get("utm_campaign") || "").trim().toLowerCase();
+    var mapped = mapLeadSource(source, campaign);
+    if (mapped) {
+      leadSource = mapped;
+      try {
+        sessionStorage.setItem(STORAGE_KEY, mapped);
+      } catch (e) {}
+    }
+  }
+
+  if (!leadSource) {
     try {
-      var referrer = document.referrer ? new URL(document.referrer) : null;
-      if (referrer && referrer.hostname !== window.location.hostname) {
-        var host = referrer.hostname.toLowerCase();
-        if (/(^|\\.)google\\./.test(host) || host === "google.com") source = "Google";
-        else if (host.indexOf("bing.com") !== -1) source = "Bing";
-        else if (host.indexOf("yahoo.") !== -1) source = "Yahoo";
-        else if (host.indexOf("facebook.com") !== -1 || host.indexOf("fb.com") !== -1) source = "Facebook";
-        else if (host.indexOf("instagram.com") !== -1) source = "Instagram";
-        else if (host.indexOf("threads.net") !== -1) source = "Threads";
-        if (source) sessionStorage.setItem("yucheng_form_source", source);
-      }
-      if (!source) source = sessionStorage.getItem("yucheng_form_source") || "";
+      leadSource = sessionStorage.getItem(STORAGE_KEY);
     } catch (e) {}
   }
-  if (!source) source = "官方網站";
-  document.querySelectorAll('a[href*="docs.google.com/forms"], iframe[src*="docs.google.com/forms"]').forEach(function (el) {
-    var attr = el.tagName === "IFRAME" ? "src" : "href";
+
+  if (!leadSource) return;
+
+  var links = document.querySelectorAll('a[href*="docs.google.com/forms"]');
+  Array.prototype.forEach.call(links, function (a) {
     try {
-      var url = new URL(el.getAttribute(attr), window.location.href);
-      url.searchParams.set("entry.1670616827", source);
-      el.setAttribute(attr, url.toString());
+      var url = new URL(a.href);
+      if (!url.searchParams.has(ENTRY_KEY)) return;
+      url.searchParams.set(ENTRY_KEY, leadSource);
+      a.href = url.toString();
     } catch (e) {}
   });
 })();
