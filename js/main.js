@@ -8,18 +8,52 @@
 (function mobileCtaVisibility() {
   var bar = document.getElementById("mobile-cta");
   var contact = document.getElementById("contact");
+  var hero = document.getElementById("hero");
   if (!bar || !contact || !("IntersectionObserver" in window)) return;
-
-  var observer = new IntersectionObserver(
-    function (entries) {
+  if (hero) {
+    bar.classList.add("is-hidden");
+    var heroObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         bar.classList.toggle("is-hidden", entry.isIntersecting);
       });
-    },
-    { threshold: 0.1 }
-  );
+    }, { threshold: 0.05 });
+    heroObserver.observe(hero);
+  }
+  var contactObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) bar.classList.add("is-hidden");
+      else if (!hero || hero.getBoundingClientRect().bottom < 0) bar.classList.remove("is-hidden");
+    });
+  }, { threshold: 0.1 });
+  contactObserver.observe(contact);
+})();
 
-  observer.observe(contact);
+/* 表單來源歸因:保留首次進站的 UTM 來源,填入 Google 表單來源欄位 */
+(function preserveFormAttribution() {
+  var sourceParam = new URLSearchParams(window.location.search).get("utm_source");
+  var source = "";
+  if (sourceParam) {
+    var key = sourceParam.toLowerCase();
+    var labels = {
+      facebook: "Facebook", fb: "Facebook",
+      instagram: "Instagram", ig: "Instagram",
+      google: "Google", threads: "Threads",
+      line: "LINE", youtube: "YouTube"
+    };
+    source = labels[key] || sourceParam;
+    try { sessionStorage.setItem("yucheng_form_source", source); } catch (e) {}
+  } else {
+    try { source = sessionStorage.getItem("yucheng_form_source") || ""; } catch (e) {}
+  }
+  if (!source) source = "官方網站";
+  document.querySelectorAll('a[href*="docs.google.com/forms"], iframe[src*="docs.google.com/forms"]').forEach(function (el) {
+    var attr = el.tagName === "IFRAME" ? "src" : "href";
+    try {
+      var url = new URL(el.getAttribute(attr), window.location.href);
+      url.searchParams.set("entry.1670616827", source);
+      el.setAttribute(attr, url.toString());
+    } catch (e) {}
+  });
 })();
 
 /* --------------------------------------------------------------------------
@@ -77,4 +111,36 @@
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
   targets.forEach(function (el) { io.observe(el); });
+})();
+
+
+/* 老師的紅筆:點圖放大,支援鍵盤與點擊背景關閉 */
+(function redPenLightbox() {
+  var images = document.querySelectorAll(".redpen-grid img");
+  if (!images.length || !document.body) return;
+  var dialog = document.createElement("dialog");
+  dialog.className = "image-lightbox";
+  dialog.setAttribute("aria-label", "放大檢視老師的紅筆");
+  dialog.innerHTML = '<button type="button" class="lightbox-close" aria-label="關閉圖片">關閉 ✕</button><img alt=""><p class="lightbox-caption"></p>';
+  document.body.appendChild(dialog);
+  var largeImage = dialog.querySelector("img");
+  var caption = dialog.querySelector(".lightbox-caption");
+  var close = dialog.querySelector(".lightbox-close");
+  function openImage(image) {
+    largeImage.src = image.currentSrc || image.src;
+    largeImage.alt = image.alt || "老師的紅筆筆記放大圖片";
+    caption.textContent = image.alt || "";
+    if (typeof dialog.showModal === "function") dialog.showModal();
+  }
+  images.forEach(function (image) {
+    image.setAttribute("tabindex", "0");
+    image.setAttribute("role", "button");
+    image.setAttribute("aria-label", (image.alt || "老師的紅筆筆記") + "，點擊放大");
+    image.addEventListener("click", function () { openImage(image); });
+    image.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openImage(image); }
+    });
+  });
+  close.addEventListener("click", function () { dialog.close(); });
+  dialog.addEventListener("click", function (event) { if (event.target === dialog) dialog.close(); });
 })();
