@@ -1,0 +1,218 @@
+/* ==========================================================================
+   液態玻璃預覽層（只在 html.lg 時生效；拿掉 class 就是原本的網站）
+   做法：CSS backdrop-filter 模糊＋飽和、上緣高光、柔和陰影，
+   不用 SVG 折射（Safari 不支援 backdrop-filter: url()），iPhone 與 Android 看起來一致。
+   ========================================================================== */
+
+html.lg {
+  --g-bg: rgba(255, 255, 255, 0.46);
+  --g-bg-strong: rgba(255, 255, 255, 0.64);
+  --g-edge: rgba(255, 255, 255, 0.78);
+  --g-shadow: 0 10px 30px rgba(20, 33, 47, 0.10), 0 1px 2px rgba(20, 33, 47, 0.06);
+  --g-inner: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(255, 255, 255, 0.3);
+  --g-blur: blur(16px) saturate(165%);
+  --g-r: 20px;
+}
+
+/* 背景：米白底上加兩團很淡的墨藍與深金光暈，玻璃才有東西可以「透」 */
+html.lg body { background: var(--paper); position: relative; isolation: isolate; }
+html.lg body::before {
+  content: "";
+  position: fixed;
+  inset: -10vmax;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38vmax 30vmax at 12% 18%, rgba(127, 100, 40, 0.20), transparent 70%),
+    radial-gradient(42vmax 34vmax at 88% 30%, rgba(29, 45, 63, 0.16), transparent 70%),
+    radial-gradient(36vmax 30vmax at 30% 85%, rgba(98, 140, 170, 0.16), transparent 70%),
+    radial-gradient(30vmax 26vmax at 80% 90%, rgba(127, 100, 40, 0.12), transparent 70%);
+}
+html.lg .section,
+html.lg .hero { border-bottom-color: transparent; }
+html.lg .section-alt { background: rgba(242, 239, 231, 0.45); }
+
+/* 共用玻璃外觀 */
+html.lg .site-header,
+html.lg .pain-item,
+html.lg .teacher-mini,
+html.lg .step-item,
+html.lg .method-item,
+html.lg .freebie,
+html.lg .faq-list,
+html.lg .trust-badge,
+html.lg .btn-outline,
+html.lg .mobile-cta-bar {
+  background: var(--g-bg);
+  -webkit-backdrop-filter: var(--g-blur);
+  backdrop-filter: var(--g-blur);
+  border: 1px solid var(--g-edge);
+  box-shadow: var(--g-shadow), var(--g-inner);
+}
+
+/* ---------- 頁首：捲動時固定在上方，內容從底下透過去 ---------- */
+html.lg .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(250, 248, 243, 0.62);
+  border-width: 0 0 1px;
+  border-radius: 0;
+  box-shadow: 0 6px 24px rgba(20, 33, 47, 0.07), inset 0 -1px 0 rgba(255, 255, 255, 0.7);
+}
+html.lg .header-cta {
+  border-radius: 999px;
+  border-color: rgba(29, 45, 63, 0.28);
+  background: rgba(255, 255, 255, 0.5);
+}
+html.lg .header-cta:hover { background: var(--ink); color: #fff; }
+
+/* ---------- 按鈕：膠囊形，上緣高光，滑過時有一道光流過 ---------- */
+html.lg .btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;
+  isolation: isolate;
+  transition: transform 0.18s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+html.lg .btn-primary {
+  background: linear-gradient(180deg, #2d4560 0%, var(--ink) 55%, var(--ink-deep) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 10px 24px rgba(20, 33, 47, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 6px rgba(0, 0, 0, 0.22);
+}
+html.lg .btn-primary:hover { background: linear-gradient(180deg, #34506f 0%, #22354a 55%, var(--ink-deep) 100%); }
+html.lg .btn-outline {
+  color: var(--ink);
+  border-color: rgba(29, 45, 63, 0.22);
+  background: var(--g-bg-strong);
+}
+html.lg .btn-outline:hover { background: rgba(255, 255, 255, 0.82); color: var(--ink); }
+/* 上半部的玻璃反光 */
+html.lg .btn::before {
+  content: "";
+  position: absolute;
+  inset: 1px 1px 52% 1px;
+  border-radius: 999px 999px 40% 40% / 999px 999px 60% 60%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0));
+  z-index: -1;
+  pointer-events: none;
+}
+/* 流光 */
+html.lg .btn::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  left: -60%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-18deg);
+  pointer-events: none;
+  opacity: 0;
+}
+html.lg .btn:active { transform: scale(0.97); }
+
+/* ---------- 信任標語 ---------- */
+html.lg .trust-badge {
+  border-radius: 999px;
+  border-color: rgba(127, 100, 40, 0.35);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- 首屏插圖 ---------- */
+html.lg .hero-visual {
+  border-radius: 28px;
+  border: 1px solid var(--g-edge);
+  box-shadow: 0 18px 40px rgba(20, 33, 47, 0.14), var(--g-inner);
+}
+
+/* ---------- 卡片：痛點、做法、師資、流程、免費資料、常見問題 ---------- */
+html.lg .pain-grid { gap: 14px; }
+html.lg .pain-item,
+html.lg .pain-item:first-child,
+html.lg .pain-item:last-child {
+  border: 1px solid var(--g-edge);
+  border-radius: var(--g-r);
+  padding: 22px 20px;
+}
+
+html.lg .method-list { border-top: 0; gap: 14px; }
+html.lg .method-item { border-radius: var(--g-r); padding: 22px 18px; }
+
+html.lg .teacher-mini-grid { border-top: 0; gap: 12px; }
+html.lg .teacher-mini { border-radius: 16px; padding: 14px 16px; }
+
+html.lg .step-grid { gap: 14px; }
+html.lg .step-item { border-radius: var(--g-r); padding: 18px 18px 20px; }
+
+html.lg .freebie { border-radius: 26px; padding: 28px 22px; }
+html.lg .freebie-pages img { border-radius: 8px; }
+
+html.lg .faq-list { border-radius: var(--g-r); padding: 4px 20px; }
+html.lg .faq-item:last-child { border-bottom: 0; }
+
+/* ---------- 手機底部按鈕：浮起來的玻璃膠囊 ---------- */
+html.lg .mobile-cta-bar {
+  left: 12px;
+  right: 12px;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  padding: 6px;
+  gap: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+}
+html.lg .mobile-cta-btn { border-radius: 999px; padding: 13px 8px; border: 0; }
+html.lg .mobile-cta-line {
+  background: linear-gradient(180deg, #2d4560 0%, var(--ink) 60%, var(--ink-deep) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+html.lg .mobile-cta-form { background: rgba(255, 255, 255, 0.75); color: var(--ink); }
+html.lg .mobile-cta-bar.is-hidden { transform: translateY(140%); }
+@media (max-width: 767px) {
+  html.lg body { padding-bottom: 80px; }
+}
+
+/* ---------- 動態：只在使用者沒關閉動態效果時 ---------- */
+@keyframes lg-sheen { from { left: -60%; opacity: 1; } to { left: 120%; opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  html.lg .btn:hover::after { animation: lg-sheen 0.9s ease; }
+  @media (hover: hover) {
+    html.lg .pain-item, html.lg .step-item, html.lg .method-item { transition: transform 0.2s, box-shadow 0.2s; }
+    html.lg .pain-item:hover, html.lg .step-item:hover, html.lg .method-item:hover,
+    html.lg .teacher-mini:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(20, 33, 47, 0.13), var(--g-inner); }
+  }
+}
+
+/* ---------- 不支援模糊的瀏覽器：改成較不透明的白，字一樣清楚 ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html.lg .site-header { background: rgba(250, 248, 243, 0.96); }
+  html.lg .pain-item, html.lg .teacher-mini, html.lg .step-item, html.lg .method-item,
+  html.lg .freebie, html.lg .faq-list, html.lg .mobile-cta-bar { background: rgba(255, 255, 255, 0.9); }
+}
+
+/* ---------- 預覽切換列（只在預覽頁，正式網站不會有） ---------- */
+.pv-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  background: var(--ink-deep);
+  color: #fff;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+.pv-bar span { opacity: 0.85; }
+.pv-seg { display: inline-flex; background: rgba(255, 255, 255, 0.12); border-radius: 999px; padding: 3px; }
+.pv-seg button {
+  font: inherit;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 16px;
+  min-height: 32px;
+  cursor: pointer;
+}
+.pv-seg button[aria-pressed="true"] { background: #fff; color: var(--ink); font-weight: 500; }
+.pv-seg button:focus-visible { outline: 2px solid #e8c77a; outline-offset: 2px; }
