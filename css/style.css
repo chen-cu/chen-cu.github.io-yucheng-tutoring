@@ -182,7 +182,7 @@ body {
   text-decoration: none;
   border: 1px solid var(--ink);
   padding: 8px 20px;
-  border-radius: 6px;
+  border-radius: 8px;
   transition: background 0.2s, color 0.2s;
 }
 
