@@ -51,14 +51,16 @@ html.lg .mobile-cta-bar {
 }
 
 /* ---------- 頁首：捲動時固定在上方，內容從底下透過去 ---------- */
+/* 手機上不固定：頁首在手機有兩行，固定的話會吃掉約 15% 的畫面 */
 html.lg .site-header {
-  position: sticky;
-  top: 0;
   z-index: 60;
   background: rgba(250, 248, 243, 0.62);
   border-width: 0 0 1px;
   border-radius: 0;
   box-shadow: 0 6px 24px rgba(20, 33, 47, 0.07), inset 0 -1px 0 rgba(255, 255, 255, 0.7);
+}
+@media (min-width: 768px) {
+  html.lg .site-header { position: sticky; top: 0; }
 }
 html.lg .header-cta {
   border-radius: 999px;
