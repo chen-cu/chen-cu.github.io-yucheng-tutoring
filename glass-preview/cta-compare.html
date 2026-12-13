@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宇誠按鈕三版對照</title>
+<meta name="claude:search" content="宇誠文理家教團首頁的手機版改前改後對照，兩支手機大小的畫面並排，左邊是原本的扁平樣式，右邊是液態玻璃版本。可選擇要看的段落。">
+<meta name="robots" content="noindex">
+<style>
+  body { margin: 0; background: #e9e5db; font: 15px/1.5 "Noto Sans TC", "PingFang TC", sans-serif; color: #14212f; }
+  .wrap { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; padding: 16px; }
+  figure { margin: 0; text-align: center; }
+  figcaption { font-weight: 700; margin-bottom: 8px; }
+  iframe { width: 390px; height: 750px; border: 0; border-radius: 28px; background: #fff;
+    box-shadow: 0 10px 30px rgba(20, 33, 47, .18); }
+  nav { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; padding: 12px 12px 0; }
+  nav button { font: inherit; border: 1px solid #1d2d3f; background: #fff; color: #1d2d3f; border-radius: 999px; padding: 8px 14px; min-height: 40px; cursor: pointer; }
+  nav button[aria-pressed="true"] { background: #1d2d3f; color: #fff; }
+</style>
+</head>
+<body>
+<nav aria-label="選擇段落">
+  <button type="button" data-to="" aria-pressed="true">首屏</button>
+  <button type="button" data-to="pain">痛點卡片</button>
+  <button type="button" data-to="method">怎麼教</button>
+  <button type="button" data-to="teachers">師資</button>
+  <button type="button" data-to="steps">流程</button>
+  <button type="button" data-to="contact">最後按鈕</button>
+</nav>
+<div class="wrap">
+  <figure><figcaption>現在的網站</figcaption><iframe src="/chen-cu/chen-cu.github.io-yucheng-tutoring/eec445cdfbc2cc232ad517d9c18064d39d769f6e/index.html" title="現在"></iframe></figure>
+  <figure><figcaption>液態玻璃版</figcaption><iframe src="/chen-cu/chen-cu.github.io-yucheng-tutoring/0f1b7fa6f2c0755e579f5d21f80e7205150a314c/glass-preview/index.html#after" title="液態玻璃"></iframe></figure>
+  <figure><figcaption>去 AI 感版</figcaption><iframe src="/chen-cu/chen-cu.github.io-yucheng-tutoring/71fa50330d112eac8daed2bcc5b8ee4bc86d0cd8/index.html" title="去AI感"></iframe></figure>
+</div>
+<script>
+{
+  const frames = [...document.querySelectorAll("iframe")];
+  const go = (id) => {
+    for (const f of frames) {
+      try {
+        const d = f.contentDocument, w = f.contentWindow;
+        const bar = d.querySelector(".pv-bar"); if (bar) bar.style.display = "none";
+        d.documentElement.style.scrollBehavior = "auto";
+        const el = id ? d.getElementById(id) : null;
+        w.scrollTo(0, el ? el.getBoundingClientRect().top + w.scrollY - 20 : 0);
+      } catch (e) {}
+    }
+  };
+  let current = new URLSearchParams(location.search).get("s") || "";
+  for (const b of document.querySelectorAll("nav button")) {
+    b.setAttribute("aria-pressed", String(b.dataset.to === current));
+    b.addEventListener("click", () => {
+      current = b.dataset.to;
+      for (const x of document.querySelectorAll("nav button")) x.setAttribute("aria-pressed", String(x === b));
+      go(current);
+    });
+  }
+  let loaded = 0;
+  for (const f of frames) f.addEventListener("load", () => { if (++loaded === frames.length) setTimeout(() => go(current), 400); });
+}
+</script>
+</body>
+</html>
