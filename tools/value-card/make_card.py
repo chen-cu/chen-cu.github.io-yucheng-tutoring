@@ -63,14 +63,14 @@ def ellipse(d, box, color, seed, width=4):
     rnd = random.Random(seed)
     x0, y0, x1, y1 = box
     cx, cy, rx, ry = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2
-    start = rnd.uniform(0, math.pi); pts = []
+    start = rnd.uniform(0, math.pi); ph = rnd.uniform(0, 2 * math.pi); pts = []
     for i in range(76):
         t = start + i / 70 * 2 * math.pi
-        k = 1 + rnd.uniform(-0.03, 0.03) + 0.04 * (i / 76)
+        k = 1 + 0.02 * math.sin(2 * t + ph) + 0.035 * (i / 76)   # 平滑起伏＋收尾略超出，避免逐點抖動造成的凹凸
         pts.append((cx + rx * k * math.cos(t), cy + ry * k * math.sin(t)))
     d.line(pts, fill=color, width=width, joint='curve')
 
-def card(c, out, size=80, gap=16):
+def card(c, out, size=80, gap=26):
     lines, notes, seed = c['lines'], c['notes'], c.get('seed', 1)
     ul, ci = c.get('underline'), c.get('circle')
     img, d = paper(seed); f = hf(size)
@@ -88,12 +88,11 @@ def card(c, out, size=80, gap=16):
     if ci:
         ri, a, b = ci
         xa = xpos(ri, a); xb = X0 + d.textlength(lines[ri][:b], font=f) + (gap if a > 0 else 0)
-        y = rule(rows[ri]); ellipse(d, (xa - 12, y - size - 4, xb + 4, y + 4), RED, seed + 3)
+        y = rule(rows[ri]); ellipse(d, (xa - 24, y - size - 2, xb + 14, y + 14), RED, seed + 3)   # 放大一圈,避免切到首尾字的筆畫
     if ul:
         ri, a, b = ul
         xa = xpos(ri, a); xb = xpos(ri, b - 1) + d.textlength(lines[ri][b - 1], font=f); y = rule(rows[ri])
-        wobble_line(d, (xa - 4, y + 4), (xb + 6, y), RED, 5, 2.2, seed + 5)
-        wobble_line(d, (xa + 10, y + 16), (xb - 10, y + 13), RED, 4, 2.0, seed + 6)
+        wobble_line(d, (xa - 4, y - 4), (xb + 6, y - 6), RED, 5, 0.8, seed + 5)
     for i, s in enumerate(notes):
         d.text((X0, rule(6 + i) - 14), s, font=hf(38), fill=GREY, anchor='ls')
     logo = Image.open(os.path.join(HERE, 'logo.png')).convert('RGBA').resize((104, 104), Image.LANCZOS)
