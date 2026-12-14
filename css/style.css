@@ -1361,4 +1361,5 @@ body {
 
 /* 首屏免費資料連結(2026-12-12) */
 .hero-freebie { margin-top: 20px; font-size: 0.9375rem; }
+.hero-freebie + .hero-freebie { margin-top: 8px; }
 .hero-freebie a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
