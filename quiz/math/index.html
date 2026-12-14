@@ -842,7 +842,7 @@
     "一次函數": "你卡在：一次函數。斜率正負與座標常搞混，容易失分。預約免費試教，讓老師幫你看。",
     "幾何": "你卡在：幾何。圖形變動後沒重算邊長，常憑直覺減。預約免費試教，讓老師幫你看。",
     "統計與機率": "你卡在：統計與機率。中位數與平均數定義常混在一起。預約免費試教，讓老師幫你看。",
-    "應用題列式": "你卡在：應用題列式。看懂題目卻常把加減方向寫反。預約免費試教，讓老師幫你看。"
+    "應用題列式": "你卡在：應用題列式。看懂題目，卻常把數量和總價對錯位置。預約免費試教，讓老師幫你看。"
   };
 
   var ALL_CORRECT_COPY = "你五題全對！會考數學基礎很穩，想提早挑戰學測題嗎？預約免費試教，讓老師幫你看。";
@@ -1044,9 +1044,18 @@
       resultCopy.textContent = "你卡在：" + weakSkills.join("、") + "。多處卡關，先釐清補強順序。預約免費試教，讓老師幫你看。";
     }
 
-    if (gradeText === "國一") {
+    var gradeNote = "";
+    if (gradeText === "國一" && weakSkills.length > 0) {
+      gradeNote = "部分題目是國二範圍，還沒學過答錯很正常，試教時老師會先從你目前的進度看起。";
+    } else if (gradeText === "國三") {
+      gradeNote = "離會考只剩幾個月，弱點越早補越來得及。";
+    }
+
+    if (gradeNote) {
+      resultGradeNote.textContent = gradeNote;
       resultGradeNote.classList.remove("is-hidden");
     } else {
+      resultGradeNote.textContent = "";
       resultGradeNote.classList.add("is-hidden");
     }
 

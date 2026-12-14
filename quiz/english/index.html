@@ -412,6 +412,13 @@
     color: var(--ink);
   }
 
+  .result-grade-note {
+    margin-top: 10px;
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
   /* 五項能力燈號 */
   .skill-grid {
     display: grid;
@@ -699,6 +706,7 @@
 
         <div class="result-copy-box">
           <p class="result-copy-text" id="result-copy"></p>
+          <p class="result-grade-note is-hidden" id="result-grade-note"></p>
         </div>
 
         <div class="skill-grid" id="skill-grid"></div>
@@ -870,6 +878,7 @@
   var resultScore = document.getElementById("result-score");
   var resultGrade = document.getElementById("result-grade");
   var resultCopy = document.getElementById("result-copy");
+  var resultGradeNote = document.getElementById("result-grade-note");
   var skillGrid = document.getElementById("skill-grid");
   var ctaBook = document.getElementById("cta-book");
   var reviewList = document.getElementById("review-list");
@@ -1033,6 +1042,21 @@
       resultCopy.textContent = SINGLE_RESULT_COPY[weakSkills[0]];
     } else {
       resultCopy.textContent = "你卡在：" + weakSkills.join("、") + "。多處卡關，先釐清補強順序。預約免費試教，讓老師幫你看。";
+    }
+
+    var gradeNote = "";
+    if (gradeText === "國一" && weakSkills.indexOf("時態") !== -1) {
+      gradeNote = "時態題用到的完成式是國二以後才教，還沒學過答錯很正常，先把基礎打穩。";
+    } else if (gradeText === "國三") {
+      gradeNote = "離會考只剩幾個月，弱點越早補越來得及。";
+    }
+
+    if (gradeNote) {
+      resultGradeNote.textContent = gradeNote;
+      resultGradeNote.classList.remove("is-hidden");
+    } else {
+      resultGradeNote.textContent = "";
+      resultGradeNote.classList.add("is-hidden");
     }
 
     var formPrefill = "英文能力測驗｜" + gradeText + "｜答對 " + correctCount + "/" + QUESTIONS.length + "｜弱點：" + (weakSkills.length ? weakSkills.join("、") : "無");
