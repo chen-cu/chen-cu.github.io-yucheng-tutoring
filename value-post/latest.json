@@ -1,24 +1,18 @@
 {
- "date": "2026-12-13",
+ "date": "2026-12-14",
  "posts": [
   {
-   "target": "家有中學生",
+   "target": "爸媽不要慌",
+   "title": "忍不住拿孩子跟別人比的時候",
+   "image": "value-post/2026-12-14/vp-20261214-parents-compare.png",
+   "text": "value-post/2026-12-14/vp-20261214-parents-compare.txt"
+  },
+  {
+   "target": "家有國中生",
    "title": "真題 Reels No.003 抽球題（家長版文案）",
-   "image": "（影片）/mnt/project-files/reels-成品/這題錯在哪-No003-抽球題.mp4，即 11/17 交給使用者、12/11 三團用的同一支",
-   "text": "value-post/2026-12-13/vp-20261213-midschool-no003.txt"
-  },
-  {
-   "target": "國中會考模擬考 5A 讀書會",
-   "title": "真題 Reels No.003 抽球題（學生口吻，拿掉考卷私訊 CTA）",
-   "image": "（影片）/mnt/project-files/reels-成品/這題錯在哪-No003-抽球題.mp4，即 11/17 交給使用者、12/11 三團用的同一支",
-   "text": "value-post/2026-12-13/vp-20261213-5a-no003-student.txt"
-  },
-  {
-   "target": "116年國中會考考生家長交流討論（2.8 萬）",
-   "title": "文字題卡住，先把每句翻成數學",
-   "image": "value-post/2026-12-13/vp-20261213-116parents-wordproblem.png",
-   "text": "value-post/2026-12-13/vp-20261213-116parents-wordproblem.txt"
+   "image": "（影片）這題錯在哪-No003-抽球題.mp4，即 12/11 三團、12/13 家有中學生用的同一支",
+   "text": "value-post/2026-12-14/vp-20261214-midschool-no003.txt"
   }
  ],
- "review": "三篇皆為 status 既定排程；No.003 題目與算式請老師確認；文字題篇改掉兩處「不是 A，是 B」句型；5A 版改學生口吻並拿掉向學生私訊的 CTA；無無出處數字、無 LINE。"
+ "review": "兩篇皆為 status 既定排程。跟別人比：沿用 11/19 存檔全文（社團版署名），圖卡用 make_card.py 重產；無無出處數字、無「不是 A，是 B」、無連結/LINE/招生字眼。No.003：文字照 12/13 家有中學生版，題目與算式請老師確認。"
 }
