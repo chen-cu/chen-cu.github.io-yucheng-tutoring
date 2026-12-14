@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+
+<title>5 題測出你會考卡在哪｜免費能力健檢｜宇誠文理家教團</title>
+<meta name="description" content="免費國中會考 5 題能力健檢（英文、數學），免登入、2 分鐘測出卡關點，並提供即時錯法解析。">
+
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../favicon-512.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+  .hub-wrap {
+    padding: 40px 0 72px;
+  }
+
+  .hub-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 36px 32px;
+  }
+
+  @media (max-width: 560px) {
+    .hub-wrap { padding: 24px 0 56px; }
+    .hub-card { padding: 24px 18px; }
+  }
+
+  .hub-eyebrow {
+    font-size: 0.8125rem;
+    letter-spacing: 0.22em;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .hub-title {
+    margin-top: 10px;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(1.375rem, 4.5vw, 1.875rem);
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .hub-lead {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.8;
+  }
+
+  .subject-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  @media (max-width: 560px) {
+    .subject-grid { grid-template-columns: 1fr; }
+  }
+
+  .subject-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    padding: 22px 20px;
+    color: var(--ink);
+    transition: background 0.18s, color 0.18s, transform 0.15s;
+  }
+
+  .subject-btn:hover {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .subject-btn:hover .subject-meta,
+  .subject-btn:hover .subject-go {
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .subject-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .subject-name {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .subject-badge {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    padding: 2px 8px;
+    border: 1px solid currentColor;
+  }
+
+  .subject-meta {
+    margin-top: 10px;
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .subject-go {
+    margin-top: 14px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+
+  .soon-section {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  .soon-label {
+    font-size: 0.8125rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .soon-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  @media (max-width: 560px) {
+    .soon-grid { grid-template-columns: 1fr; }
+  }
+
+  .soon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: var(--paper-alt);
+    border: 1px solid var(--line);
+    padding: 13px 16px;
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    color: var(--muted);
+    cursor: not-allowed;
+    opacity: 0.75;
+  }
+
+  .soon-tag {
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+
+  .hub-note {
+    margin-top: 24px;
+    font-size: 0.8125rem;
+    color: var(--muted);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ 頁首導覽（沿用全站） ============ -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../">宇誠文理家教團</a>
+    <a class="header-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfV0DgDnflbURkFvsO0v_cIA_NW4LYOoRU7bpcnkXyn4XZO6g/viewform?usp=pp_url&amp;entry.1670616827=%E6%9C%83%E8%80%83%E8%83%BD%E5%8A%9B%E6%B8%AC%E9%A9%97" target="_blank" rel="noopener">免費預約試教</a>
+  </div>
+  <nav class="site-nav" aria-label="主選單">
+    <div class="container">
+      <ul class="nav-list">
+        <li><a href="../">首頁</a></li>
+        <li><a href="../teachers/">師資團隊</a></li>
+        <li><a href="../courses/">課程與收費</a></li>
+        <li><a href="../resources/">免費資源</a></li>
+        <li><a href="../faq/">常見問題</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hub-wrap">
+    <div class="container container-narrow">
+      <div class="hub-card">
+        <p class="hub-eyebrow">免費會考能力健檢・免登入</p>
+        <h1 class="hub-title">選一科，5 題測出你卡在哪</h1>
+        <p class="hub-lead">參考 111–115 年國中會考常見失分題型改編。不用註冊，花 2–3 分鐘做完，立刻看到弱點診斷與錯法解析。</p>
+
+        <div class="subject-grid">
+          <a class="subject-btn" href="english/">
+            <div>
+              <div class="subject-top">
+                <span class="subject-name">會考英文</span>
+                <span class="subject-badge">5 題</span>
+              </div>
+              <p class="subject-meta">單字・時態・代名詞指涉・閱讀主旨・推論</p>
+            </div>
+            <span class="subject-go">開始測驗 →</span>
+          </a>
+
+          <a class="subject-btn" href="math/">
+            <div>
+              <div class="subject-top">
+                <span class="subject-name">會考數學</span>
+                <span class="subject-badge">5 題</span>
+              </div>
+              <p class="subject-meta">代數運算・一次函數・幾何・統計與機率・應用題列式</p>
+            </div>
+            <span class="subject-go">開始測驗 →</span>
+          </a>
+        </div>
+
+        <div class="soon-section">
+          <p class="soon-label">其他科目</p>
+          <div class="soon-grid">
+            <button type="button" class="soon-btn" disabled aria-disabled="true">
+              <span>會考自然</span>
+              <span class="soon-tag">即將推出</span>
+            </button>
+            <button type="button" class="soon-btn" disabled aria-disabled="true">
+              <span>會考國文</span>
+              <span class="soon-tag">即將推出</span>
+            </button>
+            <button type="button" class="soon-btn" disabled aria-disabled="true">
+              <span>會考社會</span>
+              <span class="soon-tag">即將推出</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="hub-note">完全免費・不需留個資即可看完整解析</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ 頁尾（沿用全站） ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-brand">宇誠文理家教團｜孩子的專屬家教團隊</p>
+    <p>國中・高中全科一對一｜線上教學全台・雙北可實體</p>
+    <p class="footer-links"><a href="../teachers/">師資團隊</a> ・ <a href="../courses/">課程與收費</a> ・ <a href="../resources/">免費資源</a> ・ <a href="../faq/">常見問題</a> ・ <a href="../articles/">學習專欄</a></p>
+    <p>LINE 官方帳號：@宇誠文理家教團（<a href="https://lin.ee/oPeCDkw" target="_blank" rel="noopener">加好友</a>）</p>
+    <p>Instagram：<a href="https://www.instagram.com/yuchengtutoring/" target="_blank" rel="noopener">@yuchengtutoring</a></p>
+    <p class="footer-since">創立於 2025 年</p>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
