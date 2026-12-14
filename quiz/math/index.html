@@ -612,7 +612,7 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="../../">宇誠文理家教團</a>
-    <a class="header-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfV0DgDnflbURkFvsO0v_cIA_NW4LYOoRU7bpcnkXyn4XZO6g/viewform?usp=pp_url&amp;entry.1670616827=%E6%95%B8%E5%AD%B8%E8%83%BD%E5%8A%9B%E6%B8%AC%E9%A9%97" target="_blank" rel="noopener">免費預約試教</a>
+    <a class="header-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfV0DgDnflbURkFvsO0v_cIA_NW4LYOoRU7bpcnkXyn4XZO6g/viewform?usp=pp_url&amp;entry.1670616827=%E5%AE%98%E6%96%B9%E7%B6%B2%E7%AB%99" target="_blank" rel="noopener">免費預約試教</a>
   </div>
   <nav class="site-nav" aria-label="主選單">
     <div class="container">
@@ -873,7 +873,7 @@
   var feedbackDetail = document.getElementById("feedback-detail");
   var nextWrap = document.getElementById("next-wrap");
 
-  var FORM_BASE_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfV0DgDnflbURkFvsO0v_cIA_NW4LYOoRU7bpcnkXyn4XZO6g/viewform?usp=pp_url&entry.1670616827=";
+  var FORM_BASE_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfV0DgDnflbURkFvsO0v_cIA_NW4LYOoRU7bpcnkXyn4XZO6g/viewform?usp=pp_url";
 
   var resultScore = document.getElementById("result-score");
   var resultGrade = document.getElementById("result-grade");
@@ -1060,7 +1060,12 @@
     }
 
     var formPrefill = "數學能力測驗｜" + gradeText + "｜答對 " + correctCount + "/" + QUESTIONS.length + "｜弱點：" + (weakSkills.length ? weakSkills.join("、") : "無");
-    ctaBook.setAttribute("href", FORM_BASE_URL + encodeURIComponent(formPrefill));
+    var formUrl = FORM_BASE_URL +
+      "&entry.1670616827=" + encodeURIComponent("官方網站") +
+      "&entry.2010676688=" + encodeURIComponent(gradeText) +
+      "&entry.498788554=" + encodeURIComponent("數學") +
+      "&entry.1890431458=" + encodeURIComponent(formPrefill);
+    ctaBook.setAttribute("href", formUrl);
 
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
