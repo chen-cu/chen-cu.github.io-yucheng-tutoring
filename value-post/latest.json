@@ -1,18 +1,12 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-16",
  "posts": [
   {
-   "target": "爸媽不要慌",
-   "title": "忍不住拿孩子跟別人比的時候",
-   "image": "value-post/2026-12-14/vp-20261214-parents-compare.png",
-   "text": "value-post/2026-12-14/vp-20261214-parents-compare.txt"
-  },
-  {
-   "target": "家有國中生",
-   "title": "真題 Reels No.003 抽球題（家長版文案）",
-   "image": "（影片）這題錯在哪-No003-抽球題.mp4，即 12/11 三團、12/13 家有中學生用的同一支",
-   "text": "value-post/2026-12-14/vp-20261214-midschool-no003.txt"
+   "target": "家有國小國中生 / 學習福利社 / 升學教育討論 / 資源共享（原家有會考生）",
+   "title": "不肯開始讀書：把起步門檻降到最低",
+   "image": "value-post/2026-12-16/vp-20261216-start-threshold.png",
+   "text": "value-post/2026-12-16/vp-20261216-start-threshold.txt"
   }
  ],
- "review": "兩篇皆為 status 既定排程。跟別人比：沿用 11/19 存檔全文（社團版署名），圖卡用 make_card.py 重產；無無出處數字、無「不是 A，是 B」、無連結/LINE/招生字眼。No.003：文字照 12/13 家有中學生版，題目與算式請老師確認。"
+ "review": "status 沒有 12/16 到期的篇目；log 記家有會考生 12/15 起排「開始的門檻」，status 之後沒再排這個社團（12/1 nice 後無紀錄），由主頻道補做。文字沿用 11/15 存檔（社團版署名，398 字），圖卡用 make_card.py 重產（seed 37）。無無出處數字、無連結/LINE/招生字眼。待使用者審，未發。"
 }
