@@ -1363,3 +1363,14 @@ body {
 .hero-freebie { margin-top: 20px; font-size: 0.9375rem; }
 .hero-freebie + .hero-freebie { margin-top: 8px; }
 .hero-freebie a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+/* 課程頁改版(2026-12-17):標題下試教提示、各專區預約連結 */
+.nb { display: inline-block; }
+.hero-trial { margin-top: 28px; font-weight: 500; color: var(--ink); letter-spacing: 0.04em; }
+.hero-trial-link { margin-top: 12px; }
+.course-col { display: flex; flex-direction: column; }
+.course-col-link { margin-top: auto; padding-top: 24px; text-align: left; }
+@media (max-width: 480px) {
+  .course-cta-buttons .btn { display: block; width: 100%; text-align: center; }
+  .course-cta-buttons { gap: 12px; }
+}
