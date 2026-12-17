@@ -4,7 +4,7 @@
   python3 make_note.py note.json 輸出資料夾
 note.json:單則或陣列,欄位:
   header   "夾在書裡 No.17"
-  lines    手寫主句(中文,每行 12 字內)
+  lines    手寫主句(中文,每行約 8 字內,92px 撐滿寬度)
   orig     原文(外文或日文等,可省略;字串自動斷行,或給清單手動斷行);中文原作可改用 note 放白話
   note     白話說明(可省略,最多 2 行)
   src      出處,例:"——福澤諭吉《學問之勸》初編，1872"
@@ -21,6 +21,8 @@ import make_card as mc
 W, H = 1080, 1920
 NOTE = (250, 243, 212)
 SERIF = '/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc'
+# 2026-12-17 使用者要求照 No.02 比例放大：手寫主句 92px 撐滿便利貼寬（一行約 8 字），白話／原文放大加深
+NW, PAD, HAND = 860, 66, 92
 if not os.path.exists(SERIF):
     SERIF = '/usr/share/fonts/opentype/noto/NotoSerifCJK-Medium.ttc'
 
@@ -43,7 +45,7 @@ def check(c):
     miss = {ch for s in hand for ch in s if ord(ch) not in cmap and ch != ' '}
     bad = [s for s in hand if '來' in s or '・' in s]
     d = ImageDraw.Draw(Image.new('RGB', (10, 10)))
-    wide = [s for s in c['lines'] if d.textlength(s, font=mc.hf(64)) > 700]
+    wide = [s for s in c['lines'] if d.textlength(s, font=mc.hf(HAND)) > NW - 2 * PAD]
     return miss, bad, wide
 
 
@@ -56,22 +58,22 @@ def make(c, out):
     d.text((110, 380), c['header'], font=serif(36), fill=(96, 92, 86), anchor='ls')
 
     # 便條紙內容先畫在獨立圖層,再整張旋轉
-    nw, pad = 860, 80
+    nw, pad = NW, PAD
     lay = Image.new('RGBA', (nw, 1400), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
-    y = 170
+    y = 150
     for s in c['lines']:
-        ld.text((pad, y), s, font=mc.hf(64), fill=mc.INK, anchor='ls'); y += 116
-    y += 40
+        ld.text((pad, y), s, font=mc.hf(HAND), fill=mc.INK, anchor='ls'); y += 140
+    y += 10
     if c.get('orig'):
         lang = c.get('lang', 'EN')
         if isinstance(c['orig'], list):          # 已手動斷行(日文、韓文建議在標點後斷)
-            f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf', 31) if lang == 'EN' else serif(34, lang)
+            f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf', 40) if lang == 'EN' else serif(44, lang)
             wrap = c['orig']
         elif lang == 'EN':
-            f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf', 31)
-            wrap = textwrap.wrap(c['orig'], 42)
+            f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf', 40)
+            wrap = textwrap.wrap(c['orig'], 33)
         else:
-            f = serif(34, lang); wrap, cur = [], ''
+            f = serif(44, lang); wrap, cur = [], ''
             for ch in c['orig']:
                 if ld.textlength(cur + ch, font=f) > nw - 2 * pad:
                     wrap.append(cur); cur = ''
@@ -79,16 +81,16 @@ def make(c, out):
             wrap.append(cur)
         y += 30
         for s in wrap:
-            ld.text((pad + 6, y), s, font=f, fill=(112, 106, 96), anchor='ls'); y += 54
+            ld.text((pad + 6, y), s, font=f, fill=(92, 86, 78), anchor='ls'); y += 66
         y += 20
     if c.get('note'):
-        y += 30
+        y += 20
         for s in c['note']:
-            ld.text((pad, y), s, font=mc.hf(38), fill=mc.GREY, anchor='ls'); y += 62
+            ld.text((pad, y), s, font=mc.hf(54), fill=(78, 74, 68), anchor='ls'); y += 80
         y += 10
-    y += 60
-    ld.text((pad, y), c['src'], font=serif(30), fill=(112, 106, 96), anchor='ls')
-    nh = y + 90
+    y += 50
+    ld.text((pad, y), c['src'], font=serif(32), fill=(92, 86, 78), anchor='ls')
+    nh = y + 75
 
     paper = Image.new('RGBA', (nw, nh), NOTE + (255,))
     pn = np.asarray(paper).astype(np.float32)
