@@ -1,97 +1,28 @@
-import sys
-from docx import Document
-from docx.shared import Pt, Cm, RGBColor
-from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
-from docx.enum.section import WD_SECTION
-from docx.oxml.ns import qn
-from docx.oxml import OxmlElement
+"""
+115 會考各科最多人選錯的 10 題：免費資料 PDF 排版
+2026-12-18 改版：從 Word(docx) 改成 HTML → Chromium 印 PDF，對齊宇誠既有風格
+（網站 css/style.css、《錯題，不是粗心。》、IG「老師的紅筆」卡）：
+  - 米白紙底 #faf8f3、深墨藍字、淡藍細線，不用整塊色底的標題列／表頭
+  - 標題 Noto Serif TC、內文 Noto Sans TC（Google Fonts）
+  - 紅色只當「老師的紅筆」：陷阱選項、手寫圈線、家長破解法手寫句
+  - 手寫字：AbbrFesFont（justfont，SIL OFL 1.1），首次執行自動下載到 ~/.cache/yucheng-font
+  - 拿掉綠色（不在品牌色票裡）；正解用深墨藍
+用法：python3 build_pdf.py [輸出.pdf]（預設：115會考各科最多人選錯的10題.pdf，並重產 preview/）
+需要：node + playwright（雲端環境已內建 Chromium）、pdftoppm
+"""
+import os, sys, subprocess, html, json, glob
 
-OUT = sys.argv[1]
-INK = RGBColor(0x1d, 0x2d, 0x3f)
-PEN = RGBColor(0xb5, 0x35, 0x2f)
-MUTED = RGBColor(0x6e, 0x6a, 0x60)
-ACC = RGBColor(0x7f, 0x64, 0x28)
-GREEN = RGBColor(0x2e, 0x6b, 0x3f)
-SANS = "Noto Sans CJK TC"
-SERIF = "Noto Serif CJK TC"
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "115會考各科最多人選錯的10題.pdf")
 
-doc = Document()
-sec = doc.sections[0]
-sec.page_width, sec.page_height = Cm(21), Cm(29.7)
-sec.left_margin = sec.right_margin = Cm(2.0)
-sec.top_margin = Cm(1.8)
-sec.bottom_margin = Cm(1.8)
+# ---- 色票（與網站 css/style.css 相同）----
+INK = "#1d2d3f"; TEXT = "#333a41"; MUTED = "#6e6a60"; PAPER = "#faf8f3"; PAPER_ALT = "#f2efe7"
+LINE = "#d9d3c6"; ACCENT = "#7f6428"; PEN = "#b5352f"; RULE = "#c9d6e3"  # RULE：《錯題》分類表的淡藍橫線
 
-st = doc.styles["Normal"]
-st.font.name = SANS
-st.font.size = Pt(10.5)
-st.font.color.rgb = RGBColor(0x33, 0x3a, 0x41)
-st.element.rPr.rFonts.set(qn("w:eastAsia"), SANS)
-st.paragraph_format.space_after = Pt(4)
-st.paragraph_format.line_spacing = 1.35
-
-
-def run(p, text, size=None, bold=False, color=None, font=SANS):
-    r = p.add_run(text)
-    r.font.name = font
-    r._element.rPr.rFonts.set(qn("w:eastAsia"), font)
-    if size: r.font.size = Pt(size)
-    r.bold = bold
-    if color is not None: r.font.color.rgb = color
-    return r
-
-
-def para(text="", size=None, bold=False, color=None, font=SANS, align=None, before=0, after=4):
-    p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(before)
-    p.paragraph_format.space_after = Pt(after)
-    if align: p.alignment = align
-    if text: run(p, text, size, bold, color, font)
-    return p
-
-
-def shade(cell, hexcolor):
-    tcPr = cell._element.get_or_add_tcPr()
-    shd = OxmlElement("w:shd")
-    shd.set(qn("w:val"), "clear"); shd.set(qn("w:color"), "auto"); shd.set(qn("w:fill"), hexcolor)
-    tcPr.append(shd)
-
-
-def borders(table, color="D9D3C6", size=4):
-    tblPr = table._element.tblPr
-    b = OxmlElement("w:tblBorders")
-    for e in ("top", "left", "bottom", "right", "insideH", "insideV"):
-        el = OxmlElement(f"w:{e}")
-        el.set(qn("w:val"), "single"); el.set(qn("w:sz"), str(size)); el.set(qn("w:color"), color)
-        b.append(el)
-    tblPr.append(b)
-
-
-def no_borders(table):
-    tblPr = table._element.tblPr
-    b = OxmlElement("w:tblBorders")
-    for e in ("top", "left", "bottom", "right", "insideH", "insideV"):
-        el = OxmlElement(f"w:{e}"); el.set(qn("w:val"), "nil"); b.append(el)
-    tblPr.append(b)
-
-
-def cell_text(cell, text, size=10, bold=False, color=None, align=WD_ALIGN_PARAGRAPH.CENTER, font=SANS):
-    cell.text = ""
-    p = cell.paragraphs[0]
-    p.alignment = align
-    p.paragraph_format.space_after = Pt(0)
-    p.paragraph_format.line_spacing = 1.2
-    parts = text.split("\n")
-    for k, part in enumerate(parts):
-        r = run(p, part, size, bold, color, font)
-        if k < len(parts) - 1: r.add_break()
-    cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
-
-
-def keep_with_next(p):
-    p.paragraph_format.keep_with_next = True
-
+CACHE = os.path.expanduser("~/.cache/yucheng-font")
+HAND = os.path.join(CACHE, "font", "AbbrFesFont.ttf")
+if not os.path.exists(HAND):
+    subprocess.run(["git", "clone", "--depth", "1", "https://github.com/justfont/AbbrFesFont", CACHE], check=True)
 
 QS = [
  dict(subj="國文", no=21, title="從誰的角度看？", page="p.26", n="180,939",
@@ -166,124 +97,244 @@ QS = [
 ]
 L = "ABCD"
 
-# ---------- Cover ----------
-p = para(after=2); run(p, "宇誠文理家教團　免費資料", 10, True, ACC)
-p = para(before=8, after=0); run(p, "115 年會考", 30, True, INK, SERIF)
-p = para(after=6); run(p, "各科最多人選錯的 10 題", 30, True, INK, SERIF)
-p = para(after=10); run(p, "每科 2 題，全部取自心測中心公布的官方選答率，附錯因與家長破解法", 11.5, False, MUTED)
+E = html.escape
+TOTAL = len(QS)
 
-# key message box
-t = doc.add_table(rows=1, cols=1); t.alignment = WD_TABLE_ALIGNMENT.CENTER; no_borders(t)
-c = t.cell(0, 0); shade(c, "F2EFE7")
-c.text = ""
-pp = c.paragraphs[0]; pp.paragraph_format.space_before = Pt(6); pp.paragraph_format.space_after = Pt(2)
-run(pp, "10 題裡有 6 題，", 14, True, INK, SERIF); run(pp, "基礎級的孩子選錯的比選對的多", 14, True, PEN, SERIF)
-pp = c.add_paragraph(); pp.paragraph_format.space_after = Pt(6)
-run(pp, "而且大家錯在同一個選項。這些不是粗心，是同一個觀念沒弄懂。", 11, False, INK)
-para(after=8)
 
-p = para(after=4); run(p, "10 題一覽", 13, True, INK, SERIF)
-rows = [("科目", "題號", "正解", "最多人選的\n錯誤選項", "基礎級\n選這個錯誤選項", "基礎級\n選對")]
+def pct(x):
+    return f"{x:.2f}%"
+
+
+# 手繪紅圈／底線（不規則一點，像紅筆）
+CIRCLE = '<svg class="hand-circle" viewBox="0 0 120 60" preserveAspectRatio="none"><path d="M22 10 C48 1, 100 2, 114 22 C124 40, 96 58, 58 57 C20 57, 1 44, 5 28 C8 17, 22 9, 46 6"/></svg>'
+UNDER = '<svg class="hand-under" viewBox="0 0 300 14" preserveAspectRatio="none"><path d="M3 9 C60 4, 140 3, 297 6 M20 12 C90 9, 180 9, 260 10"/></svg>'
+
+
+def foot(n):
+    return (f'<div class="foot"><span>宇誠文理家教團｜115 年會考各科最多人選錯的 10 題｜資料：心測中心 115 年試題分析</span>'
+            f'<span>{n}</span></div>')
+
+
+pages = []
+
+# ---------- 封面 ----------
+pages.append(f"""
+<section class="page cover">
+  <p class="label">宇誠文理家教團｜免費資料</p>
+  <h1>115 年會考<br>各科最多人選錯的 10 題</h1>
+  <p class="sub">每科 2 題，全部取自心測中心公布的官方選答率，附錯因與家長破解法</p>
+  <hr class="rule short">
+  <p class="key">10 題裡有 6 題，<span class="mark">基礎級的孩子選錯的比選對的多{UNDER}</span></p>
+  <p class="key-sub">而且大家錯在同一個選項。這些不是粗心，是同一個觀念沒弄懂。</p>
+  <p class="brand"><b>宇誠文理家教團</b>　孩子的專屬家教團隊</p>
+</section>""")
+
+# ---------- 一覽 ----------
+rows = []
 for q in QS:
-    rows.append((q["subj"], f"第 {q['no']} 題", f"{q['ans']}　{q['rates'][L.index(q['ans'])]:.2f}%",
-                 f"{q['trap']}　{q['rates'][L.index(q['trap'])]:.2f}%", f"{q['basic'][1]:.2f}%", f"{q['basic'][2]:.2f}%"))
-t = doc.add_table(rows=len(rows), cols=6); t.alignment = WD_TABLE_ALIGNMENT.CENTER; borders(t)
-widths = [Cm(1.7), Cm(2.0), Cm(2.9), Cm(3.2), Cm(3.4), Cm(2.6)]
-for i, r in enumerate(rows):
-    for j, v in enumerate(r):
-        c = t.cell(i, j); c.width = widths[j]
-        if i == 0:
-            shade(c, "1D2D3F"); cell_text(c, v, 9.5, True, RGBColor(0xff, 0xff, 0xff))
-        else:
-            col = PEN if j in (3,) else (GREEN if j == 2 else None)
-            q = QS[i - 1]
-            if j == 4 and q["basic"][1] > q["basic"][2]: col = PEN
-            cell_text(c, v, 9.5, j == 3 or (j == 4 and q["basic"][1] > q["basic"][2]), col)
-para(after=2)
-p = para(after=2); run(p, "「基礎級選這個錯誤選項」為紅色粗體的題目，表示基礎級考生選錯的人比選對的還多。", 8.5, False, MUTED)
-p = para(after=2); run(p, "「基礎級」是會考表現等級為基礎的考生，人數最多的一群。", 8.5, False, MUTED)
+    a = q["rates"][L.index(q["ans"])]; t = q["rates"][L.index(q["trap"])]
+    b = q["basic"]; worse = b[1] > b[2]
+    rows.append(f"<tr><td>{q['subj']}</td><td>第 {q['no']} 題</td>"
+                f"<td class='ans'>{q['ans']}　{pct(a)}</td><td class='trap'>{q['trap']}　{pct(t)}</td>"
+                f"<td class='{'trap' if worse else ''}'>{pct(b[1])}</td><td>{pct(b[2])}</td></tr>")
+steps = ["先讓孩子自己做一遍，不看答案。", "對答案時，看他是不是選了那個「最多人選」的錯誤選項。", "選到了，就照「家長破解法」那一句問他，請他說出自己的想法。"]
+pages.append(f"""
+<section class="page">
+  <h2>10 題一覽</h2>
+  <table class="overview">
+    <thead><tr><th>科目</th><th>題號</th><th>正解</th><th>最多人選的<br>錯誤選項</th><th>基礎級<br>選這個錯誤選項</th><th>基礎級<br>選對</th></tr></thead>
+    <tbody>{''.join(rows)}</tbody>
+  </table>
+  <p class="note">「基礎級選這個錯誤選項」為紅色粗體的題目，表示基礎級考生選錯的人比選對的還多。</p>
+  <p class="note">「基礎級」是會考表現等級為基礎的考生，人數最多的一群。</p>
+  <h2 class="mt">怎麼用這份資料</h2>
+  <ol class="steps">{''.join(f'<li>{E(s)}</li>' for s in steps)}</ol>
+  {foot(2)}
+</section>""")
 
-p = para(before=6, after=2); run(p, "怎麼用這份資料", 13, True, INK, SERIF)
-for i, s in enumerate(["先讓孩子自己做一遍，不看答案。", "對答案時，看他是不是選了那個「最多人選」的錯誤選項。", "選到了，就照「家長破解法」那一句問他，請他說出自己的想法。"], 1):
-    p = para(after=1); run(p, f"{i}. {s}", 10.5)
-    p.paragraph_format.left_indent = Cm(0.4)
-
-# ---------- Questions ----------
-cur = None
-for q in QS:
-    doc.add_page_break()
-    p = para(after=6); run(p, f"{q['subj']}", 20, True, INK, SERIF); run(p, f"　{QS.index(q)+1} / 10", 11, False, MUTED)
-    # title bar
-    t = doc.add_table(rows=1, cols=1); no_borders(t); c = t.cell(0, 0); shade(c, "1D2D3F")
-    cell_text(c, "", 12)
-    pp = c.paragraphs[0]; pp.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    pp.paragraph_format.space_before = Pt(3); pp.paragraph_format.space_after = Pt(3)
-    run(pp, f"  {q['subj']}　第 {q['no']} 題｜", 14, True, RGBColor(0xff, 0xff, 0xff), SERIF)
-    run(pp, q["title"], 14, True, RGBColor(0xf2, 0xd9, 0x9a), SERIF)
-    para(after=2)
+# ---------- 題目 ----------
+for i, q in enumerate(QS, 1):
+    parts = []
     if q.get("passage"):
-        tb = doc.add_table(rows=1, cols=1); no_borders(tb); c = tb.cell(0, 0); shade(c, "F2EFE7")
-        cell_text(c, q["passage"], 11, False, INK, WD_ALIGN_PARAGRAPH.LEFT)
-        c.paragraphs[0].paragraph_format.line_spacing = 1.5
-        c.paragraphs[0].paragraph_format.space_before = Pt(4); c.paragraphs[0].paragraph_format.space_after = Pt(4)
-        para(after=2)
-    for s in q["stem"]:
-        p = para(after=3); run(p, s, 12, False, INK)
+        parts.append(f'<div class="passage">{E(q["passage"])}</div>')
+    parts += [f'<p class="stem">{E(s)}</p>' for s in q["stem"]]
     if q.get("table"):
-        tb = doc.add_table(rows=2, cols=8); borders(tb); tb.alignment = WD_TABLE_ALIGNMENT.CENTER
-        cell_text(tb.cell(0, 0), "年分", 9, True); shade(tb.cell(0, 0), "F2EFE7")
-        cell_text(tb.cell(1, 0), "從母姓(%)", 9, True); shade(tb.cell(1, 0), "F2EFE7")
-        for k, (y, v) in enumerate(q["table"]):
-            cell_text(tb.cell(0, k + 1), y, 9); cell_text(tb.cell(1, k + 1), v, 9)
-        para(after=2)
-        p = para(after=3); run(p, q["stem2"], 12, False, INK)
-    for k, o in enumerate(q["opts"]):
-        p = para(after=1); p.paragraph_format.left_indent = Cm(0.4)
-        run(p, f"({L[k]}) {o}", 12, False, INK)
-    # rates bar table
-    para(after=2)
-    p = para(after=2); run(p, f"官方選答率（有效考生 {q['n']} 人）", 9.5, True, MUTED)
-    tb = doc.add_table(rows=2, cols=4); borders(tb); tb.alignment = WD_TABLE_ALIGNMENT.CENTER
+        ys = "".join(f"<th>{y}</th>" for y, _ in q["table"]); vs = "".join(f"<td>{v}</td>" for _, v in q["table"])
+        parts.append(f'<table class="data"><tr><th class="rh">年分</th>{ys}</tr><tr><th class="rh">從母姓(%)</th>{vs}</tr></table>')
+        parts.append(f'<p class="stem">{E(q["stem2"])}</p>')
+    parts.append('<ol class="opts">' + "".join(f'<li><span>({L[k]})</span>{E(o)}</li>' for k, o in enumerate(q["opts"])) + "</ol>")
+    cells = []
     for k in range(4):
-        lab = L[k] + ("　正解" if L[k] == q["ans"] else ("　陷阱" if L[k] == q["trap"] else ""))
-        h = tb.cell(0, k); v = tb.cell(1, k)
-        if L[k] == q["ans"]:
-            shade(h, "2E6B3F"); cell_text(h, lab, 9.5, True, RGBColor(0xff, 0xff, 0xff))
-            shade(v, "E3F0E5"); cell_text(v, f"{q['rates'][k]:.2f}%", 16, True, GREEN)
-        elif L[k] == q["trap"]:
-            shade(h, "B5352F"); cell_text(h, lab, 9.5, True, RGBColor(0xff, 0xff, 0xff))
-            shade(v, "F8E4E2"); cell_text(v, f"{q['rates'][k]:.2f}%", 16, True, PEN)
-        else:
-            shade(h, "F2EFE7"); cell_text(h, lab, 9.5, True, MUTED)
-            cell_text(v, f"{q['rates'][k]:.2f}%", 14, False, MUTED)
+        r = q["rates"][k]; cls = "ans" if L[k] == q["ans"] else ("trap" if L[k] == q["trap"] else "")
+        tag = "正解" if cls == "ans" else ("陷阱" if cls == "trap" else "")
+        circ = CIRCLE if cls == "trap" else ""
+        cells.append(f'<div class="rate {cls}"><div class="opt">{L[k]}<small>{tag}</small></div>'
+                     f'<div class="num">{pct(r)}{circ}</div><div class="bar"><i style="width:{r:.2f}%"></i></div></div>')
     b = q["basic"]
-    note = f"基礎級考生：選 {b[0]} 的有 {b[1]:.2f}%，選對的有 {b[2]:.2f}%。"
-    if q.get("extra"): note += q["extra"]
-    p = para(before=3, after=4); run(p, note, 10.5, False, MUTED)
-    p = para(before=6, after=3); run(p, "為什麼會選錯", 13, True, PEN); p = para(after=8); run(p, q["why"], 12)
-    p = para(after=3); run(p, "家長破解法", 13, True, GREEN); p = para(after=4); run(p, q["tip"], 12, True, INK)
+    note = f"基礎級考生：選 {b[0]} 的有 {pct(b[1])}，選對的有 {pct(b[2])}。" + q.get("extra", "")
+    pages.append(f"""
+<section class="page q">
+  <p class="label qhead"><span>{q['subj']}　第 {q['no']} 題</span><span>{i} / {TOTAL}</span></p>
+  <h2 class="qt">{E(q['title'])}</h2>
+  <hr class="rule">
+  {''.join(parts)}
+  <p class="rates-label">官方選答率（有效考生 {q['n']} 人）</p>
+  <div class="rates">{''.join(cells)}</div>
+  <p class="note">{E(note)}</p>
+  <h3>為什麼會選錯</h3>
+  <p class="why">{E(q['why'])}</p>
+  <h3>家長破解法</h3>
+  <p class="tip">{E(q['tip'])}</p>
+  {foot(i + 2)}
+</section>""")
 
-# ---------- Last page ----------
-doc.add_page_break()
-p = para(after=6); run(p, "想知道孩子會考卡在哪？", 20, True, INK, SERIF)
-p = para(after=10); run(p, "這 10 題的錯，多半不是粗心，而是同一個觀念沒弄懂。宇誠準備了免費的線上小測驗，幾分鐘就能看出孩子可能卡在哪裡。", 11, False, INK)
-t = doc.add_table(rows=1, cols=1); no_borders(t); c = t.cell(0, 0); shade(c, "F2EFE7")
-cell_text(c, "", 12)
-pp = c.paragraphs[0]; pp.paragraph_format.space_before = Pt(8); pp.paragraph_format.space_after = Pt(2)
-run(pp, "免費測會考卡在哪", 15, True, INK, SERIF)
-pp = c.add_paragraph(); pp.alignment = WD_ALIGN_PARAGRAPH.CENTER; pp.paragraph_format.space_after = Pt(8)
-run(pp, "yuchengtutor.com/quiz/", 15, True, PEN)
-para(after=14)
-p = para(after=4); run(p, "資料來源", 12, True, INK, SERIF)
-for s in ["國立臺灣師範大學心理與教育測驗研究發展中心，〈115 年國中教育會考各科試題分析〉（國文、英語閱讀、數學、自然、社會），國中教育會考網站「歷屆試題」頁公布。",
-          "選答率為全體有效考生之百分比；頁碼為各科試題分析 PDF 的頁碼。題目文字為重點整理，原題以會考試題本為準。",
-          "正解與解析已與翰林出版社 115 年會考解析卷及其他公開解析逐題核對。"]:
-    p = para(after=3); run(p, s, 9, False, MUTED)
-p = para(before=10, after=0); run(p, "宇誠文理家教團　yuchengtutor.com", 9.5, True, ACC)
+# ---------- 最後一頁 ----------
+srcs = ["國立臺灣師範大學心理與教育測驗研究發展中心，〈115 年國中教育會考各科試題分析〉（國文、英語閱讀、數學、自然、社會），國中教育會考網站「歷屆試題」頁公布。",
+        "選答率為全體有效考生之百分比；頁碼為各科試題分析 PDF 的頁碼。題目文字為重點整理，原題以會考試題本為準。",
+        "正解與解析已與翰林出版社 115 年會考解析卷及其他公開解析逐題核對。"]
+pages.append(f"""
+<section class="page last">
+  <h2 class="big">想知道孩子會考卡在哪？</h2>
+  <p class="lead">這 10 題的錯，多半不是粗心，而是同一個觀念沒弄懂。宇誠準備了免費的線上小測驗，幾分鐘就能看出孩子可能卡在哪裡。</p>
+  <div class="cta"><p class="cta-t">免費測會考卡在哪</p><p class="cta-u">yuchengtutor.com/quiz/</p></div>
+  <h3 class="src-h">資料來源</h3>
+  {''.join(f'<p class="src">{E(s)}</p>' for s in srcs)}
+  <p class="brand"><b>宇誠文理家教團</b>　yuchengtutor.com</p>
+  {foot(TOTAL + 3)}
+</section>""")
 
-# footer
-footer = sec.footer.paragraphs[0]; footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
-run(footer, "宇誠文理家教團｜115 年會考各科最多人選錯的 10 題｜資料：心測中心 115 年試題分析", 8, False, MUTED)
+CSS = f"""
+@font-face {{ font-family: "Yucheng Hand"; src: url("file://{HAND}"); }}
+@page {{ size: A4; margin: 0; }}
+* {{ box-sizing: border-box; margin: 0; padding: 0; }}
+html, body {{ background: {PAPER}; }}
+body {{ font-family: "Noto Sans TC", sans-serif; color: {TEXT}; font-size: 10.5pt; line-height: 1.75;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; font-variant-numeric: tabular-nums; }}
+.page {{ width: 210mm; height: 297mm; padding: 22mm 22mm 20mm; position: relative; overflow: hidden;
+         background: {PAPER}; break-after: page; }}
+.page:last-child {{ break-after: auto; }}
+h1, h2, h3, .key, .cta-t {{ font-family: "Noto Serif TC", serif; color: {INK}; font-weight: 700; }}
+.label {{ font-size: 8.5pt; letter-spacing: .25em; color: {MUTED}; }}
+.rule {{ border: 0; border-top: 1px solid {RULE}; margin: 4mm 0 5mm; }}
+.rule.short {{ width: 95mm; margin: 9mm 0 10mm; }}
+.foot {{ position: absolute; left: 22mm; right: 22mm; bottom: 11mm; display: flex; justify-content: space-between;
+         font-size: 7.5pt; color: {MUTED}; letter-spacing: .05em; }}
+.note {{ font-size: 8.5pt; color: {MUTED}; margin-top: 1.5mm; line-height: 1.6; }}
 
-doc.save(OUT)
+/* 封面 */
+.cover {{ padding-top: 78mm; }}
+.cover h1 {{ font-size: 32pt; line-height: 1.4; margin-top: 7mm; letter-spacing: .02em; }}
+.cover .sub {{ margin-top: 6mm; color: {MUTED}; font-size: 10.5pt; }}
+.key {{ font-size: 15pt; line-height: 1.6; }}
+.mark {{ position: relative; white-space: nowrap; }}
+.hand-under {{ position: absolute; left: -1%; width: 102%; bottom: -7px; height: 12px; overflow: visible; }}
+.hand-under path, .hand-circle path {{ fill: none; stroke: {PEN}; stroke-width: 1.8; stroke-linecap: round; vector-effect: non-scaling-stroke; }}
+.key-sub {{ margin-top: 5mm; font-size: 10.5pt; color: {TEXT}; }}
+.brand {{ position: absolute; left: 22mm; bottom: 22mm; font-size: 9pt; color: {MUTED}; letter-spacing: .08em; }}
+.brand b {{ color: {INK}; letter-spacing: .12em; }}
+
+/* 一覽 */
+h2 {{ font-size: 18pt; margin-bottom: 5mm; }}
+h2.mt {{ margin-top: 11mm; }}
+table.overview {{ width: 100%; border-collapse: collapse; font-size: 9.5pt; }}
+.overview th {{ text-align: left; font-weight: 700; color: {INK}; font-size: 8.5pt; line-height: 1.4;
+               padding: 0 2mm 2.5mm 0; border-bottom: 1.5px solid {INK}; vertical-align: bottom; }}
+.overview td {{ padding: 2.6mm 2mm 2.6mm 0; border-bottom: 1px solid {RULE}; }}
+td.ans {{ color: {INK}; font-weight: 700; }}
+td.trap {{ color: {PEN}; font-weight: 700; }}
+.overview + .note {{ margin-top: 4mm; }}
+.steps {{ padding-left: 6mm; }}
+.steps li {{ margin-bottom: 2mm; }}
+
+/* 題目頁 */
+.q .label {{ margin-bottom: 3mm; }}
+.qt {{ font-size: 21pt; line-height: 1.35; margin: 0; }}
+.qhead {{ display: flex; justify-content: space-between; }}
+.qno {{ display: block; font-size: 10pt; color: {MUTED}; letter-spacing: .12em; margin-bottom: 1.5mm; font-family: "Noto Sans TC", sans-serif; font-weight: 400; }}
+.passage {{ font-size: 10pt; line-height: 1.85; color: {TEXT}; border-left: 2px solid {LINE}; padding: 0 0 0 5mm; margin-bottom: 4mm; }}
+.stem {{ font-size: 11pt; color: {INK}; margin-bottom: 2mm; }}
+.opts {{ list-style: none; margin: 1mm 0 6mm 4mm; font-size: 11pt; color: {INK}; }}
+.opts li {{ margin-bottom: .6mm; }}
+.opts span {{ display: inline-block; width: 8mm; color: {MUTED}; }}
+table.data {{ border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9pt; }}
+.data th, .data td {{ border-bottom: 1px solid {RULE}; padding: 1.2mm 3mm; text-align: center; font-weight: 400; }}
+.data th {{ color: {MUTED}; }}
+.data th.rh {{ text-align: left; padding-left: 0; color: {INK}; font-weight: 700; }}
+.rates-label {{ font-size: 8.5pt; letter-spacing: .1em; color: {MUTED}; margin-bottom: 2mm; }}
+.rates {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 6mm; border-top: 1px solid {RULE}; padding-top: 3mm; }}
+.rate .opt {{ font-size: 9pt; color: {MUTED}; font-weight: 700; }}
+.rate .opt small {{ font-size: 8pt; font-weight: 400; margin-left: 2mm; letter-spacing: .1em; }}
+.rate .num {{ position: relative; display: inline-block; font-size: 15pt; color: {MUTED}; line-height: 1.5; margin: .5mm 0 1.5mm; }}
+.rate .bar {{ height: 3px; background: {PAPER_ALT}; }}
+.rate .bar i {{ display: block; height: 100%; background: {LINE}; }}
+.rate.ans .opt, .rate.ans .num {{ color: {INK}; }}
+.rate.ans .num {{ font-weight: 700; }}
+.rate.ans .bar i {{ background: {INK}; }}
+.rate.trap .opt, .rate.trap .num {{ color: {PEN}; }}
+.rate.trap .num {{ font-weight: 700; }}
+.rate.trap .bar i {{ background: {PEN}; }}
+.hand-circle {{ position: absolute; left: -22%; top: -30%; width: 144%; height: 160%; overflow: visible; }}
+.rates + .note {{ margin-top: 3mm; }}
+h3 {{ font-size: 12.5pt; margin: 6mm 0 1.5mm; }}
+.why {{ font-size: 10.5pt; }}
+.tip {{ font-family: "Yucheng Hand", "Noto Sans TC", sans-serif; color: {PEN}; font-size: 16pt; line-height: 1.6; }}
+
+/* 最後一頁 */
+.last {{ padding-top: 40mm; }}
+.big {{ font-size: 22pt; margin-bottom: 6mm; }}
+.lead {{ font-size: 11pt; color: {TEXT}; }}
+.cta {{ margin: 12mm 0 18mm; border: 1.5px solid {INK}; border-radius: 8px; padding: 7mm 8mm; text-align: center; }}
+.cta-t {{ font-size: 15pt; }}
+.cta-u {{ margin-top: 1.5mm; font-size: 15pt; font-weight: 700; color: {INK}; letter-spacing: .03em; }}
+.src-h {{ margin-top: 0; }}
+.src {{ font-size: 8.5pt; color: {MUTED}; line-height: 1.7; margin-bottom: 1.5mm; }}
+"""
+
+DOC = f"""<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&family=Noto+Sans+TC:wght@400;700&display=block" rel="stylesheet">
+<style>{CSS}</style></head><body>{''.join(pages)}</body></html>"""
+
+html_path = os.path.join(HERE, "build", "115traps.html")
+os.makedirs(os.path.dirname(html_path), exist_ok=True)
+open(html_path, "w", encoding="utf-8").write(DOC)
+
+JS = r"""
+const { chromium } = require('playwright');
+(async () => {
+  const [htmlPath, out] = process.argv.slice(2);
+  const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined;
+  const b = await chromium.launch({ proxy });
+  const p = await b.newPage();
+  await p.goto('file://' + htmlPath, { waitUntil: 'networkidle' });
+  await p.evaluate(() => document.fonts.ready);
+  const bad = await p.evaluate(() => {
+    const res = [];
+    document.querySelectorAll('.page').forEach((pg, i) => {
+      const lim = pg.getBoundingClientRect().bottom - 18 * 96 / 25.4;   // 頁尾上方
+      let max = 0;
+      pg.querySelectorAll(':scope > *:not(.foot):not(.brand)').forEach(el => { max = Math.max(max, el.getBoundingClientRect().bottom); });
+      if (max > lim) res.push(i + 1);
+    });
+    return res;
+  });
+  const fonts = await p.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family));
+  await p.pdf({ path: out, format: 'A4', printBackground: true, preferCSSPageSize: true });
+  await b.close();
+  console.log(JSON.stringify({ overflow: bad, fonts: [...new Set(fonts)] }));
+})();
+"""
+js_path = os.path.join(HERE, "build", "print.js")
+open(js_path, "w").write(JS)
+r = subprocess.run(["node", js_path, html_path, OUT], capture_output=True, text=True,
+                   env={**os.environ, "NODE_PATH": subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()})
+print(r.stdout.strip(), r.stderr.strip()[-500:])
+info = json.loads(r.stdout.strip().splitlines()[-1])
+assert not info["overflow"], f"內容超出頁面：第 {info['overflow']} 頁"
+for f in ("Noto Serif TC", "Noto Sans TC", "Yucheng Hand"):
+    assert f in info["fonts"], f"字型沒載到：{f}"
+
+prev = os.path.join(HERE, "preview")
+for f in glob.glob(os.path.join(prev, "p-*.png")):
+    os.remove(f)
+subprocess.run(["pdftoppm", "-r", "60", "-png", OUT, os.path.join(prev, "p")], check=True)
 print("saved", OUT)
