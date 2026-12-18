@@ -308,6 +308,62 @@
     margin-top: 1px;
   }
 
+  .opt-body {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .opt-zh {
+    color: var(--muted);
+    font-size: 0.85em;
+    font-weight: 400;
+    margin-left: 4px;
+  }
+
+  /* 作答後中文翻譯框 */
+  .trans-box {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--text);
+  }
+
+  .trans-label {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .trans-stem {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .review-zh {
+    margin-bottom: 10px;
+    padding: 10px 12px;
+    background: var(--paper);
+    border-left: 2px solid var(--line);
+    font-size: 0.84375rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .review-zh-stem {
+    margin-top: 6px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
   .opt-btn.is-correct {
     border-color: var(--ok);
     background: var(--ok-bg);
@@ -692,6 +748,11 @@
 
         <div class="opt-list" id="opt-list"></div>
 
+        <div class="trans-box is-hidden" id="trans-box">
+          <p class="trans-label">中文翻譯</p>
+          <div id="trans-content"></div>
+        </div>
+
         <div class="feedback-box is-hidden" id="feedback-box">
           <p class="feedback-head" id="feedback-head"></p>
           <p class="feedback-tip" id="feedback-tip"></p>
@@ -765,15 +826,17 @@
       ref: "參考題型：111–115 年會考單題字彙（熟詞多義與語境判斷）",
       passageTitle: "",
       passage: "",
+      passageZh: "",
       stem: "Leo didn't ____ to break the glass. He was just helping wash the dishes, and it fell out of his hands.",
+      zh: "Leo 不是故意打破玻璃杯的。他只是在幫忙洗碗，杯子從他手上滑了下去。",
       answer: "A",
       tip: "別只背單字一個意思，要看完整句語氣。",
       extraNote: "",
       options: [
-        { key: "A", text: "mean", reason: "正確（not mean to V 表示「不是故意的」）" },
-        { key: "B", text: "mind", reason: "混淆形近字 mean／mind，且忽略 mind 後面須接 V-ing" },
-        { key: "C", text: "remember", reason: "看到「不小心出錯」就聯想「記得／忘記」，未讀懂否定語意" },
-        { key: "D", text: "agree", reason: "不熟 mean to V 的用法，只好猜一個動詞" }
+        { key: "A", text: "mean", zh: "故意；打算", reason: "正確（not mean to V 表示「不是故意的」）" },
+        { key: "B", text: "mind", zh: "介意", reason: "混淆形近字 mean／mind，且忽略 mind 後面須接 V-ing" },
+        { key: "C", text: "remember", zh: "記得", reason: "看到「不小心出錯」就聯想「記得／忘記」，未讀懂否定語意" },
+        { key: "D", text: "agree", zh: "同意", reason: "不熟 mean to V 的用法，只好猜一個動詞" }
       ]
     },
     {
@@ -782,15 +845,17 @@
       ref: "參考題型：111–115 年會考時態題（for + 一段時間搭配過去已結束動作）",
       passageTitle: "",
       passage: "",
+      passageZh: "",
       stem: "Ms. Lin ____ in Tainan for ten years before she moved to Taipei in 2022. Now she teaches at a school here.",
+      zh: "林老師在 2022 年搬到台北之前，曾在台南住了十年。現在她在這裡的一所學校教書。",
       answer: "C",
       tip: "別只抓關鍵字，先看動作現在結束了沒。",
       extraNote: "補充說明：兩個過去動作有先後時，最標準是過去完成式 had lived；但句中已用 before 交代先後順序，所以用過去式 lived 也正確，選項中也沒有 had lived。",
       options: [
-        { key: "A", text: "has lived", reason: "看到 for ten years 就反射選現在完成式，忽略動作已結束" },
-        { key: "B", text: "lives", reason: "看到最後一句 Now 用現在式，誤把前半句也寫成現在式" },
-        { key: "C", text: "lived", reason: "正確（搬到台北前動作已結束，用過去簡單式）" },
-        { key: "D", text: "will live", reason: "未注意過去時間 in 2022，誤判為未來計畫" }
+        { key: "A", text: "has lived", zh: "已經住了（現在完成式）", reason: "看到 for ten years 就反射選現在完成式，忽略動作已結束" },
+        { key: "B", text: "lives", zh: "住在（現在簡單式）", reason: "看到最後一句 Now 用現在式，誤把前半句也寫成現在式" },
+        { key: "C", text: "lived", zh: "曾住過（過去簡單式）", reason: "正確（搬到台北前動作已結束，用過去簡單式）" },
+        { key: "D", text: "will live", zh: "將會住（未來式）", reason: "未注意過去時間 in 2022，誤判為未來計畫" }
       ]
     },
     {
@@ -798,16 +863,18 @@
       skill: "代名詞指涉",
       ref: "參考題型：111–115 年會考閱讀代名詞指稱題（跨句指涉與就近原則陷阱）",
       passageTitle: "",
-      passage: "Mia always checks her phone in bed at night. Her mom says the bright light from the phone screen is bad for her eyes. Now Mia leaves <strong>it</strong> in the living room before going to sleep.",
-      stem: "What does <strong>it</strong> refer to?",
-      answer: "B",
-      tip: "代名詞不一定指最近的字，要代回去讀。",
+      passage: "Last month, Ben's class started a \"phone-free lunch\" rule. Before lunch, everyone has to put his or her phone into a box on the teacher's desk, and no one can take it back until the bell rings. At first, Ben hated the idea. He was afraid that he would miss messages from his friends in other classes. However, after a week, he began to notice something different. Instead of looking down at their screens, his classmates were talking and laughing with one another. Ben even found out that Kevin, the quiet boy who sits behind him, loves drawing comics as much as he does. Now the two of them spend lunchtime planning a comic story together. Ben says <strong>it</strong> is the best thing that has happened to his class this year.",
+      passageZh: "上個月，Ben 的班上開始實施「無手機午餐」規定。午餐前，每個人都必須把手機放進老師桌上的盒子裡，直到上課鐘響才能拿回去。一開始，Ben 很討厭這個想法，他怕會漏掉其他班朋友傳來的訊息。然而，一週後，他開始注意到不一樣的變化：同學們不再低頭看螢幕，而是彼此聊天、開懷大笑。Ben 甚至發現，坐在他後面那個安靜的男孩 Kevin，竟然和他一樣喜歡畫漫畫。現在他們倆午餐時間都會一起構思漫畫故事。Ben 說，「這件事」是今年班上發生過最棒的事。",
+      stem: "What does <strong>it</strong> in the last sentence refer to?",
+      zh: "最後一句中的 it 指的是什麼？",
+      answer: "C",
+      tip: "代名詞要代回原句讀，看整段在講什麼，不是找最近的名詞。",
       extraNote: "",
       options: [
-        { key: "A", text: "The phone screen.", reason: "套用就近原則抓前一句最靠近的單數名詞 screen，沒結合動詞 leaves 判斷" },
-        { key: "B", text: "Her phone.", reason: "正確（睡前放在客廳的是手機）" },
-        { key: "C", text: "The bright light.", reason: "只抓前一句主詞 light，忽略「放在客廳」不合常理" },
-        { key: "D", text: "Her bed.", reason: "看到第一句的 bed 就亂連，沒讀懂後句情境" }
+        { key: "A", text: "Ben's phone.", zh: "Ben 的手機", reason: "前文 take it back 的 it 是手機，就以為每個 it 都一樣" },
+        { key: "B", text: "The comic story.", zh: "那篇漫畫故事", reason: "套用就近原則，抓最後一句前最近的名詞" },
+        { key: "C", text: "The phone-free lunch rule.", zh: "「無手機午餐」規定", reason: "正確（全文從討厭到喜歡的都是這個規定）" },
+        { key: "D", text: "The box on the teacher's desk.", zh: "老師桌上的盒子", reason: "只記得細節，沒讀懂全文轉折" }
       ]
     },
     {
@@ -815,33 +882,37 @@
       skill: "閱讀主旨",
       ref: "參考題型：111–115 年會考短文主旨題（辨別全文核心 vs. 單一細節）",
       passageTitle: "",
-      passage: "More and more drink shops in Taiwan have stopped giving out free plastic straws. Some offer paper ones, and others use special lids so people can drink without a straw. At first, a few customers felt it was not convenient, but now many bring their own cups. These small steps are helping make less trash every day.",
+      passage: "Many people believe that the best way to remember new English words is to write them down again and again. However, an experiment at a junior high school shows that this may not be true. In the experiment, one group of students copied each new word ten times. Another group spent the same amount of time using the words to make sentences about their own lives, such as \"My cat is so curious that it opens every bag I bring home.\" One week later, both groups took the same test. The students who had made their own sentences remembered almost twice as many words. The teachers believe this is because the words were connected to real things in the students' lives, so they were easier to remember. \"Copying uses your hand,\" one teacher said, \"but making sentences uses your head.\"",
+      passageZh: "許多人相信，背英文新單字最好的方法就是一寫再寫。然而，一所國中的實驗顯示，事實可能並非如此。在這項實驗中，一組學生把每個新單字抄寫十遍；另一組則花同樣的時間，用這些單字造出與自己生活相關的句子，例如：「我的貓好奇心太重了，我帶回家的每個袋子牠都會打開。」一週後，兩組參加同一份測驗，自己造句的學生記住的單字數量幾乎是抄寫組的兩倍。老師認為，這是因為單字和學生真實生活中的事物產生了連結，所以更容易記住。「抄寫用的是你的手，」一位老師說，「但造句用的是你的腦。」",
       stem: "What is the reading mainly about?",
-      answer: "D",
-      tip: "主旨要包住全文重點，別被單一細節騙。",
+      zh: "這篇文章主要在談論什麼？",
+      answer: "B",
+      tip: "主旨題的正解通常會換句話說，不會照抄原文；先找 However 這類轉折。",
       extraNote: "",
       options: [
-        { key: "A", text: "Why paper straws are not convenient.", reason: "把文中兩個不相干的細節（紙吸管、不方便）亂拼湊" },
-        { key: "B", text: "Why fewer people buy drinks in Taiwan.", reason: "扭曲文意，把少數顧客覺得不方便誇大成「買飲料的人變少」" },
-        { key: "C", text: "What kind of cup lids are the most popular.", reason: "以偏概全，只拿其中一個做法（特殊杯蓋）當成全文主旨" },
-        { key: "D", text: "How drink shops are helping make less trash.", reason: "正確（涵蓋全文做法與最終目的）" }
+        { key: "A", text: "Why students should copy new words more often.", zh: "為什麼學生應該更常抄寫新單字", reason: "只看第一句大家的想法，沒看到 However 後面的轉折" },
+        { key: "B", text: "A way of learning words that works better than copying them.", zh: "一種比抄寫更有效的單字學習方法", reason: "正確（換句話說涵蓋全文）" },
+        { key: "C", text: "How teachers can write better English tests.", zh: "老師要如何出更好的英文考卷", reason: "抓到 test 這個細節就當主旨" },
+        { key: "D", text: "Why some students forget words after one week.", zh: "為什麼有些學生一週後就會忘記單字", reason: "把 One week later 這個細節扭曲成主旨" }
       ]
     },
     {
       id: 5,
       skill: "推論",
       ref: "參考題型：111–115 年會考公告推論題（跨線索日期推導 vs. 直接細節干擾）",
-      passageTitle: "Green Park Library Notice",
-      passage: "Our main reading room will be closed for painting from July 3 to July 7. During this time, you can still return books using the book box outside the front door. However, borrowing books will not be possible until July 8.",
-      stem: "What can we infer from the notice?",
+      passageTitle: "Sunshine Swimming Pool – Summer Classes",
+      passage: "Want to learn to swim this summer? Our classes are open to children aged 7 to 12.<br>• Class A: Mon. &amp; Wed. 9:00–10:30 a.m.<br>• Class B: Tue. &amp; Thu. 2:00–3:30 p.m.<br>• Class C: Sat. 9:00–10:30 a.m.<br>Each class lasts four weeks and starts on July 6. Students who sign up before June 20 will get 10% off. Please bring your own swimming cap, or you can buy one at the front desk for NT$150. When there is a thunderstorm, the class will be stopped, and a make-up class will be held on the following Sunday.",
+      passageZh: "陽光游泳池——暑期課程：今年夏天想學游泳嗎？本課程開放 7 至 12 歲兒童參加。A 班：週一與週三 9:00–10:30；B 班：週二與週四 14:00–15:30；C 班：週六 9:00–10:30。每班為期四週，於 7 月 6 日開課。6 月 20 日前報名可享九折優惠。請自備泳帽，或於櫃檯以新台幣 150 元購買。若遇雷雨將停課，並於次個週日補課。",
+      stem: "Ken is 10 years old. In July, he goes to a science camp from 8 a.m. to 4 p.m. every weekday. What can we infer from the notice?",
+      zh: "Ken 今年 10 歲，整個七月的平日上午 8 點到下午 4 點都要參加科學營。根據這則公告，我們可以推論出什麼？",
       answer: "B",
-      tip: "把文中線索合起來推，別只挑原句或腦補。",
+      tip: "推論題要把兩、三個線索合起來，題目給的人物條件一定要用到。",
       extraNote: "",
       options: [
-        { key: "A", text: "The main reading room will be closed for painting.", reason: "文中已直接寫明的事實，不是推論出的結論" },
-        { key: "B", text: "People who want to borrow books on July 6 have to come back another day.", reason: "正確（結合 7/3–7/7 區間與「7/8 才可借書」推導得出）" },
-        { key: "C", text: "People must wait until July 8 to return books.", reason: "混淆「借書」與「還書」規定，沒看懂仍可用還書箱" },
-        { key: "D", text: "The library is closing because it needs more books.", reason: "沒看懂休館原因（for painting），憑常識自行腦補" }
+        { key: "A", text: "Ken is too old to take any of the swimming classes.", zh: "Ken 年紀太大，無法參加任何游泳班", reason: "年齡範圍沒看清楚" },
+        { key: "B", text: "Ken can only join Class C, and he may sometimes have a class on Sunday.", zh: "Ken 只能參加 C 班，而且有時可能要在週日上課", reason: "正確（結合營隊時間、課表、雷雨補課三個線索）" },
+        { key: "C", text: "Ken can join Class B because it starts after 2 p.m.", zh: "Ken 可以參加 B 班，因為它在下午 2 點後開始", reason: "漏看營隊到下午 4 點" },
+        { key: "D", text: "Ken will get 10% off if he signs up on July 6.", zh: "如果 Ken 在 7 月 6 日報名，可以享有九折優惠", reason: "把開課日當成優惠截止日" }
       ]
     }
   ];
@@ -876,6 +947,8 @@
   var qPassage = document.getElementById("q-passage");
   var qStem = document.getElementById("q-stem");
   var optList = document.getElementById("opt-list");
+  var transBox = document.getElementById("trans-box");
+  var transContent = document.getElementById("trans-content");
   var feedbackBox = document.getElementById("feedback-box");
   var feedbackHead = document.getElementById("feedback-head");
   var feedbackTip = document.getElementById("feedback-tip");
@@ -952,6 +1025,8 @@
     qStem.innerHTML = q.stem;
     optList.innerHTML = "";
 
+    transBox.classList.add("is-hidden");
+    transContent.innerHTML = "";
     feedbackBox.classList.add("is-hidden");
     feedbackBox.classList.remove("is-correct", "is-wrong");
     nextWrap.classList.add("is-hidden");
@@ -962,7 +1037,7 @@
       btn.type = "button";
       btn.className = "opt-btn";
       btn.setAttribute("data-key", opt.key);
-      btn.innerHTML = '<span class="opt-key">' + opt.key + '</span><span>' + opt.text + "</span>";
+      btn.innerHTML = '<span class="opt-key">' + opt.key + '</span><span class="opt-body">' + opt.text + "</span>";
       btn.addEventListener("click", function () {
         handleChoice(opt.key);
       });
@@ -979,10 +1054,29 @@
     var buttons = optList.querySelectorAll(".opt-btn");
     Array.prototype.forEach.call(buttons, function (btn) {
       var k = btn.getAttribute("data-key");
+      var optObj = q.options.filter(function (o) { return o.key === k; })[0];
       btn.disabled = true;
       if (k === q.answer) btn.classList.add("is-correct");
       if (k === chosenKey && !isCorrect) btn.classList.add("is-wrong");
+      if (optObj && optObj.zh) {
+        var body = btn.querySelector(".opt-body");
+        if (body && !body.querySelector(".opt-zh")) {
+          var zhSpan = document.createElement("span");
+          zhSpan.className = "opt-zh";
+          zhSpan.textContent = "（" + optObj.zh + "）";
+          body.appendChild(zhSpan);
+        }
+      }
     });
+
+    if (q.passageZh) {
+      transContent.innerHTML =
+        "<p>" + q.passageZh + "</p>" +
+        '<p class="trans-stem">題目：' + q.zh + "</p>";
+    } else {
+      transContent.innerHTML = "<p>" + q.zh + "</p>";
+    }
+    transBox.classList.remove("is-hidden");
 
     feedbackBox.classList.remove("is-hidden");
     feedbackBox.classList.add(isCorrect ? "is-correct" : "is-wrong");
@@ -1028,8 +1122,13 @@
       item.className = "review-item";
       var optHtml = q.options.map(function (o) {
         var mark = o.key === q.answer ? "（正解）" : (o.key === chosen ? "（你的選擇）" : "");
-        return "<li><strong>" + o.key + "</strong> " + o.text + mark + " — " + o.reason + "</li>";
+        var optZh = o.zh ? '<span class="opt-zh">（' + o.zh + "）</span>" : "";
+        return "<li><strong>" + o.key + "</strong> " + o.text + optZh + mark + " — " + o.reason + "</li>";
       }).join("");
+
+      var zhHtml = q.passageZh
+        ? '<div class="review-zh"><p>中譯：' + q.passageZh + '</p><p class="review-zh-stem">題目：' + q.zh + "</p></div>"
+        : '<div class="review-zh"><p>中譯：' + q.zh + "</p></div>";
 
       item.innerHTML =
         '<div class="review-item-head">' +
@@ -1037,6 +1136,7 @@
           '<span class="review-badge ' + (ok ? "is-ok" : "is-weak") + '">' + (ok ? "答對" : "答錯") + "</span>" +
         "</div>" +
         '<p class="review-ans-line">你的選擇：' + chosen + "｜正確答案：" + q.answer + "</p>" +
+        zhHtml +
         '<ul class="review-opts">' + optHtml + "</ul>" +
         (q.extraNote ? '<p class="review-extra">' + q.extraNote + "</p>" : "");
       reviewList.appendChild(item);
@@ -1056,10 +1156,22 @@
     }
 
     var gradeNote = "";
-    if (gradeText === "國一" && weakSkills.indexOf("時態") !== -1) {
-      gradeNote = "時態題用到的完成式是國二以後才教，還沒學過答錯很正常，先把基礎打穩。";
+    if (gradeText === "國一") {
+      gradeNote = correctCount >= 4
+        ? "國一就有這個程度很不錯，閱讀已經超前學校進度。"
+        : "完成式和長篇閱讀國一還沒教完，錯這些很正常；現在先把單字量和基本句型打穩，國三會輕鬆很多。";
+    } else if (gradeText === "國二") {
+      gradeNote = correctCount >= 4
+        ? "國二有這個成績很有競爭力，接下來把閱讀速度練起來。"
+        : "國二是拉開差距的一年，時態和閱讀策略趁現在補，國三才有時間刷題。";
     } else if (gradeText === "國三") {
-      gradeNote = "離會考只剩幾個月，弱點越早補越來得及。";
+      if (correctCount === 5) {
+        gradeNote = "基礎很穩，接下來要練整份題本的速度和穩定度，衝 A++。";
+      } else if (correctCount === 4) {
+        gradeNote = "離 A++ 只差一點，錯的那一類題要針對練。";
+      } else {
+        gradeNote = "離會考只剩約五個月，題組閱讀佔會考英文一大半分數，弱項要現在開始補。";
+      }
     }
 
     if (gradeNote) {
