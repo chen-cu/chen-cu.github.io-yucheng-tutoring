@@ -146,16 +146,16 @@ def frame(t):
     t3=S[3]
     txt(540,Y2-600,'罰鍰',200,INK,'H',alpha=eout(seg(t,t3-.3,t3+.1)),sc=back(seg(t,t3-.3,t3+.1)))
     txt(540,Y2-450,'（就是罰錢）',44,GREY,700,alpha=eout(seg(t,t3,t3+.3)))
-    txt(540,Y2-320,'＝ 處罰',130,RED,'H',alpha=eout(seg(t,t3+.5,t3+.8)),sc=back(seg(t,t3+.5,t3+.8)))
-    dur=E[3]-t3
-    for i,(x,lt,lab,why,tt) in enumerate([(290,'(A)','正向誘因','不是獎勵',t3+.30*dur),(790,'(D)','刑事處罰','不是刑罰',t3+.55*dur)]):
-        al=eout(seg(t,t3+.9,t3+1.2))
+    # 對旁白：「這是處罰」+1.1、「不是獎勵」+2.1、「也不是刑罰」+2.9、「A 跟 D 先刪掉」+4.1（vo 秒數換算）
+    txt(540,Y2-320,'＝ 處罰',130,RED,'H',alpha=eout(seg(t,t3+1.0,t3+1.3)),sc=back(seg(t,t3+1.0,t3+1.3)))
+    for i,(x,lt,lab,why,tw_) in enumerate([(290,'(A)','正向誘因','不是獎勵',t3+2.0),(790,'(D)','刑事處罰','不是刑罰',t3+2.8)]):
+        al=eout(seg(t,t3+1.4,t3+1.7))
         card(x-225,Y2-150,x+225,Y2+150,al)
         txt(x,Y2-80,lt,56,RED,900,alpha=al)
         txt(x,Y2+10,lab,58,INK,900,alpha=al)
-        cross(x,Y2-30,150,seg(t,tt,tt+.5))
-        txt(x,Y2+250,why,90,RED,'H',alpha=eout(seg(t,tt+.2,tt+.5)),sc=back(seg(t,tt+.2,tt+.5)))
-    txt(540,Y2+470,'罰鍰是行政罰',70,INK,'H',alpha=eout(seg(t,t3+.75*dur,t3+.75*dur+.3)))
+        txt(x,Y2+250,why,90,RED,'H',alpha=eout(seg(t,tw_,tw_+.3)),sc=back(seg(t,tw_,tw_+.3)))
+        cross(x,Y2-30,150,seg(t,t3+4.0+i*.35,t3+4.4+i*.35))
+    txt(540,Y2+470,'罰鍰是行政罰',70,INK,'H',alpha=eout(seg(t,t3+3.2,t3+3.5)))
     # ===== S3 B 陷阱：立法院 vs 臺北市議會
     t4=S[4]; t5=S[5]
     ba=eout(seg(t,t4-.4,t4))
