@@ -3,6 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Analytics 4|評估 ID 在下方兩處,更換資源時「每一頁」的兩處都要改 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-68QYFS7PCG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-68QYFS7PCG');
+</script>
 <meta name="robots" content="noindex">
 
 <title>5 題測出你會考數學卡在哪｜宇誠文理家教團</title>
@@ -895,6 +904,7 @@
   });
 
   btnStart.addEventListener("click", function () {
+    if (typeof window.gtag === "function") window.gtag("event", "quiz_start", { quiz_subject: "math" });
     currentIndex = 0;
     userAnswers = [];
     screenIntro.classList.add("is-hidden");
@@ -1034,6 +1044,7 @@
 
     var gradeText = selectedGrade || "國中生";
     resultScore.textContent = "答對 " + correctCount + " / " + QUESTIONS.length + " 題";
+    if (typeof window.gtag === "function") window.gtag("event", "quiz_complete", { quiz_subject: "math", score: correctCount });
     resultGrade.textContent = gradeText;
 
     if (weakSkills.length === 0) {
