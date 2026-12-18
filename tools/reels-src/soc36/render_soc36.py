@@ -37,7 +37,7 @@ sys.path.insert(0,HERE)
 from timing_soc36 import T, TOTAL
 S=[a for a,b in T]; E=[b for a,b in T]
 Y0,Y1,Y2,Y3,Y4,Y5=700,2600,4500,6400,8300,10200
-KEYS=[(0,Y0),(E[0],Y0),(S[1],Y1),(E[2]+2.4,Y1),(S[3],Y2),(E[3],Y2),(S[4],Y3),(E[5],Y3),(S[6],Y4),(E[6],Y4),(S[7],Y5),(TOTAL,Y5)]
+KEYS=[(0,Y0),(E[0],Y0),(S[1],Y1),(E[2]+1.95,Y1),(S[3],Y2),(E[3],Y2),(S[4],Y3),(E[5],Y3),(S[6],Y4),(E[6],Y4),(S[7],Y5),(TOTAL,Y5)]
 def cam(t):
     for a,b in zip(KEYS,KEYS[1:]):
         if t<=b[0]:
@@ -50,7 +50,7 @@ class V:
 SUBS=[(S[0],E[0]+.4,[('這題看起來是常識，卻有',INK),('超過四成',RED),('考生選錯',INK)]),
       (S[1],E[1]+.4,[('臺北市的競選廣告條例，',INK),('哪個最適當？',RED)]),
       (S[2],S[3]-.1,[('先想',INK),('三秒',RED)]),
-      (S[3],E[3]+.4,[('罰錢是',INK),('處罰',RED),('：不是獎勵，也不是',INK),('刑罰',RED)]),
+      (S[3],E[3]+.4,[('罰鍰是',INK),('處罰',RED),('：不是獎勵，也不是',INK),('刑罰',RED)]),
       (S[4],E[4]+.4,[('三成',RED),('考生選 B，以為要',INK),('立法院',RED),('修',INK)]),
       (S[5],E[5]+.4,[('自治條例歸',INK),('臺北市議會',RED),('，不歸立法院',INK)]),
       (S[6],E[6]+.4,[('答案 C：不服處分，可以',INK),('提起訴願',RED)]),
@@ -137,25 +137,25 @@ def frame(t):
         txt(185,y,lab,42,INK,800,'lm',alpha=al,sc=sc)
     sprite('xy_think',190,Y1+700,240,eout(seg(t,S[2],S[2]+.3)),back(seg(t,S[2],S[2]+.3)),rot=3*math.sin(t*3))
     for k,n in enumerate('321'):
-        t0=E[2]+.05+k*.78
+        t0=E[2]+.05+k*.68
         p=seg(t,t0,t0+.25); q=1-seg(t,t0+.6,t0+.75)
         if p>0 and q>0:
             txt(620,Y1+580,n,200,RED,'H',alpha=min(eout(p),q),sc=back(p))
             ring(620,Y1+580,75+45*eout(seg(t,t0,t0+.7)),RED,q*.7,6)
     # ===== S2 罰鍰＝處罰 → 刪 A、D
     t3=S[3]
-    txt(540,Y2-600,'罰鍰',200,INK,'H',alpha=eout(seg(t,t3-.3,t3+.1)),sc=back(seg(t,t3-.3,t3+.1)))
-    txt(540,Y2-450,'（就是罰錢）',44,GREY,700,alpha=eout(seg(t,t3,t3+.3)))
-    # 對旁白：「這是處罰」+1.1、「不是獎勵」+2.1、「也不是刑罰」+2.9、「A 跟 D 先刪掉」+4.1（vo 秒數換算）
-    txt(540,Y2-320,'＝ 處罰',130,RED,'H',alpha=eout(seg(t,t3+1.0,t3+1.3)),sc=back(seg(t,t3+1.0,t3+1.3)))
-    for i,(x,lt,lab,why,tw_) in enumerate([(290,'(A)','正向誘因','不是獎勵',t3+2.0),(790,'(D)','刑事處罰','不是刑罰',t3+2.8)]):
-        al=eout(seg(t,t3+1.4,t3+1.7))
+    txt(540,Y2-600,'罰鍰',200,INK,'H',alpha=eout(seg(t,t3-.5,t3-.15)),sc=back(seg(t,t3-.5,t3-.15)))
+    txt(540,Y2-450,'（就是罰錢）',44,GREY,700,alpha=eout(seg(t,t3-.3,t3)))
+    # 對旁白：「這是處罰」+0、「不是獎勵」+1.06、「也不是刑罰」+1.86、「A 跟 D 先刪掉」+3.0
+    txt(540,Y2-320,'＝ 處罰',130,RED,'H',alpha=eout(seg(t,t3,t3+.3)),sc=back(seg(t,t3,t3+.3)))
+    for i,(x,lt,lab,why,tw_) in enumerate([(290,'(A)','正向誘因','不是獎勵',t3+1.0),(790,'(D)','刑事處罰','不是刑罰',t3+1.8)]):
+        al=eout(seg(t,t3+.4,t3+.7))
         card(x-225,Y2-150,x+225,Y2+150,al)
         txt(x,Y2-80,lt,56,RED,900,alpha=al)
         txt(x,Y2+10,lab,58,INK,900,alpha=al)
         txt(x,Y2+250,why,90,RED,'H',alpha=eout(seg(t,tw_,tw_+.3)),sc=back(seg(t,tw_,tw_+.3)))
-        cross(x,Y2-30,150,seg(t,t3+4.0+i*.35,t3+4.4+i*.35))
-    txt(540,Y2+470,'罰鍰是行政罰',70,INK,'H',alpha=eout(seg(t,t3+3.2,t3+3.5)))
+        cross(x,Y2-30,150,seg(t,t3+2.95+i*.35,t3+3.35+i*.35))
+    txt(540,Y2+470,'罰鍰是行政罰',70,INK,'H',alpha=eout(seg(t,t3+2.2,t3+2.5)))
     # ===== S3 B 陷阱：立法院 vs 臺北市議會
     t4=S[4]; t5=S[5]
     ba=eout(seg(t,t4-.4,t4))
@@ -192,7 +192,7 @@ def frame(t):
     # ===== S5 紅筆一招＋CTA
     t7=S[7]; t8=S[8]
     txt(540,Y5-640,'紅筆一招',64,RED,900,alpha=eout(seg(t,t7-.2,t7+.2)))
-    txt(540,Y5-480,'自治條例 → 找議會',104,INK,'H',alpha=eout(seg(t,t7+.6,t7+.9)),sc=back(seg(t,t7+.6,t7+.9)))
+    txt(540,Y5-480,'自治條例 → 找議會',104,INK,'H',alpha=eout(seg(t,t7+.2,t7+.5)),sc=back(seg(t,t7+.2,t7+.5)))
     txt(540,Y5-300,'不服處分 → 提訴願',104,RED,'H',alpha=eout(seg(t,t7+2.0,t7+2.3)),sc=back(seg(t,t7+2.0,t7+2.3)))
     wline([(150,Y5-200),(930,Y5-200)],seg(t,t7+2.6,t7+3.1),RED,8)
     sprite('xy_smile',200,Y5+420,320,eout(seg(t,t8-.3,t8)),back(seg(t,t8-.3,t8)),rot=4*math.sin(t*5))
@@ -204,11 +204,12 @@ def frame(t):
     d.rectangle((0,0,W*SS,150*SS),fill=CREAM+(255,)); d.line((60*SS,150*SS,W*SS-60*SS,150*SS),fill=RULE,width=2*SS)
     d.text((W*SS/2,82*SS),'這題錯在哪？',font=F(66*SS,900),fill=INK,anchor='mm')
     d.rectangle((0,1620*SS,W*SS,H*SS),fill=CREAM+(255,))
-    for a,b,parts in SUBS:
+    for j,(a,b,parts) in enumerate(SUBS):
+        if j+1<len(SUBS): b=min(b,SUBS[j+1][0])
         if a<=t<b:
-            p=eout(seg(t,a,a+.25)); q=1-seg(t,b-.15,b)
+            p=1.0 if j==0 or SUBS[j-1][1]>=a else eout(seg(t,a,a+.2)); q=1.0 if j+1<len(SUBS) else 1-seg(t,b-.15,b)
             f=F(52*SS,800); tw_=sum(f.getlength(s) for s,_ in parts)
-            x=W*SS/2-tw_/2; y=(1720+30*(1-p))*SS
+            x=W*SS/2-tw_/2; y=1720*SS
             for s,c in parts:
                 d.text((x,y),s,font=f,fill=c+(int(255*min(p,q)),),anchor='lm'); x+=f.getlength(s)
     d.text((W*SS-40*SS,1880*SS),'改編自 115 會考社會第 36 題',font=F(26*SS,500),fill=GREY,anchor='rm')
