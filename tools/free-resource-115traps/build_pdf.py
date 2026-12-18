@@ -4,8 +4,9 @@
 （網站 css/style.css、《錯題，不是粗心。》、IG「老師的紅筆」卡）：
   - 米白紙底 #faf8f3、深墨藍字、淡藍細線，不用整塊色底的標題列／表頭
   - 標題 Noto Serif TC、內文 Noto Sans TC（Google Fonts）
-  - 紅色只當「老師的紅筆」：陷阱選項、手寫圈線、家長破解法手寫句
-  - 手寫字：AbbrFesFont（justfont，SIL OFL 1.1），首次執行自動下載到 ~/.cache/yucheng-font
+  - 紅色只當「老師的紅筆」：陷阱選項、手繪圈線
+  - 家長破解法用內文黑體粗體（12/18 手寫字型會缺字變形，已拿掉）
+  - 會考等級用「拿 A／B／C」說，不用「精熟／基礎級」
   - 拿掉綠色（不在品牌色票裡）；正解用深墨藍
 用法：python3 build_pdf.py [輸出.pdf]（預設：115會考各科最多人選錯的10題.pdf，並重產 preview/）
 需要：node + playwright（雲端環境已內建 Chromium）、pdftoppm
@@ -19,10 +20,6 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "115會考各科�
 INK = "#1d2d3f"; TEXT = "#333a41"; MUTED = "#6e6a60"; PAPER = "#faf8f3"; PAPER_ALT = "#f2efe7"
 LINE = "#d9d3c6"; ACCENT = "#7f6428"; PEN = "#b5352f"; RULE = "#c9d6e3"  # RULE：《錯題》分類表的淡藍橫線
 
-CACHE = os.path.expanduser("~/.cache/yucheng-font")
-HAND = os.path.join(CACHE, "font", "AbbrFesFont.ttf")
-if not os.path.exists(HAND):
-    subprocess.run(["git", "clone", "--depth", "1", "https://github.com/justfont/AbbrFesFont", CACHE], check=True)
 
 QS = [
  dict(subj="國文", no=21, title="從誰的角度看？", page="p.26", n="180,939",
@@ -57,7 +54,7 @@ QS = [
         "對於甲、乙兩人的作法，下列判斷何者正確？"],
   opts=["甲、乙皆正確", "甲、乙皆錯誤", "甲正確，乙錯誤", "甲錯誤，乙正確"],
   rates=[46.70, 9.09, 27.11, 16.83], ans="C", trap="A", basic=("A", 55.22, 19.74),
-  extra="連精熟級考生都有 43.11% 選 A，比選對的 42.75% 還多。",
+  extra="連會考拿 A 的孩子都有 43.11% 選 A，比選對的 42.75% 還多。",
   why="記得「角平分線上的點到兩邊等距」，就以為乙也對。但乙的交點只保證到 BC、CD、AD 三邊等距，要到 AB 也等距，平行四邊形必須四邊等長（菱形）。題目特別給 AB = 20、AD = 21，就是在告訴你它不是菱形。",
   tip="問孩子「題目給的每個數字，你都用到了嗎？」沒用到的數字，常常就是陷阱的提示。"),
  dict(subj="數學", no=20, title="用一個例子驗算", page="p.24", n="181,013",
@@ -124,7 +121,7 @@ pages.append(f"""
   <h1>115 年會考<br>各科最多人選錯的 10 題</h1>
   <p class="sub">每科 2 題，全部取自心測中心公布的官方選答率，附錯因與家長破解法</p>
   <hr class="rule short">
-  <p class="key">10 題裡有 6 題，<span class="mark">基礎級的孩子選錯的比選對的多{UNDER}</span></p>
+  <p class="key">10 題裡有 6 題，<span class="mark">會考拿 B 的孩子選錯的比選對的多{UNDER}</span></p>
   <p class="key-sub">而且大家錯在同一個選項。這些不是粗心，是同一個觀念沒弄懂。</p>
   <p class="brand"><b>宇誠文理家教團</b>　孩子的專屬家教團隊</p>
 </section>""")
@@ -142,11 +139,11 @@ pages.append(f"""
 <section class="page">
   <h2>10 題一覽</h2>
   <table class="overview">
-    <thead><tr><th>科目</th><th>題號</th><th>正解</th><th>最多人選的<br>錯誤選項</th><th>基礎級<br>選這個錯誤選項</th><th>基礎級<br>選對</th></tr></thead>
+    <thead><tr><th>科目</th><th>題號</th><th>正解</th><th>最多人選的<br>錯誤選項</th><th>拿 B 的孩子<br>選這個錯誤選項</th><th>拿 B 的孩子<br>選對</th></tr></thead>
     <tbody>{''.join(rows)}</tbody>
   </table>
-  <p class="note">「基礎級選這個錯誤選項」為紅色粗體的題目，表示基礎級考生選錯的人比選對的還多。</p>
-  <p class="note">「基礎級」是會考表現等級為基礎的考生，人數最多的一群。</p>
+  <p class="note">紅色粗體：會考拿 B 的孩子，選這個錯誤選項的人比選對的還多。</p>
+  <p class="note">會考每科成績分 A、B、C 三級，B 是人數最多的中間程度（心測中心稱為「基礎」）。</p>
   <h2 class="mt">怎麼用這份資料</h2>
   <ol class="steps">{''.join(f'<li>{E(s)}</li>' for s in steps)}</ol>
   {foot(2)}
@@ -171,7 +168,7 @@ for i, q in enumerate(QS, 1):
         cells.append(f'<div class="rate {cls}"><div class="opt">{L[k]}<small>{tag}</small></div>'
                      f'<div class="num">{pct(r)}{circ}</div><div class="bar"><i style="width:{r:.2f}%"></i></div></div>')
     b = q["basic"]
-    note = f"基礎級考生：選 {b[0]} 的有 {pct(b[1])}，選對的有 {pct(b[2])}。" + q.get("extra", "")
+    note = f"會考拿 B 的孩子：選 {b[0]} 的有 {pct(b[1])}，選對的有 {pct(b[2])}。" + q.get("extra", "")
     pages.append(f"""
 <section class="page q">
   <p class="label qhead"><span>{q['subj']}　第 {q['no']} 題</span><span>{i} / {TOTAL}</span></p>
@@ -204,7 +201,6 @@ pages.append(f"""
 </section>""")
 
 CSS = f"""
-@font-face {{ font-family: "Yucheng Hand"; src: url("file://{HAND}"); }}
 @page {{ size: A4; margin: 0; }}
 * {{ box-sizing: border-box; margin: 0; padding: 0; }}
 html, body {{ background: {PAPER}; }}
@@ -277,7 +273,7 @@ table.data {{ border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9pt; }}
 .rates + .note {{ margin-top: 3mm; }}
 h3 {{ font-size: 12.5pt; margin: 6mm 0 1.5mm; }}
 .why {{ font-size: 10.5pt; }}
-.tip {{ font-family: "Yucheng Hand", "Noto Sans TC", sans-serif; color: {PEN}; font-size: 16pt; line-height: 1.6; }}
+.tip {{ font-family: "Noto Sans TC", sans-serif; color: {INK}; font-weight: 700; font-size: 11.5pt; line-height: 1.75; }}
 
 /* 最後一頁 */
 .last {{ padding-top: 40mm; }}
@@ -330,7 +326,7 @@ r = subprocess.run(["node", js_path, html_path, OUT], capture_output=True, text=
 print(r.stdout.strip(), r.stderr.strip()[-500:])
 info = json.loads(r.stdout.strip().splitlines()[-1])
 assert not info["overflow"], f"內容超出頁面：第 {info['overflow']} 頁"
-for f in ("Noto Serif TC", "Noto Sans TC", "Yucheng Hand"):
+for f in ("Noto Serif TC", "Noto Sans TC"):
     assert f in info["fonts"], f"字型沒載到：{f}"
 
 prev = os.path.join(HERE, "preview")
