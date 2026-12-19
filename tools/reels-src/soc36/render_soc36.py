@@ -21,23 +21,24 @@ def SPR(n,h,rot=0.):
         if len(_spc)>400: _spc.clear()
         _spc[k]=r
     return _spc[k]
-_hook_img=None
-def HOOKIMG():
-    global _hook_img
-    if _hook_img is None:
-        im=Image.open(os.path.join(HERE,'hook_thanks_gemini.jpg')).convert('RGB')
-        # 圖的米色底跟筆記紙顏色不同：從四角把外面的底色去掉，只留貼紙（白邊以內）
-        m=im.copy(); KEY=(255,0,255)
-        for c in ((0,0),(im.width-1,0),(0,im.height-1),(im.width-1,im.height-1)):
-            ImageDraw.floodfill(m,c,KEY,thresh=28)
-        import numpy as _np
-        a=(~_np.all(_np.array(m)==KEY,axis=2)).astype('uint8')*255
-        alpha=Image.fromarray(a).filter(ImageFilter.GaussianBlur(1.2))
-        im=im.convert('RGBA'); im.putalpha(alpha)
+def _sticker(fn,label=None):
+    im=Image.open(os.path.join(HERE,fn)).convert('RGB')
+    # 圖的米色底跟筆記紙顏色不同：從四角把外面的底色去掉，只留貼紙（白邊以內）
+    m=im.copy(); KEY=(255,0,255)
+    for c in ((0,0),(im.width-1,0),(0,im.height-1),(im.width-1,im.height-1)):
+        ImageDraw.floodfill(m,c,KEY,thresh=28)
+    import numpy as _np
+    a=(~_np.all(_np.array(m)==KEY,axis=2)).astype('uint8')*255
+    alpha=Image.fromarray(a).filter(ImageFilter.GaussianBlur(1.2))
+    im=im.convert('RGBA'); im.putalpha(alpha)
+    if label:
         dd=ImageDraw.Draw(im); f=ImageFont.truetype(HAND,132,layout_engine=ImageFont.Layout.BASIC)
-        dd.text((575,236),'感謝支持',font=f,fill=INK,anchor='mm',stroke_width=3,stroke_fill=INK)
-        _hook_img=im
-    return _hook_img
+        dd.text((575,236),label,font=f,fill=INK,anchor='mm',stroke_width=3,stroke_fill=INK)
+    return im
+_stk={}
+def STK(fn,label=None):
+    if fn not in _stk: _stk[fn]=_sticker(fn,label)
+    return _stk[fn]
 _hic={}
 def F(size,w=800):
     k=(max(6,int(size)),w)
@@ -140,27 +141,30 @@ def frame(t):
     # 謝票畫面是程式手繪的通用人形，不用任何照片；布條只寫「感謝支持」，沒有政黨顏色、旗子、名字
     ah=1-seg(t,H1,S[0]+.2)
     txt(540,YH-610,'選舉剛結束',110,INK,'H',alpha=ah)
-    if ah>0:
-        # v5：使用者用 Gemini 生的謝票圖（布條上的「感謝支持」是程式寫上去的），整段慢慢放大一點
-        z=1+.05*eio(seg(t,0,H1)); IW=900*z; IH=IW*864/1152; cx,cy=540,YH-150
-        a0=v.p(cx-IW/2,cy-IH/2); a1=v.p(cx+IW/2,cy+IH/2)
-        k=(int(a1[0]-a0[0]),int(a1[1]-a0[1]))
+    # v6：兩張使用者用 Gemini 生的圖。「選舉剛結束」= 謝票圖（布條上的「感謝支持」是程式寫的）；
+    #     「街上的競選看板」= 換成街景看板圖，紅筆圈看板；「到底誰在管？」= 紅字＋小宇
+    z=1+.05*eio(seg(t,0,H1)); IW=900*z; IH=IW*864/1152; cx,cy=540,YH-150
+    def put(fn,al,sc=1.,label=None):
+        if al<=0: return
+        w,h=IW*sc,IH*sc; a0=v.p(cx-w/2,cy-h/2); a1=v.p(cx+w/2,cy+h/2)
+        k=(fn,int(a1[0]-a0[0]),int(a1[1]-a0[1]))
         if k not in _hic:
-            if len(_hic)>8: _hic.clear()
-            _hic[k]=HOOKIMG().resize(k,Image.LANCZOS)
+            if len(_hic)>12: _hic.clear()
+            _hic[k]=STK(fn,label).resize(k[1:],Image.LANCZOS)
         im=_hic[k]
-        if ah<1:
-            im=im.copy(); im.putalpha(im.getchannel('A').point(lambda q:int(q*ah)))
+        if al<1:
+            im=im.copy(); im.putalpha(im.getchannel('A').point(lambda q:int(q*al)))
         base.paste(im,(int(a0[0]),int(a0[1])),im)
-    pb=seg(t,P1-.15,P1+.2); ab_=eout(pb)*ah; sb=back(pb)
-    for px in (190,370):
-        rect(px-9,YH+400,px+9,YH+600,INK+(int(255*ab_),))
-    card(90,YH+260,470,YH+410,ab_,INK,5,sc=sb)
-    txt(280,YH+335,'競選看板',72,INK,'H',alpha=ab_,sc=sb)
-    oval(280,YH+335,230,105,seg(t,P1+.35,P1+.95)*(1 if ah>0 else 0),RED,6)
+    pb=seg(t,P1-.2,P1+.15)
+    put('hook_thanks_gemini.jpg',ah*(1-seg(t,P1-.2,P1)),label='感謝支持')
+    put('hook_billboard_gemini.jpg',ah*eout(pb),sc=back(pb))
+    # 看板在圖上的位置（圖座標 683,530）
+    bx=cx-IW/2+683*IW/1152; by=cy-IH/2+530*IW/1152
+    oval(bx,by,175*IW/1152,150*IW/1152,seg(t,P1+.3,P1+.9)*(1 if ah>0 else 0),RED,8)
     pq=seg(t,P2-.1,P2+.25)
-    txt(760,YH+380,'誰在管？',130,RED,'H',alpha=eout(pq)*ah,sc=back(pq))
-    sprite('xy_think',760,YH+680,180,eout(seg(t,P2,P2+.3))*ah,back(seg(t,P2,P2+.3)),rot=3*math.sin(t*3))
+    txt(470,YH+360,'誰在管？',160,RED,'H',alpha=eout(pq)*ah,sc=back(pq))
+    oval(470,YH+360,300,100,seg(t,P2+.35,P2+.95)*(1 if ah>0 else 0),RED,6)
+    sprite('xy_think',880,YH+520,240,eout(seg(t,P2,P2+.3))*ah,back(seg(t,P2,P2+.3)),rot=3*math.sin(t*3))
     # ===== S0 hook
     a0=1-seg(t,E[0]+.1,S[1])
     txt(540,Y0-560,'115 會考社會',54,GREY,800,alpha=eout(seg(t,T0,T0+.3))*a0)
