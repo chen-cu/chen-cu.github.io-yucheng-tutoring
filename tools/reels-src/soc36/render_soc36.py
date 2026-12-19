@@ -34,10 +34,12 @@ def eio(x): x=cl(x); return x*x*x*(x*(6*x-15)+10)
 def eout(x): x=cl(x); return 1-(1-x)**3
 def back(x): x=cl(x); c=1.6; return 1+(c+1)*(x-1)**3+c*(x-1)**2
 sys.path.insert(0,HERE)
-from timing_soc36 import T, TOTAL
+from timing_soc36 import T, TOTAL, TH, HP
 S=[a for a,b in T]; E=[b for a,b in T]
 Y0,Y1,Y2,Y3,Y4,Y5=700,2600,4500,6400,8300,10200
-KEYS=[(0,Y0),(E[0],Y0),(S[1],Y1),(E[2]+1.95,Y1),(S[3],Y2),(E[3],Y2),(S[4],Y3),(E[5],Y3),(S[6],Y4),(E[6],Y4),(S[7],Y5),(TOTAL,Y5)]
+YH=Y0-1900  # v3 選舉鉤子
+H0,H1=TH; P1,P2=H0+HP[0],H0+HP[1]; T0=S[0]-.15
+KEYS=[(0,YH),(H1-.05,YH),(S[0]+.2,Y0),(E[0],Y0),(S[1],Y1),(E[2]+1.95,Y1),(S[3],Y2),(E[3],Y2),(S[4],Y3),(E[5],Y3),(S[6],Y4),(E[6],Y4),(S[7],Y5),(TOTAL,Y5)]
 def cam(t):
     for a,b in zip(KEYS,KEYS[1:]):
         if t<=b[0]:
@@ -47,7 +49,9 @@ class V:
     def __init__(s,t): s.cx,s.cy=cam(t); s.z=1.0
     def p(s,x,y): return ((x-s.cx)*s.z*SS+W*SS/2,(y-s.cy)*s.z*SS+H*SS/2*0.92)
     def L(s,v): return v*s.z*SS
-SUBS=[(S[0],E[0]+.4,[('這題看起來是常識，卻有',INK),('超過四成',RED),('考生選錯',INK)]),
+SUBS=[(H0,P2,[('選舉剛結束，街上的',INK),('競選看板',RED),('，',INK)]),
+      (P2,S[0],[('到底',INK),('誰在管？',RED)]),
+      (S[0],E[0]+.4,[('這題看起來是常識，卻有',INK),('超過四成',RED),('考生選錯',INK)]),
       (S[1],E[1]+.4,[('臺北市的競選廣告條例，',INK),('哪個最適當？',RED)]),
       (S[2],S[3]-.1,[('先想',INK),('三秒',RED)]),
       (S[3],E[3]+.4,[('罰鍰是',INK),('處罰',RED),('：不是獎勵，也不是',INK),('刑罰',RED)]),
@@ -114,12 +118,25 @@ def frame(t):
         if alpha<1:
             a=im.getchannel('A').point(lambda q:int(q*alpha)); im=im.copy(); im.putalpha(a)
         px,py=v.p(x,yb); base.paste(im,(int(px-im.width/2),int(py-im.height)),im)
+    # ===== H 選舉時事鉤子（v3）：選舉剛結束 → 競選看板 → 誰在管？
+    ah=1-seg(t,H1,S[0]+.2)
+    txt(540,YH-590,'選舉剛結束',130,INK,'H',alpha=ah)
+    pb=seg(t,P1-.15,P1+.2); ab_=eout(pb)*ah; sb=back(pb)
+    for px in (360,720):
+        rect(px-12,YH-120,px+12,YH+330,INK+(int(255*ab_),))
+    card(170,YH-420,910,YH-40,ab_,INK,6,sc=sb)
+    txt(540,YH-300,'競選看板',120,INK,'H',alpha=ab_,sc=sb)
+    txt(540,YH-150,'（街上那一面）',40,GREY,700,alpha=ab_)
+    pq=seg(t,P2-.1,P2+.25)
+    txt(540,YH+470,'誰在管？',180,RED,'H',alpha=eout(pq)*ah,sc=back(pq))
+    oval(540,YH+470,340,115,seg(t,P2+.35,P2+.95),RED,7)
+    sprite('xy_think',900,YH+300,280,eout(seg(t,P1,P1+.3))*ah,back(seg(t,P1,P1+.3)),rot=3*math.sin(t*3))
     # ===== S0 hook
     a0=1-seg(t,E[0]+.1,S[1])
-    txt(540,Y0-560,'115 會考社會',54,GREY,800,alpha=eout(seg(t,0,.3))*a0)
-    txt(540,Y0-380,'看似常識題',190,INK,'H',alpha=eout(seg(t,.2,.6))*a0,sc=back(seg(t,.2,.6)))
+    txt(540,Y0-560,'115 會考社會',54,GREY,800,alpha=eout(seg(t,T0,T0+.3))*a0)
+    txt(540,Y0-380,'看似常識題',190,INK,'H',alpha=eout(seg(t,T0+.2,T0+.6))*a0,sc=back(seg(t,T0+.2,T0+.6)))
     sw=E[0]-1.7
-    sprite('xy_smile',540,Y0+280,480,eout(seg(t,.4,.8))*(1-seg(t,sw,sw+.15))*a0,back(seg(t,.4,.8)),rot=2*math.sin(t*4))
+    sprite('xy_smile',540,Y0+280,480,eout(seg(t,T0+.4,T0+.8))*(1-seg(t,sw,sw+.15))*a0,back(seg(t,T0+.4,T0+.8)),rot=2*math.sin(t*4))
     sprite('xy_wow',540,Y0+280,480,eout(seg(t,sw,sw+.2))*a0,1)
     txt(540,Y0+470,'超過四成選錯',160,RED,'H',alpha=eout(seg(t,sw,sw+.4))*a0,sc=back(seg(t,sw,sw+.4)))
     wline([(130,Y0+570),(950,Y0+570)],seg(t,sw+.5,sw+.9),RED,9)
