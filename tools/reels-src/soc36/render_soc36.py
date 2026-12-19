@@ -118,19 +118,43 @@ def frame(t):
         if alpha<1:
             a=im.getchannel('A').point(lambda q:int(q*alpha)); im=im.copy(); im.putalpha(a)
         px,py=v.p(x,yb); base.paste(im,(int(px-im.width/2),int(py-im.height)),im)
-    # ===== H 選舉時事鉤子（v3）：選舉剛結束 → 競選看板 → 誰在管？
+    # ===== H 選舉時事鉤子（v4）：選舉剛結束（謝票）→ 競選看板 → 誰在管？
+    # 謝票畫面是程式手繪的通用人形，不用任何照片；布條只寫「感謝支持」，沒有政黨顏色、旗子、名字
     ah=1-seg(t,H1,S[0]+.2)
-    txt(540,YH-590,'選舉剛結束',130,INK,'H',alpha=ah)
+    txt(540,YH-610,'選舉剛結束',110,INK,'H',alpha=ah)
+    if ah>0:
+        A_=int(255*ah)
+        rect(80,YH-500,1000,YH-330,(255,255,255,A_),INK+(A_,),5,14)
+        txt(540,YH-415,'感謝支持',104,INK,'H',alpha=ah)
+        for x0,x1 in ((92,107),(973,988)): rect(x0,YH-330,x1,YH+70,INK+(A_,))
+        rect(70,YH+70,1010,YH+120,(226,222,212,A_),INK+(A_,),4,6)
+        HAIR=(45,45,52)
+        for k,fx in enumerate((210,375,540,705,870)):
+            bw=eio(seg(t,.15+k*.06,.7+k*.06))  # 0 站直 → 1 鞠躬（正面看：上身縮短、頭往下只看到頭頂）
+            foot=YH+70; hipy=YH-20
+            wline([(fx-22,foot),(fx-18,hipy)],1,INK,20); wline([(fx+22,foot),(fx+18,hipy)],1,INK,20)
+            th=175-70*bw; shy=hipy-th
+            wd=62
+            pts=[v.p(fx-wd,shy+12),v.p(fx+wd,shy+12),v.p(fx+wd-12,hipy),v.p(fx-wd+12,hipy)]
+            d.polygon(pts,fill=(255,255,255,A_),outline=INK+(A_,),width=max(1,int(v.L(6))))
+            # 雙手在身前交握
+            hy=hipy-8
+            wline([(fx-wd+6,shy+22),(fx-14,hy)],1,INK,8); wline([(fx+wd-6,shy+22),(fx+14,hy)],1,INK,8)
+            c=v.p(fx,hy); R=v.L(13); d.ellipse((c[0]-R,c[1]-R,c[0]+R,c[1]+R),fill=CREAM+(A_,),outline=INK+(A_,),width=max(1,int(v.L(5))))
+            hcy=shy-40+38*bw; c=v.p(fx,hcy); R=v.L(46)
+            d.ellipse((c[0]-R,c[1]-R,c[0]+R,c[1]+R),fill=CREAM+(A_,),outline=INK+(A_,),width=max(1,int(v.L(6))))
+            # 頭髮：站直時只蓋上半，鞠躬時幾乎整顆都是頭頂
+            hb=v.L(46)*(0.15+1.7*bw)
+            d.chord((c[0]-R,c[1]-R,c[0]+R,c[1]+R),start=180+int(-60*bw) if bw<1 else 120,end=360+int(60*bw) if bw<1 else 420,fill=HAIR+(A_,))
     pb=seg(t,P1-.15,P1+.2); ab_=eout(pb)*ah; sb=back(pb)
-    for px in (360,720):
-        rect(px-12,YH-120,px+12,YH+330,INK+(int(255*ab_),))
-    card(170,YH-420,910,YH-40,ab_,INK,6,sc=sb)
-    txt(540,YH-300,'競選看板',120,INK,'H',alpha=ab_,sc=sb)
-    txt(540,YH-150,'（街上那一面）',40,GREY,700,alpha=ab_)
+    for px in (190,370):
+        rect(px-9,YH+340,px+9,YH+560,INK+(int(255*ab_),))
+    card(90,YH+190,470,YH+350,ab_,INK,5,sc=sb)
+    txt(280,YH+270,'競選看板',72,INK,'H',alpha=ab_,sc=sb)
+    oval(280,YH+270,230,110,seg(t,P1+.35,P1+.95)*(1 if ah>0 else 0),RED,6)
     pq=seg(t,P2-.1,P2+.25)
-    txt(540,YH+470,'誰在管？',180,RED,'H',alpha=eout(pq)*ah,sc=back(pq))
-    oval(540,YH+470,340,115,seg(t,P2+.35,P2+.95),RED,7)
-    sprite('xy_think',900,YH+300,280,eout(seg(t,P1,P1+.3))*ah,back(seg(t,P1,P1+.3)),rot=3*math.sin(t*3))
+    txt(760,YH+330,'誰在管？',130,RED,'H',alpha=eout(pq)*ah,sc=back(pq))
+    sprite('xy_think',760,YH+640,190,eout(seg(t,P2,P2+.3))*ah,back(seg(t,P2,P2+.3)),rot=3*math.sin(t*3))
     # ===== S0 hook
     a0=1-seg(t,E[0]+.1,S[1])
     txt(540,Y0-560,'115 會考社會',54,GREY,800,alpha=eout(seg(t,T0,T0+.3))*a0)
