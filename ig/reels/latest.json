@@ -13,7 +13,7 @@
  "topic": "公民（告訴乃論、調解）",
  "check": "1. 選答率 B 44.87%、A 22.38%、精熟 A 26.59%，已對 115P社會科試題分析.pdf。2. 調解委員處理民事與告訴乃論刑事（鄉鎮市調解條例第1條）；過失傷害告訴乃論（刑法284、287）；竊盜非告訴乃論（320）。3. 置頂留言 D：罰單不服向法院提起行政訴訟（道交條例87）。4. 旁白「考生」語音轉文字聽成「考神」，請實際聽。5. 結尾預告下一集 113 社會 48 題（電動自行車／微型電動二輪車）。",
  "usage": "AnyToSpeech 270 點；圖 4 張使用者 Gemini 生；製作約 40 分鐘",
- "status": "依 12/22 規則：粗黑體題目字幕、紅筆圈叉、段落硬切、選答率直接寫最終值、43 秒有故事轉折、結尾預告下一集再接 CTA；v2（12/22 使用者看片）：B 紅圈改大不壓字、職稱標籤移到人物下方空白處；配樂換成使用者選的 Robert Blumenau〈Bossa〉（FMA，CC BY 4.0，置頂留言已加署名）；選項後加 3、2、1 倒數（12/22 使用者要求）",
+ "status": "依 12/22 規則：粗黑體題目字幕、紅筆圈叉、段落硬切、選答率直接寫最終值、43 秒有故事轉折、結尾預告下一集再接 CTA；v2（12/22 使用者看片）：B 紅圈改大不壓字、職稱標籤移到人物下方空白處；配樂換成使用者選的 HoliznaCC0〈1 (jazz)〉（FMA，CC0，免署名）；選項後加 3、2、1 倒數（12/22 使用者要求）",
  "hold": true,
- "music_credit": "Music: Bossa by Robert Blumenau (CC BY 4.0) https://freemusicarchive.org/music/robert-blumenau/single/bossa-1/"
+ "music_credit": "HoliznaCC0 - 1 (jazz), CC0 1.0, https://freemusicarchive.org/music/holiznacc0/busted-guitar-jazz/1-jazz/ (no attribution required)"
 }
