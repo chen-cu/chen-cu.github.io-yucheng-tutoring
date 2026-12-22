@@ -1,0 +1,27 @@
+第二輪：bossa nova／爵士，純器樂（每首 20 秒，取自原曲中段，無旁白）
+來源：Free Music Archive；授權皆於 2026-12-22 在各曲頁面確認，都可商用（無 NC）。
+Claude 聽不到音檔，「真人演奏」是照作者說明判斷，判斷依據寫在每首下面。
+
+01 Circles Round the Sun — Mr Smith — 爵士三重奏 bossa nova（吉他、貝斯、鼓）— CC BY 4.0
+   署名：Music: Circles Round the Sun by Mr Smith (CC BY 4.0)
+   依據：曲目說明「A melodic Bossa Nova played by a cool jazz trio」；作者頁自述「I play steel string acoustic, electric, nylon string and bass guitar」。鼓是否真人無法確認。
+   https://freemusicarchive.org/music/mr-smith/streamliner/circles-round-the-sun/
+02 Cool Beans — Mr Smith — 爵士吉他三重奏 — CC BY 4.0
+   署名：Music: Cool Beans by Mr Smith (CC BY 4.0)
+   依據：曲目說明「Cool jazz style guitar trio」；同上作者自述親彈吉他與貝斯。
+   https://freemusicarchive.org/music/mr-smith/streamliner/cool-beans/
+03 Be Cool — Mr Smith — 冷爵士三重奏 — CC BY 4.0
+   署名：Music: Be Cool by Mr Smith (CC BY 4.0)
+   依據：曲目說明「Cool jazz trio, laid back and melodic」；同上。
+   https://freemusicarchive.org/music/mr-smith/streamliner/be-cool/
+04 1 (jazz) — HoliznaCC0 — 電吉他爵士（lo-fi）— CC0 1.0（免署名）
+   依據：專輯〈Busted Guitar (JAZZ)〉說明寫明是作者用自己那把有毛病的電吉他錄的（Recorded with my rigged electric guitar），屬 Lo-fi Instrumental。
+   https://freemusicarchive.org/music/holiznacc0/busted-guitar-jazz/1-jazz/
+05 3 (jazz) — HoliznaCC0 — 電吉他爵士（lo-fi）— CC0 1.0（免署名）
+   依據：同 04，同一張專輯。
+   https://freemusicarchive.org/music/holiznacc0/busted-guitar-jazz/3-jazz/
+06 Main Stem — U.S. Army Blues — 大樂團爵士現場錄音（管樂、節奏組）— Public Domain Mark 1.0（公眾領域，免署名）
+   依據：專輯〈Live At Blues Alley〉，美國陸軍爵士樂團在 Blues Alley 爵士俱樂部的現場錄音；美國政府作品屬公眾領域。這首有銅管，比較熱鬧，不是吉他。
+   https://freemusicarchive.org/music/US_Army_Blues/Live_At_Blues_Alley/0_-_02_-_The_US_Army_Blues_-_Main_Stem/
+
+沒選的：FMA 上確定是真人樂團的 bossa／吉普賽爵士（Byzance Nord、Underscore Orkestra、Checkie Brown 現場、WFMU 現場錄音、Laughing Manny 等）幾乎都是 NC（禁止商用），不能用。
