@@ -222,12 +222,16 @@
 
 /* --------------------------------------------------------------------------
    首頁紅筆考卷:一次只開一題(舊瀏覽器不認得 details 的 name 時補上)
-   電腦版說明固定在考卷右邊,所以永遠留一題打開
+   電腦版說明固定在考卷右邊,所以永遠留一題打開;手機先全部收起,三個紅圈才會同時看到
    -------------------------------------------------------------------------- */
 (function examNotes() {
   var items = document.querySelectorAll(".exam-wrong");
   if (!items.length) return;
   var wide = window.matchMedia ? window.matchMedia("(min-width: 900px)") : { matches: false };
+  if (!wide.matches) items[0].open = false;
+  if (wide.addEventListener) wide.addEventListener("change", function () {
+    if (wide.matches && !document.querySelector(".exam-wrong[open]")) items[0].open = true;
+  });
   Array.prototype.forEach.call(items, function (item) {
     item.querySelector("summary").addEventListener("click", function (e) {
       if (item.open && wide.matches) e.preventDefault();

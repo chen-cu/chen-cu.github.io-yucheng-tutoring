@@ -1104,7 +1104,7 @@ body {
   color: var(--ink);
 }
 .exam-list { list-style: none; }
-.exam-line { flex: 1; min-width: 0; line-height: 2.5; color: var(--ink); }
+.exam-line { flex: 1; min-width: 0; line-height: 2.3; color: var(--ink); }
 .exam-line sup { line-height: 1; }
 .exam-right { display: flex; align-items: center; gap: 12px; padding: 4px 0; }
 .exam-ans {
@@ -1139,7 +1139,7 @@ body {
 .exam-fix {
   position: absolute;
   left: 50%;
-  bottom: calc(100% + 1px);
+  bottom: calc(100% + 4px);
   transform: translateX(-50%);
   font-family: var(--serif);
   font-weight: 700;
