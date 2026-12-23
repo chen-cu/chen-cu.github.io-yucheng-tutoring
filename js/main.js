@@ -78,6 +78,204 @@
 })();
 
 /* --------------------------------------------------------------------------
+   預約前先在站內選年級、科目,再帶進 Google 表單
+   - 載入時把預約連結的 href 收進 data-booking-href,點下去只會開選單,
+     不會被瀏覽器或外層的 App 搶先開成表單;選好後的連結保留原本的來源參數
+   - 測驗結果頁的 #cta-book 已帶年級,不收,直接去表單
+   - 沒有 JavaScript 時 href 還在,照舊直接到表單;不支援 showModal 時改用固定定位顯示
+   - 選項文字要和表單選項一模一樣,表單改選項時這裡也要改
+   -------------------------------------------------------------------------- */
+(function bookingPicker() {
+  var GRADE_KEY = "entry.2010676688";
+  var SUBJECT_KEY = "entry.498788554";
+  var GRADES = ["小六", "國一", "國二", "國三", "高一", "高二", "高三"];
+  var SUBJECTS = ["國文", "英文", "數學", "社會", "自然", "還不確定"];
+  var UNSURE = "還不確定";
+  if (!("URL" in window)) return;
+
+  var dialog, go, opener, baseHref = "";
+
+  Array.prototype.forEach.call(document.querySelectorAll('a[href*="docs.google.com/forms"]'), function (a) {
+    if (a.id === "cta-book") return;
+    a.setAttribute("data-booking-href", a.href);
+    a.removeAttribute("href");
+    a.removeAttribute("target");
+    a.setAttribute("role", "button");
+    a.setAttribute("aria-haspopup", "dialog");
+    a.tabIndex = 0;
+  });
+
+  function options(type, name, values) {
+    return values.map(function (v) {
+      return '<label><input type="' + type + '" name="' + name + '" value="' + v + '"><span>' + v + "</span></label>";
+    }).join("");
+  }
+
+  function build() {
+    dialog = document.createElement("dialog");
+    dialog.className = "booking";
+    dialog.setAttribute("aria-labelledby", "booking-title");
+    dialog.innerHTML =
+      '<div class="booking-inner">' +
+      '<div class="booking-head"><h2 id="booking-title" tabindex="-1">先選年級和科目</h2>' +
+      '<button type="button" class="booking-close">關閉</button></div>' +
+      '<fieldset><legend>孩子幾年級</legend><div class="booking-options">' + options("radio", "booking-grade", GRADES) + "</div></fieldset>" +
+      '<fieldset><legend>想補哪一科<small>可以選好幾科</small></legend><div class="booking-options">' + options("checkbox", "booking-subject", SUBJECTS) + "</div></fieldset>" +
+      '<a class="btn btn-primary booking-go" target="_blank" rel="noopener">下一步，留聯絡方式</a>' +
+      '<p class="booking-hint">選好的會直接帶進 Google 表單，不用再填一次。</p>' +
+      "</div>";
+    document.body.appendChild(dialog);
+    go = dialog.querySelector(".booking-go");
+
+    dialog.addEventListener("change", function (e) {
+      if (e.target.name === "booking-subject" && e.target.checked) {
+        each('[name="booking-subject"]', function (box) {
+          if ((e.target.value === UNSURE) !== (box.value === UNSURE)) box.checked = false;
+        });
+      }
+      update();
+    });
+    dialog.querySelector(".booking-close").addEventListener("click", close);
+    dialog.addEventListener("click", function (e) { if (e.target === dialog) close(); });
+    dialog.addEventListener("close", closed);
+    go.addEventListener("click", function () { setTimeout(close, 0); });
+  }
+
+  var modal = typeof HTMLDialogElement === "function" && Boolean(HTMLDialogElement.prototype.showModal);
+
+  function close() {
+    if (modal) { dialog.close(); return; }
+    dialog.removeAttribute("open");
+    closed();
+    if (opener) opener.focus();
+  }
+  function closed() { document.documentElement.classList.remove("booking-open"); }
+
+  function each(sel, fn) { Array.prototype.forEach.call(dialog.querySelectorAll(sel), fn); }
+
+  function update() {
+    var url = new URL(baseHref);
+    url.searchParams.delete(GRADE_KEY);
+    url.searchParams.delete(SUBJECT_KEY);
+    each('[name="booking-grade"]:checked', function (i) { url.searchParams.set(GRADE_KEY, i.value); });
+    each('[name="booking-subject"]:checked', function (i) { url.searchParams.append(SUBJECT_KEY, i.value); });
+    go.href = url.toString();
+  }
+
+  function open(a) {
+    if (!dialog) build();
+    opener = a;
+    baseHref = a.getAttribute("data-booking-href");
+    go.setAttribute("data-link-text", (a.textContent || "").trim());
+    update();
+    if (modal) dialog.showModal();
+    else { dialog.classList.add("is-fallback"); dialog.setAttribute("open", ""); }
+    dialog.querySelector("#booking-title").focus();
+    document.documentElement.classList.add("booking-open");
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "booking_open", { link_text: (a.textContent || "").trim().slice(0, 40), page_path: location.pathname });
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("[data-booking-href]") : null;
+    if (!a) return;
+    e.preventDefault();
+    open(a);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !modal && dialog && dialog.hasAttribute("open")) { close(); return; }
+    if ((e.key === "Enter" || e.key === " ") && e.target.hasAttribute && e.target.hasAttribute("data-booking-href")) {
+      e.preventDefault();
+      open(e.target);
+    }
+  });
+})();
+
+/* --------------------------------------------------------------------------
+   師資頁:科目篩選、介紹先露三行
+   -------------------------------------------------------------------------- */
+(function teacherList() {
+  var filter = document.getElementById("teacher-filter");
+  if (!filter) return;
+  var status = document.getElementById("teacher-filter-status");
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".teacher-card"));
+  var buttons = Array.prototype.slice.call(filter.querySelectorAll("button"));
+
+  cards.forEach(function (card, i) {
+    var bio = card.querySelector(".teacher-bio");
+    var name = card.querySelector(".teacher-name").textContent;
+    bio.id = "teacher-bio-" + (i + 1);
+    card.classList.add("is-short");
+    var toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "teacher-toggle";
+    toggle.textContent = "看完整介紹";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", bio.id);
+    toggle.setAttribute("aria-label", "看" + name + "的完整介紹");
+    toggle.addEventListener("click", function () {
+      var open = card.classList.toggle("is-short") === false;
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? "收起" : "看完整介紹";
+      toggle.setAttribute("aria-label", (open ? "收起" : "看") + name + "的完整介紹");
+    });
+    card.appendChild(toggle);
+  });
+
+  /* 三行以內就放得下的介紹,不需要展開按鈕 */
+  function measure() {
+    cards.forEach(function (card) {
+      if (card.hidden || !card.classList.contains("is-short")) return;
+      var bio = card.querySelector(".teacher-bio");
+      card.classList.toggle("fits", bio.scrollHeight <= bio.clientHeight + 2);
+    });
+  }
+
+  filter.addEventListener("click", function (e) {
+    var btn = e.target.closest("button");
+    if (!btn) return;
+    var subject = btn.getAttribute("data-subject");
+    var shown = 0;
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+    cards.forEach(function (card) {
+      card.hidden = Boolean(subject) && card.getAttribute("data-subjects").split(" ").indexOf(subject) === -1;
+      if (!card.hidden) shown++;
+    });
+    status.textContent = subject ? "目前顯示 " + shown + " 位" + subject + "老師" : "目前顯示全部老師";
+    measure();
+  });
+
+  filter.hidden = false;
+  measure();
+  window.addEventListener("resize", measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+})();
+
+/* --------------------------------------------------------------------------
+   首頁紅筆考卷:一次只開一題(舊瀏覽器不認得 details 的 name 時補上)
+   電腦版說明固定在考卷右邊,所以永遠留一題打開;手機先全部收起,三個紅圈才會同時看到
+   -------------------------------------------------------------------------- */
+(function examNotes() {
+  var items = document.querySelectorAll(".exam-wrong");
+  if (!items.length) return;
+  var wide = window.matchMedia ? window.matchMedia("(min-width: 900px)") : { matches: false };
+  if (!wide.matches) items[0].open = false;
+  if (wide.addEventListener) wide.addEventListener("change", function () {
+    if (wide.matches && !document.querySelector(".exam-wrong[open]")) items[0].open = true;
+  });
+  Array.prototype.forEach.call(items, function (item) {
+    item.querySelector("summary").addEventListener("click", function (e) {
+      if (item.open && wide.matches) e.preventDefault();
+    });
+    item.addEventListener("toggle", function () {
+      if (!item.open) return;
+      Array.prototype.forEach.call(items, function (other) { if (other !== item) other.open = false; });
+    });
+  });
+})();
+
+/* --------------------------------------------------------------------------
    GA4 轉換事件:點 LINE、點預約表單時各送一個事件
    - line_click:所有 lin.ee 連結
    - booking_click:所有 Google 表單連結
@@ -96,7 +294,7 @@
     else if (href.indexOf("instagram.com/") !== -1) name = "ig_click";
     if (!name) return;
     window.gtag("event", name, {
-      link_text: (a.textContent || "").trim().slice(0, 40),
+      link_text: (a.getAttribute("data-link-text") || a.textContent || "").trim().slice(0, 40),
       page_path: location.pathname
     });
   });
@@ -112,7 +310,7 @@
 
   var groups = [
     ".section-title", ".section-lead", ".freebie", ".pain-item", ".hand-note",
-    ".method-item", ".teacher-mini", ".step-item", ".faq-item", ".more-link"
+    ".method-facts li", ".teacher-mini", ".step-item", ".faq-item", ".more-link"
   ];
   var targets = [];
   groups.forEach(function (sel) {

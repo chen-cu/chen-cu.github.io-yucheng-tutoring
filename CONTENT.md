@@ -6,13 +6,13 @@
 
 | 網址 | 檔案 | 內容 |
 |------|------|------|
-| `/` | `index.html` | 首頁:首屏、家長常說的話、我們怎麼教、錯題資料預覽、師資預覽、老師的紅筆、從聯絡到上課、常見問題(3 題)、聯絡 |
+| `/` | `index.html` | 首頁:首屏、家長常說的話、可以點的紅筆考卷(我們怎麼教)、錯題資料預覽、師資預覽、老師的紅筆、從聯絡到上課、常見問題(3 題)、聯絡 |
 | `/teachers/` | `teachers/index.html` | 師資完整介紹、老師怎麼安排 |
 | `/courses/` | `courses/index.html` | 課程分班、英語口說・發音課程、上課方式、收費方式、四步驟 |
 | `/resources/` | `resources/index.html` | 《錯題,不是粗心。》介紹與試讀、段考考卷免費分析 |
 | `/faq/` | `faq/index.html` | 完整九題常見問題 |
 | — | `css/style.css` | 全站樣式 |
-| — | `js/main.js` | 手機浮動按鈕自動隱藏、GA4 點擊事件 |
+| — | `js/main.js` | 手機浮動按鈕自動隱藏、預約前選年級科目、師資篩選、GA4 點擊事件 |
 | — | `sitemap.xml` | 給 Google 的頁面清單(新增頁面時要加) |
 
 **五頁共用、改一處要改五頁的部分:**
@@ -43,7 +43,7 @@
 
 ## 二、如何新增一位老師
 
-1. `teachers/index.html`:複製任一個 `<article class="teacher-card">…</article>`,貼在最後一張之後,改姓名、科目、介紹。
+1. `teachers/index.html`:複製任一個 `<article class="teacher-card">…</article>`,貼在最後一張之後,改姓名、科目、介紹,並改 `data-subjects`(科目篩選用,填 `英文`、`數學`、`自然`、`社會`,兩科用空格隔開)。介紹超過三行會自動收合。
 2. `index.html` 師資預覽:複製一個 `<li class="teacher-mini">`,寫一行 20 字內簡介。
 3. `index.html` 服務概況:「授課師資」人數 +1。
 
@@ -107,6 +107,10 @@
 
 追蹤碼位於**每一頁**的 `<head>` 最上方,評估 ID 為 `G-68QYFS7PCG`,每頁出現**兩處**(script 網址與 `gtag('config', ...)`),更換 GA4 資源時五頁共十處都要改。
 
+**預約前先選年級、科目(2026-12-23,`js/main.js` 的 `bookingPicker`):** 點任何預約按鈕會先開站內選單,選好後帶進 Google 表單。欄位:年級 `entry.2010676688`、科目 `entry.498788554`(可多個)、來源 `entry.1670616827`(沿用原連結的值)。**選項文字要和表單選項一模一樣**,表單改選項時 `GRADES`、`SUBJECTS` 也要改。測驗結果頁的預約已帶年級,不會再問一次。`/book` 直接到表單,不經過選單。
+
+- 打開選單送 `booking_open`,真正點到表單才送 `booking_click`,兩個相減就是中途離開的人。`booking_click` 的 `link_text` 仍是原本那顆按鈕的文字。改版前 `booking_click` 是點按鈕就算,前後數字不能直接比。
+
 **點擊事件(`js/main.js`):** 點任何 LINE 連結送出 `line_click`,點任何預約表單連結送出 `booking_click`,附帶按鈕文字(`link_text`)與所在頁面(`page_path`)。要在 GA4 計算轉換,需到「管理 → 事件」把這兩個事件標記為「關鍵事件」(一次性設定,事件要先被觸發過一次才會出現在清單裡)。
 
 - IG、FB 連結帶的 `utm_source`、`utm_medium` 等參數,GA4 會自動歸類到「流量開發」報表,不需額外設定
@@ -169,6 +173,7 @@
 |---|---|
 | `fonts/yucheng-hand.woff2` | 手寫紅筆字(簡語生活體子集,OFL 授權,已依規定改名;授權在 `fonts/OFL-LICENSE.txt`)。只含網站上手寫句子用到的字,**新增或修改 `class="hand-note"` 的句子後要重新產生字檔**,請 Claude 處理。字型裡的「來」會顯示成簡體,手寫句子不要用「來」 |
 | `img/errors-*.jpg` | 《錯題,不是粗心。》頁面縮圖(首頁免費資料區) |
+| `img/exam/q*.webp`、`q*-pen.webp` | 首頁示範考卷:115 會考數學第 7、10、13 題真題,加上示範作答(鉛筆)與批改(紅筆,`-pen` 是點開後才出現的透明圖)。由 `tools/exam-demo/build.py` 產生 |
 | `img/redpen-*.jpg` | IG「老師的紅筆」圖卡(首頁老師的紅筆區) |
 
 ---

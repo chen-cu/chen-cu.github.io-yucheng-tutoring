@@ -107,11 +107,8 @@
         </div>
         <div class="cta-option">
           <a class="btn btn-outline" href="https://docs.google.com/forms/d/e/1FAIpQLSfV0DgDnflbURkFvsO0v_cIA_NW4LYOoRU7bpcnkXyn4XZO6g/viewform?usp=pp_url&amp;entry.1670616827=%E5%AE%98%E6%96%B9%E7%B6%B2%E7%AB%99" target="_blank" rel="noopener">免費預約試教</a>
-          <p class="cta-hint">想直接試試看，3 分鐘填表</p>
         </div>
       </div>
-      <p class="hero-freebie"><a href="quiz/">不確定程度？先做 5 題會考測驗 →</a></p>
-      <p class="hero-freebie"><a href="#freebie">免費資料：115 會考各科最多人選錯的 10 題，加 LINE 領取 →</a></p>
     </div>
     </div>
     <figure class="hero-visual">
@@ -142,29 +139,98 @@
   </div>
 </section>
 
-<!-- ============ 我們怎麼教 ============ -->
+<!-- ============ 我們怎麼教:可以點的紅筆考卷 ============ -->
+<!-- 題目是 115 會考數學真題(心測中心公布的試題本),作答與批改是示範。圖由 tools/exam-demo/build.py 產生。
+     用瀏覽器原生的 <details>,沒有 JavaScript 也能點 -->
 <section class="section section-alt" id="method">
   <div class="container">
-    <h2 class="section-title">我們怎麼教</h2>
-    <ol class="method-list">
-      <li class="method-item">
-        <h3>先看錯在哪</h3>
-        <p>試教時請帶最近的考卷或作業。老師會先把錯的題目分成看錯題目、過程出錯、觀念不熟三類，再決定先補什麼。</p>
-      </li>
-      <li class="method-item">
+    <h2 class="section-title">同樣錯一題，原因有三種</h2>
+    <p class="section-lead">拿 115 會考數學真題示範。<span class="nb">點紅圈，看老師怎麼改。</span></p>
+    <div class="exam">
+      <div class="exam-head">
+        <p class="exam-name">115 年國中教育會考　數學科</p>
+        <p class="exam-meta">節錄第 7、10、13 題。作答與批改是示範，不是學生的考卷。</p>
+      </div>
+        <details class="exam-wrong" name="exam" open>
+          <summary>
+            <span class="exam-pic">
+              <img src="img/exam/q7.webp" width="1408" height="478" loading="lazy" alt="115 會考數學第 7 題：4x²−3x−5 除以 x+2，商式與餘式的和。示範作答用直式除法，把 −3x 減 8x 算成 5x，選了 B">
+              <img class="exam-pen" src="img/exam/q7-pen.webp" width="1408" height="478" loading="lazy" alt="">
+            </span>
+            <span class="exam-cue">第 7 題，<span class="when-closed">看老師怎麼改</span><span class="when-open">收起</span></span>
+          </summary>
+          <div class="exam-note">
+            <h3>過程出錯</h3>
+            <dl>
+                <dt>看到什麼</dt><dd>直式列對了，但第二行該減 8x，孩子算成加，變成 5x。</dd>
+                <dt>怎麼判斷</dt><dd>除法的步驟都會，只有相減那一步變號錯，後面跟著錯。</dd>
+                <dt>怎麼補</dt><dd>減的那一行先加括號，每一項變號再合併。商式 4x − 11，餘式 17，正解是 (A) 4x + 6。</dd>
+            </dl>
+          </div>
+        </details>
+        <details class="exam-wrong" name="exam">
+          <summary>
+            <span class="exam-pic">
+              <img src="img/exam/q10.webp" width="1408" height="886" loading="lazy" alt="115 會考數學第 10 題：書店滿 1100 元折扣 200 元，求妹妹的書原價。示範作答寫 1100−720=380，選了 B">
+              <img class="exam-pen" src="img/exam/q10-pen.webp" width="1408" height="886" loading="lazy" alt="">
+            </span>
+            <span class="exam-cue">第 10 題，<span class="when-closed">看老師怎麼改</span><span class="when-open">收起</span></span>
+          </summary>
+          <div class="exam-note">
+            <h3>看錯題目</h3>
+            <dl>
+                <dt>看到什麼</dt><dd>旁邊只寫了 1100 − 720 = 380。</dd>
+                <dt>怎麼判斷</dt><dd>題目寫「滿 1100 元」，是折扣的門檻。孩子當成兩人的總價，計算本身沒錯。</dd>
+                <dt>怎麼補</dt><dd>先圈出「滿、至少、不到」這種字再列式。兩人原價合計 1200 元，正解是 (D) 480。</dd>
+            </dl>
+          </div>
+        </details>
+        <details class="exam-wrong" name="exam">
+          <summary>
+            <span class="exam-pic">
+              <img src="img/exam/q13.webp" width="1408" height="472" loading="lazy" alt="115 會考數學第 13 題：直線 L 與 x 軸平行，通過點 (−3, −1)，求方程式。示範作答寫平行 x 軸，x = −3，選了 A">
+              <img class="exam-pen" src="img/exam/q13-pen.webp" width="1408" height="472" loading="lazy" alt="">
+            </span>
+            <span class="exam-cue">第 13 題，<span class="when-closed">看老師怎麼改</span><span class="when-open">收起</span></span>
+          </summary>
+          <div class="exam-note">
+            <h3>觀念不熟</h3>
+            <dl>
+                <dt>看到什麼</dt><dd>孩子寫「平行 x 軸，x = −3」。</dd>
+                <dt>怎麼判斷</dt><dd>把水平線和鉛直線的方程式記反了。這種錯不是粗心，再寫十題還是會錯。</dd>
+                <dt>怎麼補</dt><dd>先把線畫出來，看線上的點什麼不變。y 都是 −1，正解是 (D) y = −1。</dd>
+            </dl>
+          </div>
+        </details>
+    </div>
+    <div class="exam-report">
+      <h3>這三題看完，複習順序是這樣排</h3>
+      <ol>
+        <li><b>先補第 13 題，觀念不熟。</b>回課本把水平線、鉛直線畫一次，觀念通了再做題。</li>
+        <li><b>再練第 7 題，過程出錯。</b>多項式直式除法每天兩題，減的那行都寫括號。</li>
+        <li><b>第 10 題不用另外補，看錯題目。</b>寫應用題前，先圈關鍵字。</li>
+      </ol>
+      <p>把考卷拍照傳 LINE，兩天內會收到這樣的錯題分類和複習順序，每位學生免費看一科。計算過程請一起拍，只有答案的題目，看不出錯在哪一步。</p>
+    </div>
+    <p class="exam-after">試教也一樣，帶最近的考卷或作業來，老師從錯的題目開始。</p>
+    <ul class="method-facts">
+      <li>
         <h3>照學校的進度上</h3>
         <p>依孩子學校的版本和段考範圍備課。段考前，回頭處理學校考卷和作業上錯過的題目。</p>
       </li>
-      <li class="method-item">
+      <li>
         <h3>每堂課都有紀錄</h3>
         <p>老師每堂課後寫聯絡簿，告訴家長今天上了什麼、卡在哪裡。每月一份學習總結，段考後做成績分析。</p>
       </li>
-      <li class="method-item">
+      <li>
         <h3>月底依堂數收費</h3>
         <p>先上課，月底依實際上課堂數結算。沒有預繳、沒有綁約，請假前一天告知，那一堂不收費。</p>
       </li>
-    </ol>
-    <p class="more-link"><a href="courses/">看課程與收費方式</a></p>
+    </ul>
+    <div class="method-links">
+      <p class="more-link"><a href="courses/">看課程與收費方式</a></p>
+      <p class="more-link"><a href="quiz/">手邊沒有考卷？先做會考小測驗</a></p>
+    </div>
   </div>
 </section>
 
