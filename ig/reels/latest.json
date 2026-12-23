@@ -8,12 +8,13 @@
  "pinned_comment": "ig/reels/reel-20261227-soc48-pinned.txt",
  "quiz_url": "https://yuchengtutor.com/quiz/social/?utm_source=ig&utm_medium=reels&utm_content=redpen-007",
  "suggested_time": "等使用者看片確認後再定（預定 12/27）",
- "length_sec": 43.7,
- "reveal_sec": 14.1,
+ "length_sec": 42.9,
+ "reveal_sec": 14.5,
  "topic": "公民（行政罰、刑罰）",
  "check": "1. 答對率 72.92% 沿用社 24 企劃對 113P 試題分析的紀錄，本次未重開原檔。2. 道交條例 71-1（1,200–3,600）、72-2（未滿 14 歲 600–1,200）、73（慢車酒駕 2,400–12,000，115/10/31 施行）；刑法 185-3（0.25、3 年以下）。3. 罰鍰＝行政罰、罰金＝刑罰的說法請老師確認。4. 請實際聽「罰鍰」「紅筆」的發音。",
- "usage": "AnyToSpeech 331 點；ElevenLabs 免費額度 1,108 點（2 張圖）",
- "status": "v2：紅圈重畫、酒駕段換成同一台車、後半段放大；等使用者看片",
+ "usage": "AnyToSpeech 331＋229 點；ElevenLabs 免費額度 1,108 點（2 張圖）",
+ "status": "v3：開頭改成「喝了酒騎腳踏車，到底算不算違法？」，第 1–6 句重配；等使用者看片",
  "hold": true,
- "music_credit": "HoliznaCC0 - 1 (jazz), CC0 1.0 (no attribution required)"
+ "music_credit": "HoliznaCC0 - 1 (jazz), CC0 1.0 (no attribution required)",
+ "video_no_music": "ig/reels/reel-20261227-soc48-nobgm.mp4"
 }
