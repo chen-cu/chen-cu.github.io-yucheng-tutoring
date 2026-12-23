@@ -39,7 +39,7 @@
     if (campaign === "a1" || campaign === "a2") return "家教社團";
     if (campaign === "c_level") return "地區社團";
     if (source === "facebook" && campaign === "page") return "Facebook 主頁";
-    if (source === "instagram") return "其他";
+    if (source === "instagram") return "Instagram";
     return null;
   }
 
