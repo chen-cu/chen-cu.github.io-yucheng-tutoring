@@ -50,6 +50,16 @@
   .quiz-lead { margin-top: 12px; color: var(--text); line-height: 1.8; }
   .quiz-note { margin-top: 12px; font-size: 0.875rem; line-height: 1.7; color: var(--muted); }
 
+  /* 角色：開頭小宇、結果頁老師和小宇，都站在下方那條格線上 */
+  .quiz-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; column-gap: 24px; }
+  .quiz-head > * { grid-column: 1; }
+  .quiz-head > .quiz-figure { grid-column: 2; grid-row: 1 / span 3; align-self: end; position: relative; margin-bottom: -28px; }
+  .quiz-figure img { display: block; width: auto; height: 200px; }
+  .quiz-figure svg { position: absolute; left: -26px; top: -6px; width: 34px; height: 52px; }
+  .result-head { grid-template-rows: auto auto auto 1fr; }
+  .result-head > .quiz-figure { grid-row: 1 / span 4; margin-bottom: -24px; }
+  .result-head .quiz-figure img { height: 210px; }
+
   /* 年級選擇 */
   .grade-block { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
   .grade-label { font-weight: 500; color: var(--ink); margin-bottom: 12px; }
@@ -211,6 +221,14 @@
   @media (max-width: 560px) {
     .quiz-wrap { padding: 24px 0 56px; }
     .quiz-card { padding: 24px 20px; }
+    .quiz-head { column-gap: 32px; }
+    .quiz-head > .quiz-title, .quiz-head > .quiz-lead { grid-column: 1 / -1; }
+    .quiz-head > .quiz-note { align-self: center; }
+    .quiz-head > .quiz-figure { grid-row: 3; margin-top: 16px; }
+    .quiz-figure img { height: 136px; }
+    .result-head { display: block; }
+    .result-head .quiz-figure { margin-top: 16px; }
+    .result-head .quiz-figure img { height: 170px; margin: 0 auto; }
     .quiz-action-btn { width: 100%; }
     .result-cta-btns .btn { width: 100%; }
   }
@@ -243,9 +261,15 @@
 
       <!-- ============ 畫面 1：開始頁 ============ -->
       <div class="quiz-card" id="screen-intro">
-        <h1 class="quiz-title">6 題測出你會考國文卡在哪</h1>
-        <p class="quiz-lead">六題都是 115 年會考原題，大約 5 分鐘做完。選錯的時候，會告訴你全國有多少考生跟你選一樣的，還有錯在哪裡。</p>
-        <p class="quiz-note">字詞、白話與詩歌、文言文各 2 題。免登入，也不用留資料。</p>
+        <div class="quiz-head">
+          <h1 class="quiz-title">6 題測出你會考國文卡在哪</h1>
+          <p class="quiz-lead">六題都是 115 年會考原題，大約 5 分鐘做完。選錯的時候，會告訴你全國有多少考生跟你選一樣的，還有錯在哪裡。</p>
+          <p class="quiz-note">字詞、白話與詩歌、文言文各 2 題。免登入，也不用留資料。</p>
+          <div class="quiz-figure">
+            <img src="../../img/quiz/xiaoyu-question.webp" width="219" height="400" alt="小宇一臉疑惑，頭上有個紅筆問號">
+            <svg viewBox="0 0 34 52" fill="none" stroke="#b5352f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14.5C6 6.5 13.5 2.6 20.5 4.2 28 6 31 13.5 27 19.8 23.6 25 16.6 26.6 16 36"/><path d="M15.4 46.2l.7.8"/></svg>
+          </div>
+        </div>
 
         <div class="grade-block">
           <p class="grade-label" id="grade-heading">你現在幾年級？</p>
@@ -291,10 +315,15 @@
 
       <!-- ============ 畫面 3：結果頁 ============ -->
       <div class="quiz-card is-hidden" id="screen-result">
-        <p class="result-grade" id="result-grade">國文，國三</p>
-        <h2 class="result-score" id="result-score">6 題答對 0 題</h2>
-        <p class="result-copy-text" id="result-copy"></p>
-        <p class="result-grade-note is-hidden" id="result-grade-note"></p>
+        <div class="quiz-head result-head">
+          <p class="result-grade" id="result-grade">國文，國三</p>
+          <h2 class="result-score" id="result-score">6 題答對 0 題</h2>
+          <p class="result-copy-text" id="result-copy"></p>
+          <p class="result-grade-note is-hidden" id="result-grade-note"></p>
+          <div class="quiz-figure">
+            <img src="../../img/quiz/teacher-xiaoyu.webp" width="415" height="420" alt="誠誠老師和小宇站在一起">
+          </div>
+        </div>
 
         <ul class="skill-list" id="skill-list"></ul>
 
@@ -382,7 +411,7 @@
       options: [
         { key: "A", text: "成品可以使用至少 30 年", rate: "56.53", reason: "能用 30 年，只是說地毯很耐用，跟凝聚社群、傳承文化沒有直接關係。" },
         { key: "B", text: "需要團隊分工合作才能完成", rate: "5.43", reason: "大家分工一起做，感情會更凝聚，這是可能的原因。題目要找的是「最不可能」。" },
-        { key: "C", text: "由年長婦女教導年輕婦女製作", rate: "24.68", reason: "長輩教晚輩，手藝才傳得下去，這就是文化延續。會選這個，多半是漏看了「最不可能」。" },
+        { key: "C", text: "由年長婦女教導年輕婦女製作", rate: "24.68", reason: "長輩教晚輩，手藝才傳得下去，這就是文化延續，也是可能的原因。題目要找的是「最不可能」。" },
         { key: "D", text: "年長者會在動工與結束時祈福", rate: "13.26", reason: "有共同的儀式，大家會更有認同感，這也是可能的原因。" }
       ]
     },
@@ -414,7 +443,7 @@
       options: [
         { key: "A", text: "求才若渴，四處招募各國的賢士", rate: "9.60", reason: "文章裡是子產自己去拜訪壺丘子林，沒有提到找人才。" },
         { key: "B", text: "認為教育乃治國根本，極力興學", rate: "19.34", reason: "看到「弟子」很容易想到辦學校，但文章只說子產跟弟子們坐在一起。" },
-        { key: "C", text: "推行嚴刑峻法，令人民路不拾遺", rate: "22.16", reason: "當了十八年宰相，只罰了三個人、殺了兩個人，這不叫嚴刑峻法。" },
+        { key: "C", text: "推行嚴刑峻法，令人民路不拾遺", rate: "22.16", reason: "當了十八年宰相，只罰了三個人、殺了兩個人，這不叫嚴刑峻法。路邊的桃李沒人摘，是在說百姓守法。" },
         { key: "D", text: "跳脫身分貴賤的框架，以誠待人", rate: "48.70", reason: "「必以年」是照年齡坐，「以心與人相索」是真心跟人來往，兩句都對得上。" }
       ]
     },

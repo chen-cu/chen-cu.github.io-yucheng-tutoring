@@ -50,6 +50,16 @@
   .quiz-lead { margin-top: 12px; color: var(--text); line-height: 1.8; }
   .quiz-note { margin-top: 12px; font-size: 0.875rem; line-height: 1.7; color: var(--muted); }
 
+  /* 角色：開頭小宇、結果頁老師和小宇，都站在下方那條格線上 */
+  .quiz-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; column-gap: 24px; }
+  .quiz-head > * { grid-column: 1; }
+  .quiz-head > .quiz-figure { grid-column: 2; grid-row: 1 / span 3; align-self: end; position: relative; margin-bottom: -28px; }
+  .quiz-figure img { display: block; width: auto; height: 200px; }
+  .quiz-figure svg { position: absolute; left: -26px; top: -6px; width: 34px; height: 52px; }
+  .result-head { grid-template-rows: auto auto auto 1fr; }
+  .result-head > .quiz-figure { grid-row: 1 / span 4; margin-bottom: -24px; }
+  .result-head .quiz-figure img { height: 210px; }
+
   /* 年級選擇 */
   .grade-block { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
   .grade-label { font-weight: 500; color: var(--ink); margin-bottom: 12px; }
@@ -211,6 +221,14 @@
   @media (max-width: 560px) {
     .quiz-wrap { padding: 24px 0 56px; }
     .quiz-card { padding: 24px 20px; }
+    .quiz-head { column-gap: 32px; }
+    .quiz-head > .quiz-title, .quiz-head > .quiz-lead { grid-column: 1 / -1; }
+    .quiz-head > .quiz-note { align-self: center; }
+    .quiz-head > .quiz-figure { grid-row: 3; margin-top: 16px; }
+    .quiz-figure img { height: 136px; }
+    .result-head { display: block; }
+    .result-head .quiz-figure { margin-top: 16px; }
+    .result-head .quiz-figure img { height: 170px; margin: 0 auto; }
     .quiz-action-btn { width: 100%; }
     .result-cta-btns .btn { width: 100%; }
   }
@@ -243,9 +261,15 @@
 
       <!-- ============ 畫面 1：開始頁 ============ -->
       <div class="quiz-card" id="screen-intro">
-        <h1 class="quiz-title">6 題測出你會考自然卡在哪</h1>
-        <p class="quiz-lead">六題都是 115 年會考原題，大約 5 分鐘做完。選錯的時候，會告訴你全國有多少考生跟你選一樣的，還有錯在哪裡。</p>
-        <p class="quiz-note">生物、理化、地科各 2 題。免登入，也不用留資料。</p>
+        <div class="quiz-head">
+          <h1 class="quiz-title">6 題測出你會考自然卡在哪</h1>
+          <p class="quiz-lead">六題都是 115 年會考原題，大約 5 分鐘做完。選錯的時候，會告訴你全國有多少考生跟你選一樣的，還有錯在哪裡。</p>
+          <p class="quiz-note">生物、理化、地科各 2 題。免登入，也不用留資料。</p>
+          <div class="quiz-figure">
+            <img src="../../img/quiz/xiaoyu-question.webp" width="219" height="400" alt="小宇一臉疑惑，頭上有個紅筆問號">
+            <svg viewBox="0 0 34 52" fill="none" stroke="#b5352f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14.5C6 6.5 13.5 2.6 20.5 4.2 28 6 31 13.5 27 19.8 23.6 25 16.6 26.6 16 36"/><path d="M15.4 46.2l.7.8"/></svg>
+          </div>
+        </div>
 
         <div class="grade-block">
           <p class="grade-label" id="grade-heading">你現在幾年級？</p>
@@ -291,10 +315,15 @@
 
       <!-- ============ 畫面 3：結果頁 ============ -->
       <div class="quiz-card is-hidden" id="screen-result">
-        <p class="result-grade" id="result-grade">自然，國三</p>
-        <h2 class="result-score" id="result-score">6 題答對 0 題</h2>
-        <p class="result-copy-text" id="result-copy"></p>
-        <p class="result-grade-note is-hidden" id="result-grade-note"></p>
+        <div class="quiz-head result-head">
+          <p class="result-grade" id="result-grade">自然，國三</p>
+          <h2 class="result-score" id="result-score">6 題答對 0 題</h2>
+          <p class="result-copy-text" id="result-copy"></p>
+          <p class="result-grade-note is-hidden" id="result-grade-note"></p>
+          <div class="quiz-figure">
+            <img src="../../img/quiz/teacher-xiaoyu.webp" width="415" height="420" alt="誠誠老師和小宇站在一起">
+          </div>
+        </div>
 
         <ul class="skill-list" id="skill-list"></ul>
 
@@ -362,7 +391,7 @@
       stem: "甲、乙兩人的看法是否正確？",
       answer: "D",
       tip: "血液回心臟，一定先進心房。從肺回來進左邊，從身體其他地方回來進右邊。",
-      extraNote: "肺的血走肺靜脈到左心房，肝臟的血走下腔靜脈到右心房。",
+      extraNote: "肺的血走肺靜脈到左心房，肝臟的血走下大靜脈（也叫下腔靜脈）到右心房。",
       options: [
         { key: "A", text: "僅甲正確", rate: "29.97", reason: "先進心房是對的，但左右反了。從肺回來的血要進左心房。" },
         { key: "B", text: "僅乙正確", rate: "19.58", reason: "右邊是對的，但血液要先進右心房，再到右心室。" },
