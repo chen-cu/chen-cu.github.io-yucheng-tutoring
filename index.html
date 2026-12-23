@@ -140,76 +140,79 @@
 </section>
 
 <!-- ============ 我們怎麼教:可以點的紅筆考卷 ============ -->
-<!-- 用瀏覽器原生的 <details>,沒有 JavaScript 也能點。題目是示範題,三種錯的說明與 resources/ 試讀相同,改一邊記得改另一邊 -->
+<!-- 題目是 115 會考數學真題(心測中心公布的試題本),作答與批改是示範。圖由 tools/exam-demo/build.py 產生。
+     用瀏覽器原生的 <details>,沒有 JavaScript 也能點 -->
 <section class="section section-alt" id="method">
   <div class="container">
     <h2 class="section-title">同樣錯一題，原因有三種</h2>
-    <p class="section-lead">點考卷上的紅圈，<span class="nb">看老師怎麼分、怎麼補。</span></p>
-    <div class="exam-wrap">
+    <p class="section-lead">拿 115 會考數學真題示範。<span class="nb">點紅圈，看老師怎麼改。</span></p>
     <div class="exam">
       <div class="exam-head">
-        <p class="exam-name">段考訂正・示範卷</p>
-        <p class="exam-meta">題目是示範用，不是學生的考卷</p>
+        <p class="exam-name">115 年國中教育會考　數學科</p>
+        <p class="exam-meta">節錄第 7、10、13 題。作答與批改是示範，不是學生的考卷。</p>
       </div>
-      <h3 class="exam-part">一、英文</h3>
-      <ol class="exam-list">
-        <li class="exam-right"><span class="exam-line">1. There <span class="exam-ans"><span class="exam-pencil">are</span></span> two books on the desk.</span><svg class="pen-tick" viewBox="0 0 32 28" aria-hidden="true"><path d="M3 15c3 3 6 7 8 11C15 15 21 8 30 2"/></svg><span class="sr-only">，答對</span></li>
-        <li>
-          <details class="exam-wrong" name="exam" open>
-            <summary>
-              <span class="exam-line">2. She <span class="exam-ans is-wrong"><span class="exam-pencil">goes</span><svg class="pen-circle" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path d="M60 4C32 0 4 9 4 26c0 16 26 22 51 21 26-1 42-10 41-24C95 9 73 2 44 6"/></svg><span class="exam-fix"><span class="sr-only">，正確答案是 </span>went</span></span> (go) to the park <span class="exam-key">yesterday</span>.</span>
-              <span class="exam-cue"><span class="when-closed">看錯在哪</span><span class="when-open">收起</span></span>
-            </summary>
-            <div class="exam-note">
-              <h4>看錯題目</h4>
-              <dl>
-                <dt>錯在哪</dt><dd>只看到 She 就寫 goes，漏看句尾的 yesterday。答案是 went。</dd>
-                <dt>問孩子</dt><dd>「題目再讀一次，你會改答案嗎？」</dd>
-                <dt>怎麼補</dt><dd>讀完題目，先把「問什麼」圈起來；寫完答案，回頭再對一次條件。</dd>
-              </dl>
-            </div>
-          </details>
-        </li>
-        <li>
-          <details class="exam-wrong" name="exam">
-            <summary>
-              <span class="exam-line">3. Can I <span class="exam-ans is-wrong"><span class="exam-pencil">lend</span><svg class="pen-circle" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path d="M60 4C32 0 4 9 4 26c0 16 26 22 51 21 26-1 42-10 41-24C95 9 73 2 44 6"/></svg><span class="exam-fix"><span class="sr-only">，正確答案是 </span>borrow</span></span> your pen?</span>
-              <span class="exam-cue"><span class="when-closed">看錯在哪</span><span class="when-open">收起</span></span>
-            </summary>
-            <div class="exam-note">
-              <h4>觀念不熟</h4>
-              <dl>
-                <dt>錯在哪</dt><dd>borrow 和 lend 搞混。借出去是 lend，借進來是 borrow。</dd>
-                <dt>問孩子</dt><dd>「這題用的是哪一個規則？」</dd>
-                <dt>怎麼補</dt><dd>回到課本那一節，用自己的話把規則說一遍，再找三題同類型的重做。</dd>
-              </dl>
-            </div>
-          </details>
-        </li>
-      </ol>
-      <h3 class="exam-part">二、數學</h3>
-      <ol class="exam-list">
-        <li class="exam-right"><span class="exam-line">4. (−2) × (−5) = <span class="exam-ans"><span class="exam-pencil">10</span></span></span><svg class="pen-tick" viewBox="0 0 32 28" aria-hidden="true"><path d="M3 15c3 3 6 7 8 11C15 15 21 8 30 2"/></svg><span class="sr-only">，答對</span></li>
-        <li>
-          <details class="exam-wrong" name="exam">
-            <summary>
-              <span class="exam-line">5. −3<sup>2</sup> = <span class="exam-ans is-wrong"><span class="exam-pencil">9</span><svg class="pen-circle" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path d="M60 4C32 0 4 9 4 26c0 16 26 22 51 21 26-1 42-10 41-24C95 9 73 2 44 6"/></svg><span class="exam-fix"><span class="sr-only">，正確答案是 </span>−9</span></span></span>
-              <span class="exam-cue"><span class="when-closed">看錯在哪</span><span class="when-open">收起</span></span>
-            </summary>
-            <div class="exam-note">
-              <h4>過程出錯</h4>
-              <dl>
-                <dt>錯在哪</dt><dd>負號不在括號裡，−3<sup>2</sup> = −9；(−3)<sup>2</sup> 才是 9。</dd>
-                <dt>問孩子</dt><dd>「一步一步重寫一次，做得出來嗎？」</dd>
-                <dt>怎麼補</dt><dd>一行只做一件事，不要心算跳步；寫完照「條件、計算、答案」檢查一次。</dd>
-              </dl>
-            </div>
-          </details>
-        </li>
-      </ol>
+        <details class="exam-wrong" name="exam" open>
+          <summary>
+            <span class="exam-pic">
+              <img src="img/exam/q7.webp" width="1408" height="478" loading="lazy" alt="115 會考數學第 7 題：4x²−3x−5 除以 x+2，商式與餘式的和。示範作答用直式除法，把 −3x 減 8x 算成 5x，選了 B">
+              <img class="exam-pen" src="img/exam/q7-pen.webp" width="1408" height="478" loading="lazy" alt="">
+            </span>
+            <span class="exam-cue">第 7 題，<span class="when-closed">看老師怎麼改</span><span class="when-open">收起</span></span>
+          </summary>
+          <div class="exam-note">
+            <h3>過程出錯</h3>
+            <dl>
+                <dt>看到什麼</dt><dd>直式列對了，但第二行該減 8x，孩子算成加，變成 5x。</dd>
+                <dt>怎麼判斷</dt><dd>除法的步驟都會，只有相減那一步變號錯，後面跟著錯。</dd>
+                <dt>怎麼補</dt><dd>減的那一行先加括號，每一項變號再合併。商式 4x − 11，餘式 17，正解是 (A) 4x + 6。</dd>
+            </dl>
+          </div>
+        </details>
+        <details class="exam-wrong" name="exam">
+          <summary>
+            <span class="exam-pic">
+              <img src="img/exam/q10.webp" width="1408" height="886" loading="lazy" alt="115 會考數學第 10 題：書店滿 1100 元折扣 200 元，求妹妹的書原價。示範作答寫 1100−720=380，選了 B">
+              <img class="exam-pen" src="img/exam/q10-pen.webp" width="1408" height="886" loading="lazy" alt="">
+            </span>
+            <span class="exam-cue">第 10 題，<span class="when-closed">看老師怎麼改</span><span class="when-open">收起</span></span>
+          </summary>
+          <div class="exam-note">
+            <h3>看錯題目</h3>
+            <dl>
+                <dt>看到什麼</dt><dd>旁邊只寫了 1100 − 720 = 380。</dd>
+                <dt>怎麼判斷</dt><dd>題目寫「滿 1100 元」，是折扣的門檻。孩子當成兩人的總價，計算本身沒錯。</dd>
+                <dt>怎麼補</dt><dd>先圈出「滿、至少、不到」這種字再列式。兩人原價合計 1200 元，正解是 (D) 480。</dd>
+            </dl>
+          </div>
+        </details>
+        <details class="exam-wrong" name="exam">
+          <summary>
+            <span class="exam-pic">
+              <img src="img/exam/q13.webp" width="1408" height="472" loading="lazy" alt="115 會考數學第 13 題：直線 L 與 x 軸平行，通過點 (−3, −1)，求方程式。示範作答寫平行 x 軸，x = −3，選了 A">
+              <img class="exam-pen" src="img/exam/q13-pen.webp" width="1408" height="472" loading="lazy" alt="">
+            </span>
+            <span class="exam-cue">第 13 題，<span class="when-closed">看老師怎麼改</span><span class="when-open">收起</span></span>
+          </summary>
+          <div class="exam-note">
+            <h3>觀念不熟</h3>
+            <dl>
+                <dt>看到什麼</dt><dd>孩子寫「平行 x 軸，x = −3」。</dd>
+                <dt>怎麼判斷</dt><dd>把水平線和鉛直線的方程式記反了。這種錯不是粗心，再寫十題還是會錯。</dd>
+                <dt>怎麼補</dt><dd>先把線畫出來，看線上的點什麼不變。y 都是 −1，正解是 (D) y = −1。</dd>
+            </dl>
+          </div>
+        </details>
     </div>
+    <div class="exam-report">
+      <h3>這三題看完，複習順序是這樣排</h3>
+      <ol>
+        <li><b>先補第 13 題，觀念不熟。</b>回課本把水平線、鉛直線畫一次，觀念通了再做題。</li>
+        <li><b>再練第 7 題，過程出錯。</b>多項式直式除法每天兩題，減的那行都寫括號。</li>
+        <li><b>第 10 題不用另外補，看錯題目。</b>寫應用題前，先圈關鍵字。</li>
+      </ol>
+      <p>把考卷拍照傳 LINE，兩天內會收到這樣的錯題分類和複習順序，每位學生免費看一科。計算過程請一起拍，只有答案的題目，看不出錯在哪一步。</p>
     </div>
-    <p class="exam-after">試教時帶最近的考卷或作業來，老師就從上面的紅圈開始，再決定先補什麼。</p>
+    <p class="exam-after">試教也一樣，帶最近的考卷或作業來，老師從錯的題目開始。</p>
     <ul class="method-facts">
       <li>
         <h3>照學校的進度上</h3>

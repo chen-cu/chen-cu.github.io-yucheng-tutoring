@@ -30,7 +30,6 @@
 | 常見問題 Q1、Q3、Q8 | `faq/` | 首頁常見問題預覽 |
 | 四步驟 | 首頁 | `courses/` |
 | 免費資料說明 | 首頁 `#freebie` | `resources/` |
-| 三種錯的例題與說明 | 首頁 `#method` 示範考卷 | `resources/` 試讀 |
 
 ## 一、文字位置
 
@@ -174,6 +173,7 @@
 |---|---|
 | `fonts/yucheng-hand.woff2` | 手寫紅筆字(簡語生活體子集,OFL 授權,已依規定改名;授權在 `fonts/OFL-LICENSE.txt`)。只含網站上手寫句子用到的字,**新增或修改 `class="hand-note"` 的句子後要重新產生字檔**,請 Claude 處理。字型裡的「來」會顯示成簡體,手寫句子不要用「來」 |
 | `img/errors-*.jpg` | 《錯題,不是粗心。》頁面縮圖(首頁免費資料區) |
+| `img/exam/q*.webp`、`q*-pen.webp` | 首頁示範考卷:115 會考數學第 7、10、13 題真題,加上示範作答(鉛筆)與批改(紅筆,`-pen` 是點開後才出現的透明圖)。由 `tools/exam-demo/build.py` 產生 |
 | `img/redpen-*.jpg` | IG「老師的紅筆」圖卡(首頁老師的紅筆區) |
 
 ---

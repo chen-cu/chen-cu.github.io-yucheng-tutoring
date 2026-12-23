@@ -79,9 +79,10 @@
 
 /* --------------------------------------------------------------------------
    預約前先在站內選年級、科目,再帶進 Google 表單
-   - 攔下所有預約表單連結,開一個 <dialog>;選好後的連結保留原本的來源參數
-   - 連結上已經有年級(測驗結果頁)就不攔,直接去表單
-   - 不支援 <dialog>、沒有 JavaScript、或用新分頁開連結時,照舊直接到表單
+   - 載入時把預約連結的 href 收進 data-booking-href,點下去只會開選單,
+     不會被瀏覽器或外層的 App 搶先開成表單;選好後的連結保留原本的來源參數
+   - 測驗結果頁的 #cta-book 已帶年級,不收,直接去表單
+   - 沒有 JavaScript 時 href 還在,照舊直接到表單;不支援 showModal 時改用固定定位顯示
    - 選項文字要和表單選項一模一樣,表單改選項時這裡也要改
    -------------------------------------------------------------------------- */
 (function bookingPicker() {
@@ -90,9 +91,19 @@
   var GRADES = ["小六", "國一", "國二", "國三", "高一", "高二", "高三"];
   var SUBJECTS = ["國文", "英文", "數學", "社會", "自然", "還不確定"];
   var UNSURE = "還不確定";
-  if (typeof HTMLDialogElement !== "function" || !HTMLDialogElement.prototype.showModal || !("URL" in window)) return;
+  if (!("URL" in window)) return;
 
-  var dialog, go, baseHref = "";
+  var dialog, go, opener, baseHref = "";
+
+  Array.prototype.forEach.call(document.querySelectorAll('a[href*="docs.google.com/forms"]'), function (a) {
+    if (a.id === "cta-book") return;
+    a.setAttribute("data-booking-href", a.href);
+    a.removeAttribute("href");
+    a.removeAttribute("target");
+    a.setAttribute("role", "button");
+    a.setAttribute("aria-haspopup", "dialog");
+    a.tabIndex = 0;
+  });
 
   function options(type, name, values) {
     return values.map(function (v) {
@@ -124,11 +135,21 @@
       }
       update();
     });
-    dialog.querySelector(".booking-close").addEventListener("click", function () { dialog.close(); });
-    dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
-    dialog.addEventListener("close", function () { document.documentElement.classList.remove("booking-open"); });
-    go.addEventListener("click", function () { setTimeout(function () { dialog.close(); }, 0); });
+    dialog.querySelector(".booking-close").addEventListener("click", close);
+    dialog.addEventListener("click", function (e) { if (e.target === dialog) close(); });
+    dialog.addEventListener("close", closed);
+    go.addEventListener("click", function () { setTimeout(close, 0); });
   }
+
+  var modal = typeof HTMLDialogElement === "function" && Boolean(HTMLDialogElement.prototype.showModal);
+
+  function close() {
+    if (modal) { dialog.close(); return; }
+    dialog.removeAttribute("open");
+    closed();
+    if (opener) opener.focus();
+  }
+  function closed() { document.documentElement.classList.remove("booking-open"); }
 
   function each(sel, fn) { Array.prototype.forEach.call(dialog.querySelectorAll(sel), fn); }
 
@@ -141,21 +162,32 @@
     go.href = url.toString();
   }
 
-  document.addEventListener("click", function (e) {
-    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    var a = e.target.closest ? e.target.closest('a[href*="docs.google.com/forms"]') : null;
-    if (!a || a.classList.contains("booking-go")) return;
-    if (new URL(a.href).searchParams.has(GRADE_KEY)) return;
-    e.preventDefault();
+  function open(a) {
     if (!dialog) build();
-    baseHref = a.href;
+    opener = a;
+    baseHref = a.getAttribute("data-booking-href");
     go.setAttribute("data-link-text", (a.textContent || "").trim());
     update();
-    dialog.showModal();
+    if (modal) dialog.showModal();
+    else { dialog.classList.add("is-fallback"); dialog.setAttribute("open", ""); }
     dialog.querySelector("#booking-title").focus();
     document.documentElement.classList.add("booking-open");
     if (typeof window.gtag === "function") {
       window.gtag("event", "booking_open", { link_text: (a.textContent || "").trim().slice(0, 40), page_path: location.pathname });
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("[data-booking-href]") : null;
+    if (!a) return;
+    e.preventDefault();
+    open(a);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !modal && dialog && dialog.hasAttribute("open")) { close(); return; }
+    if ((e.key === "Enter" || e.key === " ") && e.target.hasAttribute && e.target.hasAttribute("data-booking-href")) {
+      e.preventDefault();
+      open(e.target);
     }
   });
 })();
@@ -253,7 +285,6 @@
    -------------------------------------------------------------------------- */
 (function trackCtaClicks() {
   document.addEventListener("click", function (e) {
-    if (e.defaultPrevented) return; /* 預約按鈕先開站內選單,真正連到表單時才記 */
     var a = e.target.closest ? e.target.closest("a[href]") : null;
     if (!a || typeof window.gtag !== "function") return;
     var href = a.getAttribute("href") || "";
