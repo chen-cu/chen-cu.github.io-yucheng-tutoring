@@ -26,213 +26,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../css/style.css">
 
-<style>
-  /* 國文、自然測驗頁樣式（沿用全站色票與字體，不更動 css/style.css）
-     紅筆圈＝正確答案、紅筆叉＝選錯的選項，跟老師改考卷一樣 */
-  .quiz-wrap { padding: 40px 0 72px; line-break: strict; }
-
-  .quiz-card {
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 36px 32px;
-  }
-
-  .quiz-title {
-    font-family: var(--serif);
-    font-weight: 700;
-    font-size: clamp(1.375rem, 4.5vw, 1.875rem);
-    line-height: 1.5;
-    color: var(--ink);
-    text-wrap: balance;
-  }
-
-  .quiz-lead { margin-top: 12px; color: var(--text); line-height: 1.8; }
-  .quiz-note { margin-top: 12px; font-size: 0.875rem; line-height: 1.7; color: var(--muted); }
-
-  /* 角色：開頭小宇、結果頁老師和小宇，都站在下方那條格線上 */
-  .quiz-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; column-gap: 24px; }
-  .quiz-head > * { grid-column: 1; }
-  .quiz-head > .quiz-figure { grid-column: 2; grid-row: 1 / span 3; align-self: end; position: relative; margin-bottom: -28px; }
-  .quiz-figure img { display: block; width: auto; height: 200px; }
-  .quiz-figure svg { position: absolute; left: -26px; top: -6px; width: 34px; height: 52px; }
-  .result-head { grid-template-rows: auto auto auto 1fr; }
-  .result-head > .quiz-figure { grid-row: 1 / span 4; margin-bottom: -24px; }
-  .result-head .quiz-figure img { height: 210px; }
-
-  /* 年級選擇 */
-  .grade-block { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
-  .grade-label { font-weight: 500; color: var(--ink); margin-bottom: 12px; }
-  .grade-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-
-  .grade-btn {
-    appearance: none;
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 1rem;
-    font-weight: 500;
-    line-height: 1.5;
-    padding: 12px 8px;
-    cursor: pointer;
-    transition: border-color 0.16s, background-color 0.16s, color 0.16s;
-  }
-  .grade-btn:hover { border-color: var(--ink); }
-  .grade-btn[aria-checked="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
-
-  .quiz-start-area { margin-top: 24px; }
-
-  .quiz-action-btn {
-    display: inline-block;
-    min-width: 200px;
-    background: var(--ink);
-    color: #fff;
-    border: 1px solid var(--ink);
-    border-radius: 8px;
-    font-family: var(--sans);
-    font-size: 1rem;
-    font-weight: 500;
-    line-height: 1.5;
-    padding: 12px 32px;
-    cursor: pointer;
-    transition: background-color 0.16s, transform 0.12s;
-  }
-  .quiz-action-btn:hover:not(:disabled) { background: var(--ink-deep); }
-  .quiz-action-btn:active:not(:disabled) { transform: scale(0.98); }
-  .quiz-action-btn:disabled { background: var(--paper-alt); border-color: var(--line); color: var(--muted); cursor: not-allowed; }
-
-  .grade-btn:focus-visible,
-  .quiz-action-btn:focus-visible,
-  .opt-btn:focus-visible,
-  .retry-link:focus-visible,
-  .review-details summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-  /* 進度列 */
-  .quiz-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; font-size: 0.875rem; }
-  .quiz-step { font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
-  .quiz-tag { color: var(--muted); }
-  .quiz-progress { height: 4px; background: var(--paper-alt); margin-bottom: 24px; overflow: hidden; }
-  .quiz-progress-fill { height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform 0.24s ease-out; }
-
-  /* 題幹 */
-  .q-ref { font-size: 0.875rem; line-height: 1.7; color: var(--muted); margin-bottom: 12px; }
-  .q-passage { background: var(--paper); border-radius: 8px; padding: 16px 20px; margin-bottom: 20px; line-height: 1.8; color: var(--ink); }
-  .q-stem { font-size: 1.125rem; line-height: 1.7; color: var(--ink); font-weight: 500; margin-bottom: 20px; }
-  .q-stem strong { text-decoration: underline; text-underline-offset: 4px; font-weight: 700; }
-
-  .quiz-card sub { line-height: 0; }
-
-  /* 選項 */
-  .opt-list { display: flex; flex-direction: column; gap: 8px; }
-
-  .opt-btn {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    width: 100%;
-    text-align: left;
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 12px 16px;
-    font-family: var(--sans);
-    font-size: 1rem;
-    line-height: 1.75;
-    color: var(--text);
-    cursor: pointer;
-    transition: border-color 0.16s, background-color 0.16s;
-  }
-  .opt-btn:hover:not(:disabled) { border-color: var(--ink); background: var(--paper); }
-  .opt-btn:disabled { cursor: default; }
-  .opt-key { position: relative; flex: 0 0 28px; height: 28px; line-height: 28px; text-align: center; font-weight: 700; color: var(--ink); }
-  .opt-mark { flex: 0 0 auto; margin-left: auto; font-size: 0.875rem; line-height: 28px; color: var(--pen); }
-
-  .opt-btn.is-correct { border-color: var(--ink); color: var(--ink); }
-  .opt-btn.is-correct .opt-key::after,
-  .opt-btn.is-wrong .opt-key::after {
-    content: "";
-    position: absolute;
-    inset: -6px;
-    background: center / contain no-repeat;
-  }
-  .opt-btn.is-correct .opt-key::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23b5352f' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M27 5.5C17 2.5 5.5 8.5 4.8 19.5 4.2 30 13 36 21.5 35.3 30.5 34.5 36.2 27 35.3 18.5 34.5 10.5 27.5 5 18.5 6.3'/%3E%3C/svg%3E"); }
-  .opt-btn.is-wrong .opt-key::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23b5352f' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M8.5 9C16 16 24 24.5 32 32.5M31.5 7.5C24.5 15 16 24 7.5 33'/%3E%3C/svg%3E"); }
-
-  /* 作答後的說明 */
-  .feedback-box { margin-top: 20px; padding: 16px 20px; border-radius: 8px; background: var(--paper); line-height: 1.8; }
-  .feedback-head { font-weight: 700; font-size: 1.125rem; color: var(--ink); }
-  .feedback-box.is-wrong .feedback-head { color: var(--pen); }
-  .feedback-box p + p { margin-top: 8px; }
-  .feedback-tip { color: var(--ink); font-weight: 500; }
-
-  .quiz-next-wrap { margin-top: 20px; text-align: right; }
-
-  /* 結果頁 */
-  .result-grade { font-size: 0.875rem; color: var(--muted); }
-  .result-score { font-family: var(--serif); font-size: 1.75rem; line-height: 1.5; font-weight: 700; color: var(--ink); }
-  .result-copy-text { margin-top: 12px; font-size: 1.125rem; line-height: 1.8; color: var(--ink); }
-  .result-grade-note { margin-top: 8px; color: var(--muted); line-height: 1.8; }
-
-  .skill-list { list-style: none; margin-top: 24px; border-top: 1px solid var(--line); }
-  .skill-list li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
-  .skill-state { color: var(--muted); }
-  .skill-list .is-weak .skill-state { color: var(--pen); font-weight: 500; }
-
-  .result-cta { margin-top: 28px; }
-  .result-cta-btns { display: flex; gap: 12px; flex-wrap: wrap; }
-  .result-cta-btns .btn { padding: 12px 28px; letter-spacing: 0; text-align: center; }
-  .result-sub-actions { margin-top: 16px; display: flex; gap: 24px; flex-wrap: wrap; }
-
-  .retry-link {
-    text-decoration: none;
-    background: none;
-    border: none;
-    border-bottom: 1px solid var(--muted);
-    color: var(--muted);
-    font-family: var(--sans);
-    font-size: 0.875rem;
-    line-height: 1.7;
-    cursor: pointer;
-  }
-  .retry-link:hover { color: var(--ink); border-color: var(--ink); }
-
-  /* 每題解析 */
-  .review-section { margin-top: 32px; border-top: 1px solid var(--line); }
-  .review-details summary { display: flex; justify-content: space-between; padding: 16px 0; font-weight: 500; color: var(--ink); cursor: pointer; list-style: none; }
-  .review-details summary::-webkit-details-marker { display: none; }
-  .review-details summary::after { content: "展開"; font-size: 0.875rem; font-weight: 400; color: var(--accent); }
-  .review-details[open] summary::after { content: "收合"; }
-
-  .review-item { padding: 20px 0; border-top: 1px solid var(--line); }
-  .review-item-title { font-weight: 700; color: var(--ink); }
-  .review-ans-line { font-size: 0.875rem; color: var(--muted); }
-  .review-opts { list-style: none; margin-top: 8px; font-size: 0.9375rem; line-height: 1.75; }
-  .review-opts li { padding: 8px 0 8px 24px; position: relative; }
-  .review-opts strong { position: absolute; left: 0; color: var(--ink); }
-  .review-opt-text { display: block; color: var(--ink); }
-  .review-opt-text em { font-style: normal; font-size: 0.875rem; color: var(--pen); margin-left: 8px; white-space: nowrap; }
-  .review-opt-why { display: block; color: var(--muted); }
-  .review-extra { margin-top: 8px; font-size: 0.9375rem; line-height: 1.75; color: var(--text); }
-
-  .is-hidden { display: none !important; }
-
-  @media (max-width: 560px) {
-    .quiz-wrap { padding: 24px 0 56px; }
-    .quiz-card { padding: 24px 20px; }
-    .quiz-head { column-gap: 32px; }
-    .quiz-head > .quiz-title, .quiz-head > .quiz-lead { grid-column: 1 / -1; }
-    .quiz-head > .quiz-note { align-self: center; }
-    .quiz-head > .quiz-figure { grid-row: 3; margin-top: 16px; }
-    .quiz-figure img { height: 136px; }
-    .result-head { display: block; }
-    .result-head .quiz-figure { margin-top: 16px; }
-    .result-head .quiz-figure img { height: 170px; margin: 0 auto; }
-    .quiz-action-btn { width: 100%; }
-    .result-cta-btns .btn { width: 100%; }
-  }
-</style>
+<link rel="stylesheet" href="../../css/quiz.css">
 </head>
 <body>
 
@@ -261,18 +55,35 @@
 
       <!-- ============ 畫面 1：開始頁 ============ -->
       <div class="quiz-card" id="screen-intro">
-        <div class="quiz-head">
-          <h1 class="quiz-title">6 題測出你會考自然卡在哪</h1>
-          <p class="quiz-lead">六題都是 115 年會考原題，大約 5 分鐘做完。選錯的時候，會告訴你全國有多少考生跟你選一樣的，還有錯在哪裡。</p>
-          <p class="quiz-note">生物、理化、地科各 2 題。免登入，也不用留資料。</p>
+        <p class="quiz-eyebrow">免費自然能力健檢・免登入</p>
+        <h1 class="quiz-title">6 題測出你會考自然卡在哪</h1>
+        <p class="quiz-lead">六題都是 115 年會考原題，大約 5 分鐘做完。選錯的時候，會告訴你全國有多少考生跟你選一樣的，還有錯在哪裡。</p>
+
+        <div class="quiz-stand">
+          <div class="countdown" data-countdown></div>
           <div class="quiz-figure">
             <img src="../../img/quiz/xiaoyu-question.webp" width="219" height="400" alt="小宇一臉疑惑，頭上有個紅筆問號">
             <svg viewBox="0 0 34 52" fill="none" stroke="#b5352f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14.5C6 6.5 13.5 2.6 20.5 4.2 28 6 31 13.5 27 19.8 23.6 25 16.6 26.6 16 36"/><path d="M15.4 46.2l.7.8"/></svg>
           </div>
         </div>
 
+        <div class="quiz-highlights">
+          <div class="quiz-hi-item">
+            <div class="quiz-hi-num">6 大能力</div>
+            <p class="quiz-hi-desc">生物、理化、地科各 2 題</p>
+          </div>
+          <div class="quiz-hi-item">
+            <div class="quiz-hi-num">即時提示</div>
+            <p class="quiz-hi-desc">選錯當下點出盲點，不只給標準答案</p>
+          </div>
+          <div class="quiz-hi-item">
+            <div class="quiz-hi-num">專屬診斷</div>
+            <p class="quiz-hi-desc">測完直接整理弱點與補強方向</p>
+          </div>
+        </div>
+
         <div class="grade-block">
-          <p class="grade-label" id="grade-heading">你現在幾年級？</p>
+          <p class="grade-label" id="grade-heading">先選你目前的年級</p>
           <div class="grade-grid" role="radiogroup" aria-labelledby="grade-heading">
             <button type="button" class="grade-btn" role="radio" aria-checked="false" data-grade="國一">國一</button>
             <button type="button" class="grade-btn" role="radio" aria-checked="false" data-grade="國二">國二</button>
@@ -282,14 +93,15 @@
 
         <div class="quiz-start-area">
           <button type="button" class="quiz-action-btn" id="btn-start" disabled>開始測驗</button>
+          <p class="quiz-note">完全免費・不需留個資即可看完整解析</p>
         </div>
       </div>
 
       <!-- ============ 畫面 2：作答頁 ============ -->
       <div class="quiz-card is-hidden" id="screen-quiz" aria-live="polite">
         <div class="quiz-meta">
-          <span class="quiz-step" id="q-step">第 1 題，共 6 題</span>
-          <span class="quiz-tag" id="q-tag">遺傳機率</span>
+          <span class="quiz-step" id="q-step"></span>
+          <span class="quiz-tag" id="q-tag"></span>
         </div>
         <div class="quiz-progress">
           <div class="quiz-progress-fill" id="q-progress"></div>
@@ -301,10 +113,15 @@
 
         <div class="opt-list" id="opt-list"></div>
 
+        <div class="trans-box is-hidden" id="trans-box">
+          <p class="trans-label">中文翻譯</p>
+          <div id="trans-content"></div>
+        </div>
+
         <div class="feedback-box is-hidden" id="feedback-box">
           <p class="feedback-head" id="feedback-head"></p>
-          <p id="feedback-reason"></p>
-          <p id="feedback-note"></p>
+          <p class="feedback-reason" id="feedback-reason"></p>
+          <p class="feedback-note" id="feedback-note"></p>
           <p class="feedback-tip" id="feedback-tip"></p>
         </div>
 
@@ -315,21 +132,29 @@
 
       <!-- ============ 畫面 3：結果頁 ============ -->
       <div class="quiz-card is-hidden" id="screen-result">
-        <div class="quiz-head result-head">
-          <p class="result-grade" id="result-grade">自然，國三</p>
-          <h2 class="result-score" id="result-score">6 題答對 0 題</h2>
-          <p class="result-copy-text" id="result-copy"></p>
-          <p class="result-grade-note is-hidden" id="result-grade-note"></p>
-          <div class="quiz-figure">
+        <div class="result-score-row">
+          <div class="result-score-text">
+            <p class="quiz-eyebrow">診斷結果</p>
+            <h2 class="result-score" id="result-score"></h2>
+            <span class="result-grade-pill" id="result-grade"></span>
+          </div>
+          <div class="result-figure">
             <img src="../../img/quiz/teacher-xiaoyu.webp" width="415" height="420" alt="誠誠老師和小宇站在一起">
           </div>
         </div>
 
-        <ul class="skill-list" id="skill-list"></ul>
+        <div class="result-copy-box">
+          <p class="result-copy-text" id="result-copy"></p>
+          <p class="result-grade-note is-hidden" id="result-grade-note"></p>
+        </div>
+
+        <div class="result-countdown is-hidden" id="result-countdown" data-countdown></div>
+
+        <div class="skill-grid" id="skill-grid"></div>
 
         <div class="result-cta">
           <div class="result-cta-btns">
-            <a class="btn btn-primary" id="cta-book" href="https://docs.google.com/forms/d/e/1FAIpQLSfV0DgDnflbURkFvsO0v_cIA_NW4LYOoRU7bpcnkXyn4XZO6g/viewform?usp=pp_url&amp;entry.1670616827=%E8%87%AA%E7%84%B6%E8%83%BD%E5%8A%9B%E6%B8%AC%E9%A9%97" target="_blank" rel="noopener">免費預約試教</a>
+            <a class="btn btn-primary" id="cta-book" href="https://docs.google.com/forms/d/e/1FAIpQLSfV0DgDnflbURkFvsO0v_cIA_NW4LYOoRU7bpcnkXyn4XZO6g/viewform?usp=pp_url&amp;entry.1670616827=%E5%AE%98%E6%96%B9%E7%B6%B2%E7%AB%99" target="_blank" rel="noopener">免費預約試教</a>
             <a class="btn btn-outline" href="https://lin.ee/oPeCDkw" target="_blank" rel="noopener">加 LINE 免費諮詢</a>
           </div>
           <p class="quiz-note">先上課，後收費。試教免費，並附一次學習診斷諮詢。</p>
@@ -341,7 +166,7 @@
 
         <div class="review-section">
           <details class="review-details" id="review-details">
-            <summary>看 6 題的解析</summary>
+            <summary>查看 6 題完整錯法解析</summary>
             <div class="review-list" id="review-list"></div>
             <p class="quiz-note">題目、答案和選答率來自心測中心《115 年國中教育會考自然科試題分析》。每個選項的說明是宇誠整理的，不是官方解析。</p>
           </details>
@@ -365,8 +190,13 @@
 </footer>
 
 <script>
-(function () {
-  var QUESTIONS = [
+/* 這一科的題目與文字。畫面樣式在 css/quiz.css，作答流程在 js/quiz.js，五科共用 */
+window.QUIZ = (function () {
+  function has(weak, skills) {
+    return skills.some(function (s) { return weak.indexOf(s) !== -1; });
+  }
+
+  var questions = [
     {
       id: 1,
       skill: "遺傳機率",
@@ -465,7 +295,8 @@
     }
   ];
 
-  var SINGLE_RESULT_COPY = {
+  // 只錯一題時的評語：講重點就好，不推預約
+  var singleWrong = {
     "遺傳機率": "這次錯在遺傳。遇到這種題目，先把四種配對寫出來再數。",
     "血液循環": "這次錯在血液循環。先記「回心臟進心房」，再分左右。",
     "溶液濃度": "這次錯在濃度。分母是整杯溶液，算之前先把糖和水加起來。",
@@ -474,239 +305,23 @@
     "潮汐變化": "這次錯在潮汐。先推滿潮和乾潮的時間，再找題目要的時段。"
   };
 
-  var ALL_CORRECT_COPY = "六題全對，自然底子不錯。想試更難的題目，可以約一堂免費試教。";
-
-  var selectedGrade = "";
-  var currentIndex = 0;
-  var userAnswers = [];
-
-  var screenIntro = document.getElementById("screen-intro");
-  var screenQuiz = document.getElementById("screen-quiz");
-  var screenResult = document.getElementById("screen-result");
-
-  var gradeBtns = document.querySelectorAll(".grade-btn");
-  var btnStart = document.getElementById("btn-start");
-  var btnNext = document.getElementById("btn-next");
-  var btnRetry = document.getElementById("btn-retry");
-
-  var qStep = document.getElementById("q-step");
-  var qTag = document.getElementById("q-tag");
-  var qProgress = document.getElementById("q-progress");
-  var qRef = document.getElementById("q-ref");
-  var qPassage = document.getElementById("q-passage");
-  var qStem = document.getElementById("q-stem");
-  var optList = document.getElementById("opt-list");
-  var feedbackBox = document.getElementById("feedback-box");
-  var feedbackHead = document.getElementById("feedback-head");
-  var feedbackTip = document.getElementById("feedback-tip");
-  var feedbackReason = document.getElementById("feedback-reason");
-  var feedbackNote = document.getElementById("feedback-note");
-  var nextWrap = document.getElementById("next-wrap");
-
-  var FORM_BASE_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfV0DgDnflbURkFvsO0v_cIA_NW4LYOoRU7bpcnkXyn4XZO6g/viewform?usp=pp_url";
-
-  var resultScore = document.getElementById("result-score");
-  var resultGrade = document.getElementById("result-grade");
-  var resultCopy = document.getElementById("result-copy");
-  var resultGradeNote = document.getElementById("result-grade-note");
-  var skillList = document.getElementById("skill-list");
-  var ctaBook = document.getElementById("cta-book");
-  var reviewList = document.getElementById("review-list");
-  var reviewDetails = document.getElementById("review-details");
-
-  Array.prototype.forEach.call(gradeBtns, function (btn) {
-    btn.addEventListener("click", function () {
-      selectedGrade = btn.getAttribute("data-grade");
-      Array.prototype.forEach.call(gradeBtns, function (b) {
-        b.setAttribute("aria-checked", b === btn ? "true" : "false");
-      });
-      btnStart.disabled = false;
-    });
-  });
-
-  btnStart.addEventListener("click", function () {
-    if (typeof window.gtag === "function") window.gtag("event", "quiz_start", { quiz_subject: "science" });
-    currentIndex = 0;
-    userAnswers = [];
-    screenIntro.classList.add("is-hidden");
-    screenResult.classList.add("is-hidden");
-    screenQuiz.classList.remove("is-hidden");
-    renderQuestion();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-
-  btnNext.addEventListener("click", function () {
-    if (currentIndex < QUESTIONS.length - 1) {
-      currentIndex += 1;
-      renderQuestion();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    } else {
-      renderResult();
-    }
-  });
-
-  btnRetry.addEventListener("click", function () {
-    currentIndex = 0;
-    userAnswers = [];
-    reviewDetails.removeAttribute("open");
-    screenResult.classList.add("is-hidden");
-    screenQuiz.classList.remove("is-hidden");
-    renderQuestion();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-
-  function renderQuestion() {
-    var q = QUESTIONS[currentIndex];
-    qStep.textContent = "第 " + (currentIndex + 1) + " 題，共 " + QUESTIONS.length + " 題";
-    qTag.textContent = q.skill;
-    qProgress.style.transform = "scaleX(" + (currentIndex + 1) / QUESTIONS.length + ")";
-    qRef.textContent = q.ref;
-
-    if (q.passage) {
-      qPassage.classList.remove("is-hidden");
-      qPassage.innerHTML = q.passage;
-    } else {
-      qPassage.classList.add("is-hidden");
-      qPassage.innerHTML = "";
-    }
-
-    qStem.innerHTML = q.stem;
-    optList.innerHTML = "";
-
-    feedbackBox.classList.add("is-hidden");
-    feedbackBox.classList.remove("is-correct", "is-wrong");
-    nextWrap.classList.add("is-hidden");
-    btnNext.textContent = currentIndex === QUESTIONS.length - 1 ? "看結果" : "下一題";
-
-    q.options.forEach(function (opt) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "opt-btn";
-      btn.setAttribute("data-key", opt.key);
-      btn.innerHTML = '<span class="opt-key">' + opt.key + '</span><span>' + opt.text + "</span>";
-      btn.addEventListener("click", function () {
-        handleChoice(opt.key);
-      });
-      optList.appendChild(btn);
-    });
+  function gradeNote(grade, weak) {
+    if (grade === "國一" && has(weak, ["溶液濃度", "力與運動", "板塊運動", "潮汐變化"])) return "理化和地科是國二、國三才教的，還沒學過，答錯很正常。先把生物顧好。";
+    if (grade === "國二" && has(weak, ["力與運動", "板塊運動", "潮汐變化"])) return "力與運動、地科是國三才教的，還沒學過，答錯很正常。先把生物和國二理化顧好。";
+    return "";
   }
 
-  function markOption(btn, className, label) {
-    btn.classList.add(className);
-    var mark = document.createElement("span");
-    mark.className = "opt-mark";
-    mark.textContent = label;
-    btn.appendChild(mark);
-  }
-
-  function handleChoice(chosenKey) {
-    var q = QUESTIONS[currentIndex];
-    var isCorrect = chosenKey === q.answer;
-    userAnswers[currentIndex] = chosenKey;
-
-    var chosenOpt = q.options.filter(function (o) { return o.key === chosenKey; })[0];
-    var buttons = optList.querySelectorAll(".opt-btn");
-    Array.prototype.forEach.call(buttons, function (btn) {
-      var k = btn.getAttribute("data-key");
-      btn.disabled = true;
-      if (k === q.answer) markOption(btn, "is-correct", "答案");
-      if (k === chosenKey && !isCorrect) markOption(btn, "is-wrong", "你選的");
-    });
-
-    feedbackBox.classList.remove("is-hidden");
-    feedbackBox.classList.add(isCorrect ? "is-correct" : "is-wrong");
-
-    feedbackHead.textContent = isCorrect ? "答對了" : "答錯了，答案是 " + q.answer;
-    feedbackReason.innerHTML = (isCorrect ? "" : "全國有 " + chosenOpt.rate + "% 的考生也選 " + chosenKey + "。") + chosenOpt.reason;
-    feedbackNote.innerHTML = q.extraNote;
-    feedbackTip.textContent = isCorrect ? "" : "下次記得：" + q.tip;
-    feedbackTip.classList.toggle("is-hidden", isCorrect);
-
-    nextWrap.classList.remove("is-hidden");
-  }
-
-  function renderResult() {
-    screenQuiz.classList.add("is-hidden");
-    screenResult.classList.remove("is-hidden");
-
-    var correctCount = 0;
-    var weakSkills = [];
-
-    skillList.innerHTML = "";
-    reviewList.innerHTML = "";
-
-    QUESTIONS.forEach(function (q, idx) {
-      var chosen = userAnswers[idx];
-      var ok = chosen === q.answer;
-      if (ok) {
-        correctCount += 1;
-      } else {
-        weakSkills.push(q.skill);
-      }
-
-      var row = document.createElement("li");
-      row.className = ok ? "is-ok" : "is-weak";
-      row.innerHTML = "<span>" + q.skill + '</span><span class="skill-state">' + (ok ? "答對" : "答錯") + "</span>";
-      skillList.appendChild(row);
-
-      var item = document.createElement("div");
-      item.className = "review-item";
-      var optHtml = q.options.map(function (o) {
-        var mark = o.key === q.answer ? "<em>答案</em>" : (o.key === chosen ? "<em>你選的</em>" : "");
-        return "<li><strong>" + o.key + '</strong><span class="review-opt-text">' + o.text + mark + "</span>" +
-          '<span class="review-opt-why">' + o.rate + "% 的考生選這個。" + o.reason + "</span></li>";
-      }).join("");
-
-      item.innerHTML =
-        '<p class="review-item-title">第 ' + q.id + " 題：" + q.skill + "</p>" +
-        '<p class="review-ans-line">' + (ok ? "你答對了，答案是 " + q.answer : "你選 " + chosen + "，答案是 " + q.answer) + "</p>" +
-        '<ul class="review-opts">' + optHtml + "</ul>" +
-        '<p class="review-extra">' + q.extraNote + "</p>";
-      reviewList.appendChild(item);
-    });
-
-    var gradeText = selectedGrade || "國中生";
-    resultScore.textContent = QUESTIONS.length + " 題答對 " + correctCount + " 題";
-    if (typeof window.gtag === "function") window.gtag("event", "quiz_complete", { quiz_subject: "science", score: correctCount });
-    resultGrade.textContent = "自然，" + gradeText;
-
-    if (weakSkills.length === 0) {
-      resultCopy.textContent = ALL_CORRECT_COPY;
-    } else if (weakSkills.length === 1) {
-      resultCopy.textContent = SINGLE_RESULT_COPY[weakSkills[0]];
-    } else {
-      resultCopy.textContent = "這次有 " + weakSkills.length + " 題答錯，下面標紅字的就是。不用一次全補，先挑一項開始。不知道該從哪裡開始，可以約一堂免費試教，老師陪你一起看。";
-    }
-
-    var gradeNote = "";
-    if (gradeText === "國一" && ["溶液濃度", "力與運動", "板塊運動", "潮汐變化"].some(function (s) { return weakSkills.indexOf(s) !== -1; })) {
-      gradeNote = "理化和地科是國二、國三才教的，還沒學過，答錯很正常。先把生物顧好。";
-    } else if (gradeText === "國二" && ["力與運動", "板塊運動", "潮汐變化"].some(function (s) { return weakSkills.indexOf(s) !== -1; })) {
-      gradeNote = "力與運動、地科是國三才教的，還沒學過，答錯很正常。先把生物和國二理化顧好。";
-    } else if (gradeText === "國三" && weakSkills.length > 0) {
-      gradeNote = "先把錯的這幾項弄懂，再回頭刷整份考題。";
-    }
-
-    if (gradeNote) {
-      resultGradeNote.textContent = gradeNote;
-      resultGradeNote.classList.remove("is-hidden");
-    } else {
-      resultGradeNote.textContent = "";
-      resultGradeNote.classList.add("is-hidden");
-    }
-
-    var formPrefill = "自然能力測驗｜" + gradeText + "｜答對 " + correctCount + "/" + QUESTIONS.length + "｜弱點：" + (weakSkills.length ? weakSkills.join("、") : "無");
-    var formUrl = FORM_BASE_URL +
-      "&entry.1670616827=" + encodeURIComponent("官方網站") +
-      "&entry.2010676688=" + encodeURIComponent(gradeText) +
-      "&entry.498788554=" + encodeURIComponent("自然") +
-      "&entry.1890431458=" + encodeURIComponent(formPrefill);
-    ctaBook.setAttribute("href", formUrl);
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
+  return {
+    id: "science",
+    name: "自然",
+    questions: questions,
+    singleWrong: singleWrong,
+    allCorrect: "六題全對，自然底子不錯。想試更難的題目，可以約一堂免費試教。",
+    gradeNote: gradeNote
+  };
 })();
 </script>
+<script src="../../js/quiz.js"></script>
 <script src="../../js/main.js"></script>
 </body>
 </html>

@@ -1,0 +1,752 @@
+/* 五科測驗共用樣式（沿用全站色票與字體，不更動 css/style.css）
+   五科只用這一份：要改樣子改這裡，不要在各科頁面另外寫 */
+:root {
+  --ok: #2e6b4e;
+  --ok-bg: #eef5f1;
+  --err: #b5352f;
+  --err-bg: #fbf1f0;
+}
+
+.quiz-wrap {
+  padding: 40px 0 72px;
+}
+
+.quiz-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 36px 32px;
+}
+
+@media (max-width: 560px) {
+  .quiz-wrap { padding: 24px 0 56px; }
+  .quiz-card { padding: 24px 18px; }
+}
+
+.quiz-eyebrow {
+  font-size: 0.8125rem;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.quiz-title {
+  margin-top: 10px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(1.375rem, 4.5vw, 1.875rem);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.quiz-lead {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+
+/* 特色三欄 */
+.quiz-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+}
+
+@media (max-width: 560px) {
+  .quiz-highlights { grid-template-columns: 1fr; gap: 10px; }
+}
+
+.quiz-hi-item {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 14px 16px;
+}
+
+.quiz-hi-num {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--ink);
+}
+
+.quiz-hi-desc {
+  margin-top: 2px;
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* 年級選擇 */
+.grade-block {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.grade-label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.grade-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.grade-btn {
+  appearance: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  padding: 12px 8px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.grade-btn:hover {
+  border-color: var(--ink);
+}
+
+.grade-btn[aria-checked="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.quiz-start-area {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.quiz-action-btn {
+  display: inline-block;
+  width: 100%;
+  max-width: 320px;
+  background: var(--ink);
+  color: #fff;
+  border: 1px solid var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  padding: 14px 28px;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.quiz-action-btn:hover:not(:disabled) {
+  background: var(--ink-deep);
+}
+
+.quiz-action-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.quiz-note {
+  margin-top: 10px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+/* 進度列 */
+.quiz-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.quiz-step {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.quiz-tag {
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 2px 10px;
+}
+
+.quiz-progress {
+  width: 100%;
+  height: 4px;
+  background: var(--paper-alt);
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  background: var(--ink);
+  width: 0;
+  transition: width 0.25s ease;
+}
+
+/* 題幹區 */
+.q-ref {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.q-passage {
+  background: var(--paper);
+  border-left: 3px solid var(--ink);
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  font-size: 1.03125rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.q-passage-title {
+  font-weight: 700;
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+
+.q-stem {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--ink);
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.q-stem strong,
+.q-passage strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 700;
+}
+
+.q-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  background: #fff;
+  font-size: 0.9375rem;
+}
+
+.q-table th,
+.q-table td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.q-table th {
+  background: var(--paper-alt);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.q-table td:first-child,
+.q-table th:first-child {
+  text-align: left;
+}
+
+/* 選項 */
+.opt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opt-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 14px 16px;
+  font-family: var(--sans);
+  font-size: 0.96875rem;
+  line-height: 1.6;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.opt-btn:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: var(--paper);
+}
+
+.opt-btn:disabled {
+  cursor: default;
+}
+
+.opt-key {
+  flex: 0 0 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--paper);
+  margin-top: 1px;
+}
+
+.opt-body {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.opt-zh {
+  color: var(--muted);
+  font-size: 0.85em;
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+/* 作答後中文翻譯框 */
+.trans-box {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: var(--text);
+}
+
+.trans-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.trans-stem {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.review-zh {
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  background: var(--paper);
+  border-left: 2px solid var(--line);
+  font-size: 0.84375rem;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.review-zh-stem {
+  margin-top: 6px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.opt-mark {
+  flex: none;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 28px;
+}
+.opt-btn.is-correct .opt-mark { color: var(--ok); }
+.opt-btn.is-wrong .opt-mark { color: var(--err); }
+
+.opt-btn.is-correct {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+
+.opt-btn.is-correct .opt-key {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #fff;
+}
+
+.opt-btn.is-wrong {
+  border-color: var(--err);
+  background: var(--err-bg);
+}
+
+.opt-btn.is-wrong .opt-key {
+  background: var(--err);
+  border-color: var(--err);
+  color: #fff;
+}
+
+/* 即時回饋框 */
+.feedback-box {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.feedback-box.is-correct {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+
+.feedback-box.is-wrong {
+  border-color: var(--err);
+  background: var(--err-bg);
+}
+
+.feedback-head {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  margin-bottom: 6px;
+}
+
+.feedback-box.is-correct .feedback-head { color: var(--ok); }
+.feedback-box.is-wrong .feedback-head { color: var(--err); }
+
+.feedback-reason,
+.feedback-note,
+.feedback-tip {
+  font-size: 0.96875rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.feedback-box p + p { margin-top: 6px; }
+.feedback-note { color: var(--text); }
+.feedback-tip { font-weight: 700; }
+
+.quiz-next-wrap {
+  margin-top: 20px;
+  text-align: right;
+}
+
+@media (max-width: 560px) {
+  .quiz-next-wrap .quiz-action-btn { max-width: none; }
+}
+
+/* 結果頁 */
+.result-score-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.result-score-text { padding-bottom: 18px; }
+.result-figure { flex: none; }
+.result-figure img { display: block; width: auto; height: 168px; }
+@media (max-width: 560px) {
+  .result-figure img { height: 124px; }
+}
+
+.result-score {
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.result-grade-pill {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 3px 10px;
+}
+
+.result-copy-box {
+  margin-top: 22px;
+  padding: 20px 22px;
+  background: var(--paper);
+  border-left: 3px solid var(--accent);
+}
+
+.result-copy-text {
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+.result-grade-note {
+  margin-top: 10px;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* 各項能力燈號：5 題的科目一排 5 格，6 題的一排 3 格 */
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 22px;
+}
+
+@media (max-width: 640px) {
+  .skill-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.skill-grid.is-six { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 640px) {
+  .skill-grid.is-six { grid-template-columns: repeat(2, 1fr); }
+}
+
+.skill-pill {
+  border: 1px solid var(--line);
+  padding: 10px 8px;
+  text-align: center;
+  background: #fff;
+}
+
+.skill-pill-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.skill-pill-state {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.skill-pill.is-ok {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+.skill-pill.is-ok .skill-pill-state { color: var(--ok); }
+
+.skill-pill.is-weak {
+  border-color: var(--err);
+  background: var(--err-bg);
+}
+.skill-pill.is-weak .skill-pill-state { color: var(--err); }
+
+/* CTA 區 */
+.result-cta {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.result-cta-btns {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.result-cta-btns .btn {
+  padding: 13px 28px;
+}
+
+.result-sub-actions {
+  margin-top: 16px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.retry-link {
+  display: inline-block;
+  text-decoration: none;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--muted);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  padding-bottom: 2px;
+  cursor: pointer;
+}
+
+.retry-link:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* 完整解析手風琴 */
+.review-section {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.review-details summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.review-details summary::-webkit-details-marker { display: none; }
+
+.review-details summary::after {
+  content: "展開";
+  font-size: 0.8125rem;
+  color: var(--accent);
+}
+
+.review-details[open] summary::after {
+  content: "收合";
+}
+
+.review-list {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.review-item {
+  border: 1px solid var(--line);
+  padding: 16px;
+  background: #fff;
+}
+
+.review-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.review-item-title {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--ink);
+}
+
+.review-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+}
+
+.review-badge.is-ok { background: var(--ok-bg); color: var(--ok); }
+.review-badge.is-weak { background: var(--err-bg); color: var(--err); }
+
+.review-ans-line {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.review-opts {
+  list-style: none;
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: var(--text);
+}
+
+.review-opts li {
+  position: relative;
+  padding: 5px 0 5px 22px;
+}
+
+.review-opts li > strong { position: absolute; left: 0; color: var(--ink); }
+.review-opt-text { display: block; color: var(--ink); }
+.review-opt-text em { font-style: normal; font-weight: 700; margin-left: 6px; white-space: nowrap; }
+.review-opt-text em.is-ok { color: var(--ok); }
+.review-opt-text em.is-weak { color: var(--err); }
+.review-opt-why { display: block; color: var(--muted); }
+
+.review-extra {
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  background: var(--paper);
+  padding: 8px 10px;
+}
+
+/* 會考倒數：開頭和小宇站同一條線，結果頁只給國三看 */
+.quiz-stand {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.quiz-stand .countdown { padding-bottom: 16px; }
+
+.quiz-figure { position: relative; flex: none; margin: 0 12px 0 auto; }
+.quiz-figure img { display: block; width: auto; height: 164px; }
+.quiz-figure svg { position: absolute; left: -22px; top: -4px; width: 28px; height: 43px; }
+
+.countdown-label { font-size: 0.9375rem; font-weight: 500; color: var(--ink); }
+
+.countdown-days {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  margin: 8px 0;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.countdown-digit {
+  width: 44px;
+  height: 58px;
+  line-height: 56px;
+  text-align: center;
+  background: linear-gradient(var(--paper-alt) 50%, var(--paper) 50%);
+  border: 1px solid var(--ink);
+  font-family: var(--serif);
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+.countdown-unit { margin-left: 4px; line-height: 1.6; }
+.countdown-date { font-size: 0.8125rem; line-height: 1.6; color: var(--muted); }
+
+.result-countdown { margin-top: 22px; padding: 16px 18px; border: 1px solid var(--line); }
+
+@media (max-width: 560px) {
+  .quiz-figure { margin-right: 0; }
+  .quiz-figure img { height: 136px; }
+  .countdown-digit { width: 38px; height: 50px; line-height: 48px; font-size: 1.875rem; }
+}
+
+.grade-btn:focus-visible,
+.quiz-action-btn:focus-visible,
+.opt-btn:focus-visible,
+.retry-link:focus-visible,
+.review-details summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.is-hidden { display: none !important; }

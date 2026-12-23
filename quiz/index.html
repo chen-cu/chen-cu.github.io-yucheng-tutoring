@@ -27,45 +27,117 @@
 <link rel="stylesheet" href="../css/style.css">
 
 <style>
-  .hub-wrap { padding: 40px 0 72px; line-break: strict; }
+  .hub-wrap {
+    padding: 40px 0 72px;
+  }
+
+  .hub-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 36px 32px;
+  }
+
+  @media (max-width: 560px) {
+    .hub-wrap { padding: 24px 0 56px; }
+    .hub-card { padding: 24px 18px; }
+  }
+
+  .hub-eyebrow {
+    font-size: 0.8125rem;
+    letter-spacing: 0.22em;
+    color: var(--accent);
+    font-weight: 500;
+  }
 
   .hub-title {
+    margin-top: 10px;
     font-family: var(--serif);
     font-weight: 700;
     font-size: clamp(1.375rem, 4.5vw, 1.875rem);
     line-height: 1.5;
     color: var(--ink);
-    text-wrap: balance;
   }
 
-  .hub-lead { margin-top: 12px; line-height: 1.8; }
+  .hub-lead {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.8;
+  }
 
-  /* 五科列成一張清單，整列都可以點 */
-  .subject-list { list-style: none; margin-top: 28px; border-top: 1px solid var(--ink); }
-  .subject-list li { border-bottom: 1px solid var(--line); }
-
-  .subject-row {
+  .subject-grid {
     display: grid;
-    grid-template-columns: 72px 1fr auto;
-    align-items: baseline;
-    column-gap: 16px;
-    padding: 20px 12px;
-    text-decoration: none;
-    color: var(--ink);
-    transition: background-color 0.16s;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 28px;
   }
-  .subject-row:hover { background: #fff; }
-  .subject-row:hover .subject-go { text-decoration: underline; text-underline-offset: 4px; }
-  .subject-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-  .subject-name { font-family: var(--serif); font-size: 1.375rem; font-weight: 700; line-height: 1.4; }
-  .subject-meta { font-size: 0.9375rem; line-height: 1.7; color: var(--muted); }
-  .subject-go { font-weight: 500; color: var(--accent); white-space: nowrap; }
 
   @media (max-width: 560px) {
-    .hub-wrap { padding: 24px 0 56px; }
-    .subject-row { grid-template-columns: 1fr auto; padding: 16px 0; row-gap: 4px; }
-    .subject-meta { grid-row: 2; grid-column: 1 / -1; }
+    .subject-grid { grid-template-columns: 1fr; }
+  }
+
+  .subject-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    padding: 22px 20px;
+    color: var(--ink);
+    transition: background 0.18s, color 0.18s, transform 0.15s;
+  }
+
+  .subject-btn:hover {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .subject-btn:hover .subject-meta,
+  .subject-btn:hover .subject-go {
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .subject-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .subject-name {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .subject-badge {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    padding: 2px 8px;
+    border: 1px solid currentColor;
+  }
+
+  .subject-meta {
+    margin-top: 10px;
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .subject-go {
+    margin-top: 14px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+
+  .hub-note {
+    margin-top: 24px;
+    font-size: 0.8125rem;
+    color: var(--muted);
+    text-align: center;
   }
 </style>
 </head>
@@ -93,46 +165,70 @@
 <main>
   <section class="hub-wrap">
     <div class="container container-narrow">
-      <h1 class="hub-title">選一科，看看你會考卡在哪</h1>
-      <p class="hub-lead">國文、自然是 115 年會考原題，英文、數學、社會是參考 111–115 年考題編的。一科大約 5 分鐘，選錯馬上告訴你錯在哪。不用登入，也不用留資料。</p>
+      <div class="hub-card">
+        <p class="hub-eyebrow">免費會考能力健檢・免登入</p>
+        <h1 class="hub-title">選一科，看看你會考卡在哪</h1>
+        <p class="hub-lead">國文、自然是 115 年會考原題，英文、數學、社會參考 111–115 年會考題型編寫。不用註冊，一科 2–5 分鐘做完，立刻看到弱點診斷與錯法解析。</p>
 
-      <ul class="subject-list">
-        <li>
-          <a class="subject-row" href="chinese/">
-            <span class="subject-name">國文</span>
-            <span class="subject-meta">字形、成語、白話閱讀、詩歌、文言文</span>
-            <span class="subject-go">做 6 題</span>
+        <div class="subject-grid">
+          <a class="subject-btn" href="chinese/">
+            <div>
+              <div class="subject-top">
+                <span class="subject-name">會考國文</span>
+                <span class="subject-badge">6 題</span>
+              </div>
+              <p class="subject-meta">字形辨識・成語運用・白話閱讀・詩歌理解・文言閱讀・文言字詞</p>
+            </div>
+            <span class="subject-go">開始測驗 →</span>
           </a>
-        </li>
-        <li>
-          <a class="subject-row" href="english/">
-            <span class="subject-name">英文</span>
-            <span class="subject-meta">單字、時態、代名詞、文章主旨、推論</span>
-            <span class="subject-go">做 5 題</span>
+
+          <a class="subject-btn" href="english/">
+            <div>
+              <div class="subject-top">
+                <span class="subject-name">會考英文</span>
+                <span class="subject-badge">5 題</span>
+              </div>
+              <p class="subject-meta">單字・時態・代名詞指涉・閱讀主旨・推論</p>
+            </div>
+            <span class="subject-go">開始測驗 →</span>
           </a>
-        </li>
-        <li>
-          <a class="subject-row" href="math/">
-            <span class="subject-name">數學</span>
-            <span class="subject-meta">代數、一次函數、幾何、統計與機率、應用題列式</span>
-            <span class="subject-go">做 5 題</span>
+
+          <a class="subject-btn" href="math/">
+            <div>
+              <div class="subject-top">
+                <span class="subject-name">會考數學</span>
+                <span class="subject-badge">5 題</span>
+              </div>
+              <p class="subject-meta">代數運算・一次函數・幾何・統計與機率・應用題列式</p>
+            </div>
+            <span class="subject-go">開始測驗 →</span>
           </a>
-        </li>
-        <li>
-          <a class="subject-row" href="social/">
-            <span class="subject-name">社會</span>
-            <span class="subject-meta">法律、經濟、地理判讀、時序、圖表、歷史因果</span>
-            <span class="subject-go">做 6 題</span>
+
+          <a class="subject-btn" href="social/">
+            <div>
+              <div class="subject-top">
+                <span class="subject-name">會考社會</span>
+                <span class="subject-badge">6 題</span>
+              </div>
+              <p class="subject-meta">法律概念・經濟觀念・地理判讀・時序判斷・圖表陷阱・歷史因果</p>
+            </div>
+            <span class="subject-go">開始測驗 →</span>
           </a>
-        </li>
-        <li>
-          <a class="subject-row" href="science/">
-            <span class="subject-name">自然</span>
-            <span class="subject-meta">遺傳、血液循環、濃度、力與運動、板塊、潮汐</span>
-            <span class="subject-go">做 6 題</span>
+
+          <a class="subject-btn" href="science/">
+            <div>
+              <div class="subject-top">
+                <span class="subject-name">會考自然</span>
+                <span class="subject-badge">6 題</span>
+              </div>
+              <p class="subject-meta">遺傳機率・血液循環・溶液濃度・力與運動・板塊運動・潮汐變化</p>
+            </div>
+            <span class="subject-go">開始測驗 →</span>
           </a>
-        </li>
-      </ul>
+        </div>
+
+        <p class="hub-note">完全免費・不需留個資即可看完整解析</p>
+      </div>
     </div>
   </section>
 </main>
