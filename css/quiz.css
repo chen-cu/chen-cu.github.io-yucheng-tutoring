@@ -53,10 +53,6 @@
   margin-top: 24px;
 }
 
-@media (max-width: 560px) {
-  .quiz-highlights { grid-template-columns: 1fr; gap: 10px; }
-}
-
 .quiz-hi-item {
   background: var(--paper);
   border: 1px solid var(--line);
@@ -75,6 +71,30 @@
   font-size: 0.875rem;
   color: var(--muted);
   line-height: 1.6;
+}
+
+/* 手機：三個特色合成一個框、分三行 */
+@media (max-width: 560px) {
+  .quiz-highlights {
+    grid-template-columns: 1fr;
+    gap: 0;
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+
+  .quiz-hi-item {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    align-items: baseline;
+    gap: 8px;
+    padding: 9px 14px;
+    background: none;
+    border: 0;
+  }
+
+  .quiz-hi-item + .quiz-hi-item { border-top: 1px solid var(--line); }
+  .quiz-hi-num { font-size: 1rem; }
+  .quiz-hi-desc { margin: 0; font-size: 0.8125rem; }
 }
 
 /* 年級選擇 */
