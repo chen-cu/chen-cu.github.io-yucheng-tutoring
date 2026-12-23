@@ -107,11 +107,8 @@
         </div>
         <div class="cta-option">
           <a class="btn btn-outline" href="https://docs.google.com/forms/d/e/1FAIpQLSfV0DgDnflbURkFvsO0v_cIA_NW4LYOoRU7bpcnkXyn4XZO6g/viewform?usp=pp_url&amp;entry.1670616827=%E5%AE%98%E6%96%B9%E7%B6%B2%E7%AB%99" target="_blank" rel="noopener">免費預約試教</a>
-          <p class="cta-hint">想直接試試看，3 分鐘填表</p>
         </div>
       </div>
-      <p class="hero-freebie"><a href="quiz/">不確定程度？先做 5 題會考測驗 →</a></p>
-      <p class="hero-freebie"><a href="#freebie">免費資料：115 會考各科最多人選錯的 10 題，加 LINE 領取 →</a></p>
     </div>
     </div>
     <figure class="hero-visual">
@@ -142,29 +139,95 @@
   </div>
 </section>
 
-<!-- ============ 我們怎麼教 ============ -->
+<!-- ============ 我們怎麼教:可以點的紅筆考卷 ============ -->
+<!-- 用瀏覽器原生的 <details>,沒有 JavaScript 也能點。題目是示範題,三種錯的說明與 resources/ 試讀相同,改一邊記得改另一邊 -->
 <section class="section section-alt" id="method">
   <div class="container">
-    <h2 class="section-title">我們怎麼教</h2>
-    <ol class="method-list">
-      <li class="method-item">
-        <h3>先看錯在哪</h3>
-        <p>試教時請帶最近的考卷或作業。老師會先把錯的題目分成看錯題目、過程出錯、觀念不熟三類，再決定先補什麼。</p>
-      </li>
-      <li class="method-item">
+    <h2 class="section-title">同樣錯一題，原因有三種</h2>
+    <p class="section-lead">點考卷上的紅圈，<span class="nb">看老師怎麼分、怎麼補。</span></p>
+    <div class="exam-wrap">
+    <div class="exam">
+      <div class="exam-head">
+        <p class="exam-name">段考訂正・示範卷</p>
+        <p class="exam-meta">題目是示範用，不是學生的考卷</p>
+      </div>
+      <h3 class="exam-part">一、英文</h3>
+      <ol class="exam-list">
+        <li class="exam-right"><span class="exam-line">1. There <span class="exam-ans"><span class="exam-pencil">are</span></span> two books on the desk.</span><svg class="pen-tick" viewBox="0 0 32 28" aria-hidden="true"><path d="M3 15c3 3 6 7 8 11C15 15 21 8 30 2"/></svg><span class="sr-only">，答對</span></li>
+        <li>
+          <details class="exam-wrong" name="exam" open>
+            <summary>
+              <span class="exam-line">2. She <span class="exam-ans is-wrong"><span class="exam-pencil">goes</span><svg class="pen-circle" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path d="M60 4C32 0 4 9 4 26c0 16 26 22 51 21 26-1 42-10 41-24C95 9 73 2 44 6"/></svg><span class="exam-fix"><span class="sr-only">，正確答案是 </span>went</span></span> (go) to the park <span class="exam-key">yesterday</span>.</span>
+              <span class="exam-cue"><span class="when-closed">看錯在哪</span><span class="when-open">收起</span></span>
+            </summary>
+            <div class="exam-note">
+              <h4>看錯題目</h4>
+              <dl>
+                <dt>錯在哪</dt><dd>只看到 She 就寫 goes，漏看句尾的 yesterday。答案是 went。</dd>
+                <dt>問孩子</dt><dd>「題目再讀一次，你會改答案嗎？」</dd>
+                <dt>怎麼補</dt><dd>讀完題目，先把「問什麼」圈起來；寫完答案，回頭再對一次條件。</dd>
+              </dl>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="exam-wrong" name="exam">
+            <summary>
+              <span class="exam-line">3. Can I <span class="exam-ans is-wrong"><span class="exam-pencil">lend</span><svg class="pen-circle" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path d="M60 4C32 0 4 9 4 26c0 16 26 22 51 21 26-1 42-10 41-24C95 9 73 2 44 6"/></svg><span class="exam-fix"><span class="sr-only">，正確答案是 </span>borrow</span></span> your pen?</span>
+              <span class="exam-cue"><span class="when-closed">看錯在哪</span><span class="when-open">收起</span></span>
+            </summary>
+            <div class="exam-note">
+              <h4>觀念不熟</h4>
+              <dl>
+                <dt>錯在哪</dt><dd>borrow 和 lend 搞混。借出去是 lend，借進來是 borrow。</dd>
+                <dt>問孩子</dt><dd>「這題用的是哪一個規則？」</dd>
+                <dt>怎麼補</dt><dd>回到課本那一節，用自己的話把規則說一遍，再找三題同類型的重做。</dd>
+              </dl>
+            </div>
+          </details>
+        </li>
+      </ol>
+      <h3 class="exam-part">二、數學</h3>
+      <ol class="exam-list">
+        <li class="exam-right"><span class="exam-line">4. (−2) × (−5) = <span class="exam-ans"><span class="exam-pencil">10</span></span></span><svg class="pen-tick" viewBox="0 0 32 28" aria-hidden="true"><path d="M3 15c3 3 6 7 8 11C15 15 21 8 30 2"/></svg><span class="sr-only">，答對</span></li>
+        <li>
+          <details class="exam-wrong" name="exam">
+            <summary>
+              <span class="exam-line">5. −3<sup>2</sup> = <span class="exam-ans is-wrong"><span class="exam-pencil">9</span><svg class="pen-circle" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path d="M60 4C32 0 4 9 4 26c0 16 26 22 51 21 26-1 42-10 41-24C95 9 73 2 44 6"/></svg><span class="exam-fix"><span class="sr-only">，正確答案是 </span>−9</span></span></span>
+              <span class="exam-cue"><span class="when-closed">看錯在哪</span><span class="when-open">收起</span></span>
+            </summary>
+            <div class="exam-note">
+              <h4>過程出錯</h4>
+              <dl>
+                <dt>錯在哪</dt><dd>負號不在括號裡，−3<sup>2</sup> = −9；(−3)<sup>2</sup> 才是 9。</dd>
+                <dt>問孩子</dt><dd>「一步一步重寫一次，做得出來嗎？」</dd>
+                <dt>怎麼補</dt><dd>一行只做一件事，不要心算跳步；寫完照「條件、計算、答案」檢查一次。</dd>
+              </dl>
+            </div>
+          </details>
+        </li>
+      </ol>
+    </div>
+    </div>
+    <p class="exam-after">試教時帶最近的考卷或作業來，老師就從上面的紅圈開始，再決定先補什麼。</p>
+    <ul class="method-facts">
+      <li>
         <h3>照學校的進度上</h3>
         <p>依孩子學校的版本和段考範圍備課。段考前，回頭處理學校考卷和作業上錯過的題目。</p>
       </li>
-      <li class="method-item">
+      <li>
         <h3>每堂課都有紀錄</h3>
         <p>老師每堂課後寫聯絡簿，告訴家長今天上了什麼、卡在哪裡。每月一份學習總結，段考後做成績分析。</p>
       </li>
-      <li class="method-item">
+      <li>
         <h3>月底依堂數收費</h3>
         <p>先上課，月底依實際上課堂數結算。沒有預繳、沒有綁約，請假前一天告知，那一堂不收費。</p>
       </li>
-    </ol>
-    <p class="more-link"><a href="courses/">看課程與收費方式</a></p>
+    </ul>
+    <div class="method-links">
+      <p class="more-link"><a href="courses/">看課程與收費方式</a></p>
+      <p class="more-link"><a href="quiz/">手邊沒有考卷？先做會考小測驗</a></p>
+    </div>
   </div>
 </section>
 

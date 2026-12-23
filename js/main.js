@@ -78,6 +78,168 @@
 })();
 
 /* --------------------------------------------------------------------------
+   預約前先在站內選年級、科目,再帶進 Google 表單
+   - 攔下所有預約表單連結,開一個 <dialog>;選好後的連結保留原本的來源參數
+   - 連結上已經有年級(測驗結果頁)就不攔,直接去表單
+   - 不支援 <dialog>、沒有 JavaScript、或用新分頁開連結時,照舊直接到表單
+   - 選項文字要和表單選項一模一樣,表單改選項時這裡也要改
+   -------------------------------------------------------------------------- */
+(function bookingPicker() {
+  var GRADE_KEY = "entry.2010676688";
+  var SUBJECT_KEY = "entry.498788554";
+  var GRADES = ["小六", "國一", "國二", "國三", "高一", "高二", "高三"];
+  var SUBJECTS = ["國文", "英文", "數學", "社會", "自然", "還不確定"];
+  var UNSURE = "還不確定";
+  if (typeof HTMLDialogElement !== "function" || !HTMLDialogElement.prototype.showModal || !("URL" in window)) return;
+
+  var dialog, go, baseHref = "";
+
+  function options(type, name, values) {
+    return values.map(function (v) {
+      return '<label><input type="' + type + '" name="' + name + '" value="' + v + '"><span>' + v + "</span></label>";
+    }).join("");
+  }
+
+  function build() {
+    dialog = document.createElement("dialog");
+    dialog.className = "booking";
+    dialog.setAttribute("aria-labelledby", "booking-title");
+    dialog.innerHTML =
+      '<div class="booking-inner">' +
+      '<div class="booking-head"><h2 id="booking-title" tabindex="-1">先選年級和科目</h2>' +
+      '<button type="button" class="booking-close">關閉</button></div>' +
+      '<fieldset><legend>孩子幾年級</legend><div class="booking-options">' + options("radio", "booking-grade", GRADES) + "</div></fieldset>" +
+      '<fieldset><legend>想補哪一科<small>可以選好幾科</small></legend><div class="booking-options">' + options("checkbox", "booking-subject", SUBJECTS) + "</div></fieldset>" +
+      '<a class="btn btn-primary booking-go" target="_blank" rel="noopener">下一步，留聯絡方式</a>' +
+      '<p class="booking-hint">選好的會直接帶進 Google 表單，不用再填一次。</p>' +
+      "</div>";
+    document.body.appendChild(dialog);
+    go = dialog.querySelector(".booking-go");
+
+    dialog.addEventListener("change", function (e) {
+      if (e.target.name === "booking-subject" && e.target.checked) {
+        each('[name="booking-subject"]', function (box) {
+          if ((e.target.value === UNSURE) !== (box.value === UNSURE)) box.checked = false;
+        });
+      }
+      update();
+    });
+    dialog.querySelector(".booking-close").addEventListener("click", function () { dialog.close(); });
+    dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener("close", function () { document.documentElement.classList.remove("booking-open"); });
+    go.addEventListener("click", function () { setTimeout(function () { dialog.close(); }, 0); });
+  }
+
+  function each(sel, fn) { Array.prototype.forEach.call(dialog.querySelectorAll(sel), fn); }
+
+  function update() {
+    var url = new URL(baseHref);
+    url.searchParams.delete(GRADE_KEY);
+    url.searchParams.delete(SUBJECT_KEY);
+    each('[name="booking-grade"]:checked', function (i) { url.searchParams.set(GRADE_KEY, i.value); });
+    each('[name="booking-subject"]:checked', function (i) { url.searchParams.append(SUBJECT_KEY, i.value); });
+    go.href = url.toString();
+  }
+
+  document.addEventListener("click", function (e) {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest ? e.target.closest('a[href*="docs.google.com/forms"]') : null;
+    if (!a || a.classList.contains("booking-go")) return;
+    if (new URL(a.href).searchParams.has(GRADE_KEY)) return;
+    e.preventDefault();
+    if (!dialog) build();
+    baseHref = a.href;
+    go.setAttribute("data-link-text", (a.textContent || "").trim());
+    update();
+    dialog.showModal();
+    dialog.querySelector("#booking-title").focus();
+    document.documentElement.classList.add("booking-open");
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "booking_open", { link_text: (a.textContent || "").trim().slice(0, 40), page_path: location.pathname });
+    }
+  });
+})();
+
+/* --------------------------------------------------------------------------
+   師資頁:科目篩選、介紹先露三行
+   -------------------------------------------------------------------------- */
+(function teacherList() {
+  var filter = document.getElementById("teacher-filter");
+  if (!filter) return;
+  var status = document.getElementById("teacher-filter-status");
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".teacher-card"));
+  var buttons = Array.prototype.slice.call(filter.querySelectorAll("button"));
+
+  cards.forEach(function (card, i) {
+    var bio = card.querySelector(".teacher-bio");
+    var name = card.querySelector(".teacher-name").textContent;
+    bio.id = "teacher-bio-" + (i + 1);
+    card.classList.add("is-short");
+    var toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "teacher-toggle";
+    toggle.textContent = "看完整介紹";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", bio.id);
+    toggle.setAttribute("aria-label", "看" + name + "的完整介紹");
+    toggle.addEventListener("click", function () {
+      var open = card.classList.toggle("is-short") === false;
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? "收起" : "看完整介紹";
+      toggle.setAttribute("aria-label", (open ? "收起" : "看") + name + "的完整介紹");
+    });
+    card.appendChild(toggle);
+  });
+
+  /* 三行以內就放得下的介紹,不需要展開按鈕 */
+  function measure() {
+    cards.forEach(function (card) {
+      if (card.hidden || !card.classList.contains("is-short")) return;
+      var bio = card.querySelector(".teacher-bio");
+      card.classList.toggle("fits", bio.scrollHeight <= bio.clientHeight + 2);
+    });
+  }
+
+  filter.addEventListener("click", function (e) {
+    var btn = e.target.closest("button");
+    if (!btn) return;
+    var subject = btn.getAttribute("data-subject");
+    var shown = 0;
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+    cards.forEach(function (card) {
+      card.hidden = Boolean(subject) && card.getAttribute("data-subjects").split(" ").indexOf(subject) === -1;
+      if (!card.hidden) shown++;
+    });
+    status.textContent = subject ? "目前顯示 " + shown + " 位" + subject + "老師" : "目前顯示全部老師";
+    measure();
+  });
+
+  filter.hidden = false;
+  measure();
+  window.addEventListener("resize", measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+})();
+
+/* --------------------------------------------------------------------------
+   首頁紅筆考卷:一次只開一題(舊瀏覽器不認得 details 的 name 時補上)
+   電腦版說明固定在考卷右邊,所以永遠留一題打開
+   -------------------------------------------------------------------------- */
+(function examNotes() {
+  var items = document.querySelectorAll(".exam-wrong");
+  if (!items.length) return;
+  var wide = window.matchMedia ? window.matchMedia("(min-width: 900px)") : { matches: false };
+  Array.prototype.forEach.call(items, function (item) {
+    item.querySelector("summary").addEventListener("click", function (e) {
+      if (item.open && wide.matches) e.preventDefault();
+    });
+    item.addEventListener("toggle", function () {
+      if (!item.open) return;
+      Array.prototype.forEach.call(items, function (other) { if (other !== item) other.open = false; });
+    });
+  });
+})();
+
+/* --------------------------------------------------------------------------
    GA4 轉換事件:點 LINE、點預約表單時各送一個事件
    - line_click:所有 lin.ee 連結
    - booking_click:所有 Google 表單連結
@@ -87,6 +249,7 @@
    -------------------------------------------------------------------------- */
 (function trackCtaClicks() {
   document.addEventListener("click", function (e) {
+    if (e.defaultPrevented) return; /* 預約按鈕先開站內選單,真正連到表單時才記 */
     var a = e.target.closest ? e.target.closest("a[href]") : null;
     if (!a || typeof window.gtag !== "function") return;
     var href = a.getAttribute("href") || "";
@@ -96,7 +259,7 @@
     else if (href.indexOf("instagram.com/") !== -1) name = "ig_click";
     if (!name) return;
     window.gtag("event", name, {
-      link_text: (a.textContent || "").trim().slice(0, 40),
+      link_text: (a.getAttribute("data-link-text") || a.textContent || "").trim().slice(0, 40),
       page_path: location.pathname
     });
   });
@@ -112,7 +275,7 @@
 
   var groups = [
     ".section-title", ".section-lead", ".freebie", ".pain-item", ".hand-note",
-    ".method-item", ".teacher-mini", ".step-item", ".faq-item", ".more-link"
+    ".method-facts li", ".teacher-mini", ".step-item", ".faq-item", ".more-link"
   ];
   var targets = [];
   groups.forEach(function (sel) {
