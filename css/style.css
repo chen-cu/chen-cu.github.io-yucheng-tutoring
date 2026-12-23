@@ -1085,7 +1085,7 @@ body {
 }
 .exam-head { margin: 0 16px; padding: 20px 0 12px; border-bottom: 2px solid var(--ink); text-align: center; }
 .exam-name { font-family: var(--serif); font-weight: 600; font-size: 1.125rem; color: var(--ink); }
-.exam-meta { font-size: 0.8125rem; line-height: 1.6; color: var(--muted); }
+.exam-meta { font-size: 0.8125rem; line-height: 1.6; color: var(--muted); text-wrap: balance; }
 .exam-wrong { position: relative; }
 .exam-wrong + .exam-wrong { border-top: 1px dashed var(--line); }
 .exam-wrong summary { display: block; padding: 16px 8px 4px; list-style: none; cursor: pointer; }

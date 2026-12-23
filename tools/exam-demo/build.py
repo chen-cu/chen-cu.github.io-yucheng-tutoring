@@ -95,7 +95,7 @@ os.makedirs(a.out, exist_ok=True)
 def q7_pencil(d):
     write(d, 24, 72, "B", 50, PENCIL, KAL)
     stroke(d, seg((160, 188), (342, 185), 2), PENCIL, 2.6)
-    z = 46; r1, r2, r3, r4, r5, r6 = 172, 230, 284, 344, 398, 462
+    z = 46; r1, r2, r3, r4, r5, r6 = 160, 214, 266, 337, 402, 464
     write(d, 806, r1, "4x + 5", z, PENCIL, KAL)
     stroke(d, seg((676, r1 + 14), (1010, r1 + 11), 1), PENCIL, 2.8)
     stroke(d, seg((676, r1 + 14), (664, r2 + 14), -9), PENCIL, 2.8)
@@ -103,27 +103,27 @@ def q7_pencil(d):
     write(d, 690, r2, "4x^2 − 3x − 5", z, PENCIL, KAL)
     write(d, 690, r3, "4x^2 + 8x", z, PENCIL, KAL)
     stroke(d, seg((684, r3 + 14), (1006, r3 + 12), 1), PENCIL, 2.8)
-    write(d, 822, r4, "5x − 5", z, PENCIL, KAL)
+    write(d, 822, r4, "5x", z, PENCIL, KAL); write(d, 902, r4, "− 5", z, PENCIL, KAL)
     write(d, 822, r5, "5x + 10", z, PENCIL, KAL)
     stroke(d, seg((814, r5 + 14), (1006, r5 + 12), 1), PENCIL, 2.8)
     write(d, 930, r6, "5", z, PENCIL, KAL)
     write(d, 1050, r6, "4x + 5 + 5 = 4x + 10", 40, PENCIL, KAL)
 def q7_red(d): stroke(d, ring(40, 54, 33), PEN, 4.6)
 def q7_pen(d):
-    stroke(d, ring(850, 330, 36), PEN, 4.2)
-    write(d, 1040, 288, "要減，不是加", 44, PEN, IAN)
-    write(d, 1040, 346, "−3x − 8x = −11x", 44, PEN, IAN)
-    stroke(d, tick(352, 122), PEN, 4.6)
+    stroke(d, ring(846, 321, 33), PEN, 4.2)
+    write(d, 1040, 280, "要減，不是加", 44, PEN, IAN)
+    write(d, 1040, 338, "−3x − 8x = −11x", 44, PEN, IAN)
+    stroke(d, tick(334, 102), PEN, 4.6)
 build("q7", 4, 128, 606, q7_pencil, q7_red, q7_pen)
 
 # ---------- 第 10 題:把「滿 1100」當成總價 → 選 (B) ----------
 def q10_pencil(d):
     write(d, 24, 146, "B", 50, PENCIL, KAL)
     stroke(d, seg((160, 776), (282, 773), 2), PENCIL, 2.6)
-    write(d, 470, 748, "1100 − 720 = 380", 48, PENCIL, KAL)
+    write(d, 470, 748, "1100", 48, PENCIL, KAL); write(d, 580, 748, "− 720 = 380", 48, PENCIL, KAL)
 def q10_red(d): stroke(d, ring(40, 128, 33), PEN, 4.6)
 def q10_pen(d):
-    stroke(d, seg((834, 152), (1040, 149), 2), PEN, 4.6)
+    stroke(d, seg((834, 152), (1010, 149), 2), PEN, 4.6)
     write(d, 700, 52, "「滿」是門檻，不是總價", 44, PEN, IAN)
     stroke(d, ring(509, 732, 50, 36), PEN, 4.2)
     write(d, 470, 834, "總價還不知道", 44, PEN, IAN)
