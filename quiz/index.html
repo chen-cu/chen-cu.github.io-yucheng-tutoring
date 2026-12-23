@@ -14,8 +14,8 @@
 </script>
 <link rel="canonical" href="https://yuchengtutor.com/quiz/">
 
-<title>5 題測出你會考卡在哪｜免費能力健檢｜宇誠文理家教團</title>
-<meta name="description" content="免費國中會考 5 題能力健檢（英文、數學、社會），免登入、2 分鐘測出卡關點，並提供即時錯法解析。">
+<title>5–6 題測出你會考卡在哪｜免費能力健檢｜宇誠文理家教團</title>
+<meta name="description" content="免費國中會考五科能力健檢（國文、英文、數學、社會、自然），每科 5–6 題，免登入、2 分鐘測出卡關點，並提供即時錯法解析。">
 
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="../favicon-512.png">
@@ -133,49 +133,7 @@
     color: var(--accent);
   }
 
-  .soon-section {
-    margin-top: 24px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
-  }
-
-  .soon-label {
-    font-size: 0.8125rem;
-    letter-spacing: 0.12em;
-    color: var(--muted);
-    margin-bottom: 12px;
-  }
-
-  .soon-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-
-  @media (max-width: 560px) {
-    .soon-grid { grid-template-columns: 1fr; }
-  }
-
-  .soon-btn {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    background: var(--paper-alt);
-    border: 1px solid var(--line);
-    padding: 13px 16px;
-    font-family: var(--sans);
-    font-size: 0.9375rem;
-    color: var(--muted);
-    cursor: not-allowed;
-    opacity: 0.75;
-  }
-
-  .soon-tag {
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    color: var(--muted);
-  }
+  .subject-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
   .hub-note {
     margin-top: 24px;
@@ -211,10 +169,21 @@
     <div class="container container-narrow">
       <div class="hub-card">
         <p class="hub-eyebrow">免費會考能力健檢・免登入</p>
-        <h1 class="hub-title">選一科，5 題測出你卡在哪</h1>
-        <p class="hub-lead">參考 111–115 年國中會考常見失分題型改編。不用註冊，花 2–3 分鐘做完，立刻看到弱點診斷與錯法解析。</p>
+        <h1 class="hub-title">選一科，5–6 題測出你卡在哪</h1>
+        <p class="hub-lead">國文、自然是 115 年會考原題，英文、數學、社會參考 111–115 年常見失分題型編寫。不用註冊，花 2–5 分鐘做完，立刻看到弱點診斷與錯法解析。</p>
 
         <div class="subject-grid">
+          <a class="subject-btn" href="chinese/">
+            <div>
+              <div class="subject-top">
+                <span class="subject-name">會考國文</span>
+                <span class="subject-badge">6 題</span>
+              </div>
+              <p class="subject-meta">字形辨識・成語運用・白話閱讀・詩歌理解・文言閱讀・文言字詞</p>
+            </div>
+            <span class="subject-go">開始測驗 →</span>
+          </a>
+
           <a class="subject-btn" href="english/">
             <div>
               <div class="subject-top">
@@ -247,20 +216,17 @@
             </div>
             <span class="subject-go">開始測驗 →</span>
           </a>
-        </div>
 
-        <div class="soon-section">
-          <p class="soon-label">其他科目</p>
-          <div class="soon-grid">
-            <button type="button" class="soon-btn" disabled aria-disabled="true">
-              <span>會考自然</span>
-              <span class="soon-tag">即將推出</span>
-            </button>
-            <button type="button" class="soon-btn" disabled aria-disabled="true">
-              <span>會考國文</span>
-              <span class="soon-tag">即將推出</span>
-            </button>
-          </div>
+          <a class="subject-btn" href="science/">
+            <div>
+              <div class="subject-top">
+                <span class="subject-name">會考自然</span>
+                <span class="subject-badge">6 題</span>
+              </div>
+              <p class="subject-meta">遺傳機率・血液循環・溶液濃度・力與運動・板塊運動・潮汐變化</p>
+            </div>
+            <span class="subject-go">開始測驗 →</span>
+          </a>
         </div>
 
         <p class="hub-note">完全免費・不需留個資即可看完整解析</p>

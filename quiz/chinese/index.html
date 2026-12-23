@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Analytics 4|評估 ID 在下方兩處,更換資源時「每一頁」的兩處都要改 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-68QYFS7PCG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-68QYFS7PCG');
+</script>
+<link rel="canonical" href="https://yuchengtutor.com/quiz/chinese/">
+
+<title>6 題測出你會考國文卡在哪｜宇誠文理家教團</title>
+<meta name="description" content="免費國中會考國文 6 題能力健檢，全部是 115 年會考原題：字形辨識、成語運用、白話閱讀、詩歌理解、文言閱讀、文言字詞。免登入，做完立刻看錯在哪。">
+
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../../favicon-512.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css">
+
+<style>
+  /* 測驗頁專屬樣式（沿用全站色票與字體，不更動 css/style.css） */
+  :root {
+    --ok: #2e6b4e;
+    --ok-bg: #eef5f1;
+    --err: #b5352f;
+    --err-bg: #fbf1f0;
+  }
+
+  .quiz-wrap {
+    padding: 40px 0 72px;
+  }
+
+  .quiz-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 36px 32px;
+  }
+
+  @media (max-width: 560px) {
+    .quiz-wrap { padding: 24px 0 56px; }
+    .quiz-card { padding: 24px 18px; }
+  }
+
+  .quiz-eyebrow {
+    font-size: 0.8125rem;
+    letter-spacing: 0.22em;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .quiz-title {
+    margin-top: 10px;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(1.375rem, 4.5vw, 1.875rem);
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .quiz-lead {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.8;
+  }
+
+  /* 特色三欄 */
+  .quiz-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  @media (max-width: 560px) {
+    .quiz-highlights { grid-template-columns: 1fr; gap: 10px; }
+  }
+
+  .quiz-hi-item {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 14px 16px;
+  }
+
+  .quiz-hi-num {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: var(--ink);
+  }
+
+  .quiz-hi-desc {
+    margin-top: 2px;
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* 年級選擇 */
+  .grade-block {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .grade-label {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .grade-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .grade-btn {
+    appearance: none;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    padding: 12px 8px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
+  }
+
+  .grade-btn:hover {
+    border-color: var(--ink);
+  }
+
+  .grade-btn[aria-checked="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+
+  .quiz-start-area {
+    margin-top: 24px;
+    text-align: center;
+  }
+
+  .quiz-action-btn {
+    display: inline-block;
+    width: 100%;
+    max-width: 320px;
+    background: var(--ink);
+    color: #fff;
+    border: 1px solid var(--ink);
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    padding: 14px 28px;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
+  }
+
+  .quiz-action-btn:hover:not(:disabled) {
+    background: var(--ink-deep);
+  }
+
+  .quiz-action-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  .quiz-note {
+    margin-top: 10px;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  /* 進度列 */
+  .quiz-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .quiz-step {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .quiz-tag {
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 2px 10px;
+  }
+
+  .quiz-progress {
+    width: 100%;
+    height: 4px;
+    background: var(--paper-alt);
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+
+  .quiz-progress-fill {
+    height: 100%;
+    background: var(--ink);
+    width: 0;
+    transition: width 0.25s ease;
+  }
+
+  /* 題幹區 */
+  .q-ref {
+    font-size: 0.8125rem;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .q-passage {
+    background: var(--paper);
+    border-left: 3px solid var(--ink);
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    font-size: 1.03125rem;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+
+  .q-passage-title {
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+  }
+
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    background: #fff;
+    font-size: 0.9375rem;
+  }
+
+  .q-table th,
+  .q-table td {
+    border: 1px solid var(--line);
+    padding: 8px 10px;
+    text-align: center;
+  }
+
+  .q-table th {
+    background: var(--paper-alt);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .q-table td:first-child,
+  .q-table th:first-child {
+    text-align: left;
+  }
+
+  .q-stem {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--ink);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  .q-stem strong,
+  .q-passage strong {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 700;
+  }
+
+  /* 選項 */
+  .opt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 14px 16px;
+    font-family: var(--sans);
+    font-size: 0.96875rem;
+    line-height: 1.6;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--ink);
+    background: var(--paper);
+  }
+
+  .opt-btn:disabled {
+    cursor: default;
+  }
+
+  .opt-key {
+    flex: 0 0 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--paper);
+    margin-top: 1px;
+  }
+
+  .opt-btn.is-correct {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+  }
+
+  .opt-btn.is-correct .opt-key {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: #fff;
+  }
+
+  .opt-btn.is-wrong {
+    border-color: var(--err);
+    background: var(--err-bg);
+  }
+
+  .opt-btn.is-wrong .opt-key {
+    background: var(--err);
+    border-color: var(--err);
+    color: #fff;
+  }
+
+  /* 即時回饋框 */
+  .feedback-box {
+    margin-top: 20px;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .feedback-box.is-correct {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+  }
+
+  .feedback-box.is-wrong {
+    border-color: var(--err);
+    background: var(--err-bg);
+  }
+
+  .feedback-head {
+    font-weight: 700;
+    font-size: 0.9375rem;
+    margin-bottom: 6px;
+  }
+
+  .feedback-box.is-correct .feedback-head { color: var(--ok); }
+  .feedback-box.is-wrong .feedback-head { color: var(--err); }
+
+  .feedback-tip {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.7;
+  }
+
+  .feedback-detail {
+    margin-top: 6px;
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .quiz-next-wrap {
+    margin-top: 20px;
+    text-align: right;
+  }
+
+  @media (max-width: 560px) {
+    .quiz-next-wrap .quiz-action-btn { max-width: none; }
+  }
+
+  /* 結果頁 */
+  .result-score-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .result-score {
+    font-family: var(--serif);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .result-grade-pill {
+    font-size: 0.8125rem;
+    color: var(--muted);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 3px 10px;
+  }
+
+  .result-copy-box {
+    margin-top: 22px;
+    padding: 20px 22px;
+    background: var(--paper);
+    border-left: 3px solid var(--accent);
+  }
+
+  .result-copy-text {
+    font-family: var(--serif);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.8;
+    color: var(--ink);
+  }
+
+  .result-grade-note {
+    margin-top: 10px;
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* 六項能力燈號 */
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 22px;
+  }
+
+  @media (max-width: 640px) {
+    .skill-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .skill-pill {
+    border: 1px solid var(--line);
+    padding: 10px 8px;
+    text-align: center;
+    background: #fff;
+  }
+
+  .skill-pill-name {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .skill-pill-state {
+    margin-top: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .skill-pill.is-ok {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+  }
+  .skill-pill.is-ok .skill-pill-state { color: var(--ok); }
+
+  .skill-pill.is-weak {
+    border-color: var(--err);
+    background: var(--err-bg);
+  }
+  .skill-pill.is-weak .skill-pill-state { color: var(--err); }
+
+  /* CTA 區 */
+  .result-cta {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+  }
+
+  .result-cta-btns {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .result-cta-btns .btn {
+    padding: 13px 28px;
+  }
+
+  .result-sub-actions {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .retry-link {
+    display: inline-block;
+    text-decoration: none;
+    background: none;
+    border: none;
+    border-bottom: 1px solid var(--muted);
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    padding-bottom: 2px;
+    cursor: pointer;
+  }
+
+  .retry-link:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  /* 完整解析手風琴 */
+  .review-section {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+
+  .review-details summary {
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--ink);
+    font-size: 0.9375rem;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+
+  .review-details summary::-webkit-details-marker { display: none; }
+
+  .review-details summary::after {
+    content: "展開";
+    font-size: 0.8125rem;
+    color: var(--accent);
+  }
+
+  .review-details[open] summary::after {
+    content: "收合";
+  }
+
+  .review-list {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .review-item {
+    border: 1px solid var(--line);
+    padding: 16px;
+    background: #fff;
+  }
+
+  .review-item-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .review-item-title {
+    font-weight: 700;
+    font-size: 0.9375rem;
+    color: var(--ink);
+  }
+
+  .review-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+  }
+
+  .review-badge.is-ok { background: var(--ok-bg); color: var(--ok); }
+  .review-badge.is-weak { background: var(--err-bg); color: var(--err); }
+
+  .review-ans-line {
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .review-opts {
+    list-style: none;
+    font-size: 0.875rem;
+    line-height: 1.75;
+    color: var(--text);
+  }
+
+  .review-opts li {
+    padding: 2px 0;
+  }
+
+  .review-extra {
+    margin-top: 8px;
+    font-size: 0.8125rem;
+    color: var(--muted);
+    background: var(--paper);
+    padding: 8px 10px;
+  }
+
+  .is-hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- ============ 頁首導覽（沿用全站） ============ -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../">宇誠文理家教團</a>
+    <a class="header-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfV0DgDnflbURkFvsO0v_cIA_NW4LYOoRU7bpcnkXyn4XZO6g/viewform?usp=pp_url&amp;entry.1670616827=%E5%AE%98%E6%96%B9%E7%B6%B2%E7%AB%99" target="_blank" rel="noopener">免費預約試教</a>
+  </div>
+  <nav class="site-nav" aria-label="主選單">
+    <div class="container">
+      <ul class="nav-list">
+        <li><a href="../../">首頁</a></li>
+        <li><a href="../../teachers/">師資團隊</a></li>
+        <li><a href="../../courses/">課程與收費</a></li>
+        <li><a href="../../resources/">免費資源</a></li>
+        <li><a href="../../faq/">常見問題</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="quiz-wrap">
+    <div class="container container-narrow">
+
+      <!-- ============ 畫面 1：開始頁 ============ -->
+      <div class="quiz-card" id="screen-intro">
+        <p class="quiz-eyebrow">免費國文能力健檢・免登入</p>
+        <h1 class="quiz-title">6 題測出你會考國文卡在哪</h1>
+        <p class="quiz-lead">6 題都是 115 年會考原題，附全國答對率，看你跟多少考生錯在同一個地方。不用註冊，花 5 分鐘做完，立刻知道接下來該先補哪一塊。</p>
+
+        <div class="quiz-highlights">
+          <div class="quiz-hi-item">
+            <div class="quiz-hi-num">6 大能力</div>
+            <p class="quiz-hi-desc">字詞 2 題、白話與詩歌 2 題、文言文 2 題</p>
+          </div>
+          <div class="quiz-hi-item">
+            <div class="quiz-hi-num">即時提示</div>
+            <p class="quiz-hi-desc">選錯當下點出盲點，不只給標準答案</p>
+          </div>
+          <div class="quiz-hi-item">
+            <div class="quiz-hi-num">專屬診斷</div>
+            <p class="quiz-hi-desc">測完直接整理弱點與補強方向</p>
+          </div>
+        </div>
+
+        <div class="grade-block">
+          <p class="grade-label" id="grade-heading">先選你目前的年級</p>
+          <div class="grade-grid" role="radiogroup" aria-labelledby="grade-heading">
+            <button type="button" class="grade-btn" role="radio" aria-checked="false" data-grade="國一">國一</button>
+            <button type="button" class="grade-btn" role="radio" aria-checked="false" data-grade="國二">國二</button>
+            <button type="button" class="grade-btn" role="radio" aria-checked="false" data-grade="國三">國三</button>
+          </div>
+        </div>
+
+        <div class="quiz-start-area">
+          <button type="button" class="quiz-action-btn" id="btn-start" disabled>開始測驗</button>
+          <p class="quiz-note">完全免費・不需留個資即可看完整解析</p>
+        </div>
+      </div>
+
+      <!-- ============ 畫面 2：作答頁 ============ -->
+      <div class="quiz-card is-hidden" id="screen-quiz" aria-live="polite">
+        <div class="quiz-meta">
+          <span class="quiz-step" id="q-step">第 1 題 / 共 6 題</span>
+          <span class="quiz-tag" id="q-tag">字形辨識</span>
+        </div>
+        <div class="quiz-progress">
+          <div class="quiz-progress-fill" id="q-progress"></div>
+        </div>
+
+        <p class="q-ref" id="q-ref"></p>
+        <div class="q-passage is-hidden" id="q-passage"></div>
+        <p class="q-stem" id="q-stem"></p>
+
+        <div class="opt-list" id="opt-list"></div>
+
+        <div class="feedback-box is-hidden" id="feedback-box">
+          <p class="feedback-head" id="feedback-head"></p>
+          <p class="feedback-tip" id="feedback-tip"></p>
+          <p class="feedback-detail" id="feedback-detail"></p>
+        </div>
+
+        <div class="quiz-next-wrap is-hidden" id="next-wrap">
+          <button type="button" class="quiz-action-btn" id="btn-next">下一題</button>
+        </div>
+      </div>
+
+      <!-- ============ 畫面 3：結果頁 ============ -->
+      <div class="quiz-card is-hidden" id="screen-result">
+        <div class="result-score-row">
+          <div>
+            <p class="quiz-eyebrow">診斷結果</p>
+            <h2 class="result-score" id="result-score">答對 0 / 6 題</h2>
+          </div>
+          <span class="result-grade-pill" id="result-grade">國三</span>
+        </div>
+
+        <div class="result-copy-box">
+          <p class="result-copy-text" id="result-copy"></p>
+          <p class="result-grade-note is-hidden" id="result-grade-note"></p>
+        </div>
+
+        <div class="skill-grid" id="skill-grid"></div>
+
+        <div class="result-cta">
+          <div class="result-cta-btns">
+            <a class="btn btn-primary" id="cta-book" href="https://docs.google.com/forms/d/e/1FAIpQLSfV0DgDnflbURkFvsO0v_cIA_NW4LYOoRU7bpcnkXyn4XZO6g/viewform?usp=pp_url&amp;entry.1670616827=%E5%9C%8B%E6%96%87%E8%83%BD%E5%8A%9B%E6%B8%AC%E9%A9%97" target="_blank" rel="noopener">免費預約試教</a>
+            <a class="btn btn-outline" href="https://lin.ee/oPeCDkw" target="_blank" rel="noopener">加 LINE 免費諮詢</a>
+          </div>
+          <p class="quiz-note">先上課，後收費。試教免費，並附一次學習診斷諮詢。</p>
+          <div class="result-sub-actions">
+            <button type="button" class="retry-link" id="btn-retry">再測一次</button>
+            <a class="retry-link" href="../">再測另一科</a>
+          </div>
+        </div>
+
+        <div class="review-section">
+          <details class="review-details" id="review-details">
+            <summary>查看 6 題完整錯法解析</summary>
+            <div class="review-list" id="review-list"></div>
+            <p class="quiz-note">題目、答案與選答率出自心測中心《115 年國中教育會考國文科試題分析》；錯法解析為宇誠整理，非官方說明。</p>
+          </details>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<!-- ============ 頁尾（沿用全站） ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-brand">宇誠文理家教團｜孩子的專屬家教團隊</p>
+    <p>國中・高中全科一對一｜線上教學全台・雙北可實體</p>
+    <p class="footer-links"><a href="../../teachers/">師資團隊</a> ・ <a href="../../courses/">課程與收費</a> ・ <a href="../../resources/">免費資源</a> ・ <a href="../../faq/">常見問題</a> ・ <a href="../../articles/">學習專欄</a></p>
+    <p>LINE 官方帳號：@宇誠文理家教團（<a href="https://lin.ee/oPeCDkw" target="_blank" rel="noopener">加好友</a>）</p>
+    <p>Instagram：<a href="https://www.instagram.com/yuchengtutoring/" target="_blank" rel="noopener">@yuchengtutoring</a></p>
+    <p class="footer-since">創立於 2025 年</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var QUESTIONS = [
+    {
+      id: 1,
+      skill: "字形辨識",
+      ref: "115 年會考國文科第 6 題｜全體答對率 54.56%",
+      passageTitle: "",
+      passage: "",
+      stem: "下列文句，何者用字完全正確？",
+      answer: "D",
+      tip: "遇到成語先想意思，再決定用哪個字，不要只靠讀音。",
+      extraNote: "補充說明：正確寫法是「義無反顧」、「無名小卒」、「防不勝防」。",
+      options: [
+        { key: "A", text: "看朋友有難，他一無反顧出面幫忙", rate: "22.74", reason: "應為「義」無反顧，意思是為了道義勇往直前，不是「一」" },
+        { key: "B", text: "我只是區區一個無名小足，人微言輕", rate: "5.18", reason: "應為無名小「卒」，卒是士兵，「足」是腳" },
+        { key: "C", text: "各種詐騙手法層出不窮，令人防不慎防", rate: "17.43", reason: "應為防不「勝」防，意思是防備不完，和「謹慎」無關" },
+        { key: "D", text: "早上公車發生擦撞，幸好乘客都安然無恙", rate: "54.56", reason: "正確（恙是疾病、災禍，安然無恙就是平安無事）" }
+      ]
+    },
+    {
+      id: 2,
+      skill: "成語運用",
+      ref: "115 年會考國文科第 19 題｜全體答對率 50.07%",
+      passageTitle: "",
+      passage: "",
+      stem: "下列文句「」中的成語，何者使用最恰當？",
+      answer: "A",
+      tip: "別用字面猜成語。先說出它真正的意思，再放回句子裡檢查。",
+      extraNote: "補充說明：這題三個錯誤選項都是「字面看起來很合理」，但真正的意思對不上句子。",
+      options: [
+        { key: "A", text: "這篇作品文采出眾，「胸無點墨」的人是寫不出來的", rate: "50.07", reason: "正確（胸無點墨指人沒有學問，沒有學問的人寫不出好作品，語意通順）" },
+        { key: "B", text: "辛勤工作之餘也要適時休息，才能達到「休戚與共」", rate: "14.22", reason: "看到「休」就當成休息，其實是指彼此同甘共苦、禍福與共" },
+        { key: "C", text: "這兩個友好的國家交流往來頻繁，關係「間不容髮」", rate: "20.60", reason: "以為是關係緊密、沒有縫隙，其實多用來形容情勢非常危急" },
+        { key: "D", text: "他嚮往「瓜田李下」的鄉間生活，毫不猶豫搬離市區", rate: "15.01", reason: "以為是田園風光，其實是指容易引起嫌疑的場合" }
+      ]
+    },
+    {
+      id: 3,
+      skill: "白話閱讀",
+      ref: "115 年會考國文科第 15 題｜全體答對率 56.53%",
+      passageTitle: "",
+      passage: "「吉爾吉斯毛氈地毯色彩鮮豔，圖案多樣，製作技藝與知識通常由家族的年長婦女傳授，完成後可用上至少 30 年。年長者會在動工與結束時祈福，製作時需靠團隊合作：在年長婦女的監督下，由年輕婦女執行，男性則負責剃羊毛、幫忙壓製，最後拿去販賣。這不但是吉爾吉斯人最重要的工藝之一，也有助社群凝聚，創造認同感與文化延續性，因此獲得聯合國教科文組織認可為文化遺產。」",
+      stem: "根據本文，吉爾吉斯毛氈地毯有助社群凝聚、創造認同感與文化延續性的原因，<strong>最不可能</strong>是下列何者？",
+      answer: "A",
+      tip: "先圈出「最不可能」，再逐項問：這件事跟「人和人的連結」有關嗎？",
+      extraNote: "補充說明：題目問的是凝聚社群、延續文化的原因。分工合作、長輩教晚輩、一起祈福都是人與人的連結；「可以用 30 年」只是說成品耐用。",
+      options: [
+        { key: "A", text: "成品可以使用至少 30 年", rate: "56.53", reason: "正確（這是在說成品耐用，和社群凝聚、文化傳承沒有直接關係）" },
+        { key: "B", text: "需要團隊分工合作才能完成", rate: "5.43", reason: "分工合作能凝聚社群，是可能的原因，題目問的是「最不可能」" },
+        { key: "C", text: "由年長婦女教導年輕婦女製作", rate: "24.68", reason: "長輩把技藝傳給晚輩，正是文化延續，很可能是漏看了「最不可能」" },
+        { key: "D", text: "年長者會在動工與結束時祈福", rate: "13.26", reason: "祈福是共同的儀式，能創造認同感，是可能的原因" }
+      ]
+    },
+    {
+      id: 4,
+      skill: "詩歌理解",
+      ref: "115 年會考國文科第 9 題｜全體答對率 60.55%",
+      passageTitle: "",
+      passage: "「烘書之情何所似，有如老翁撫病子。心知元氣不可復，但求無死斯足矣。書燒之時又何其，有如慈父怒啼兒。恨死擲去不回顧，徐徐復自撫摩之。此情自痴還自笑，心血既乾轉煩惱。上壽八十能幾何，為爾多累何其多。」",
+      stem: "關於這首詩的說明，下列敘述何者最恰當？",
+      answer: "C",
+      tip: "先分清楚詩裡的比喻：誰是「病子」、誰是「老翁」，再看每一句在說誰。",
+      extraNote: "補充說明：詩人把書比作生病的孩子，把自己比作照顧孩子的父親。烘書時不小心燒到，氣得把書丟開，過一會兒又慢慢拿回來撫摸，寫的是捨不得。",
+      options: [
+        { key: "A", text: "「心知元氣不可復」指作者時日無多而焚書", rate: "12.30", reason: "「元氣不可復」說的是受損的書難以復原，不是作者的壽命；詩中是烘書，也不是焚書" },
+        { key: "B", text: "「恨死擲去不回顧」代表愛書之情至死不渝", rate: "20.31", reason: "看到「死」就想成至死不渝，這句其實是說氣極了，把書丟開不看" },
+        { key: "C", text: "「徐徐復自撫摩之」表達作者不忍書燒之情", rate: "60.55", reason: "正確（丟開之後又慢慢拿回來撫摸，寫出捨不得書被燒的心情）" },
+        { key: "D", text: "「上壽八十能幾何」意指書籍保存有其時限", rate: "6.69", reason: "「上壽八十」說的是人的壽命，感嘆人生有限，卻為書這麼勞累" }
+      ]
+    },
+    {
+      id: 5,
+      skill: "文言閱讀",
+      ref: "115 年會考國文科第 18 題｜全體答對率 48.70%",
+      passageTitle: "",
+      passage: "「子產相鄭，往見壺丘子林，與其弟子坐，必以年。夫居相於萬乘之國，而能捨之，謀志論行，而以心與人相索，其唯子產乎？故相鄭十八年，唯刑三人、殺二人，桃李之垂於行者，莫之援也。」<br><br>以年：依年齡就座<br>援：採摘",
+      stem: "關於文中子產的敘述，下列何者最恰當？",
+      answer: "D",
+      tip: "每個選項都要回到原文找證據，找不到的就刪掉，不要靠印象選。",
+      extraNote: "補充說明：子產當宰相，去見壺丘子林時，卻和其他弟子一樣依年齡入座，不拿宰相的身分壓人，用真心與人來往。後半段說他執政十八年，只處罰了三人、處死二人，路邊的桃李也沒有人去摘。",
+      options: [
+        { key: "A", text: "求才若渴，四處招募各國的賢士", rate: "9.60", reason: "文中是子產自己去拜訪壺丘子林，沒有提到招募人才" },
+        { key: "B", text: "認為教育乃治國根本，極力興學", rate: "19.34", reason: "看到「弟子」就想到辦學，但文中只說子產和弟子們同坐" },
+        { key: "C", text: "推行嚴刑峻法，令人民路不拾遺", rate: "22.16", reason: "「路不拾遺」有對到，但十八年只「刑三人、殺二人」，代表刑罰用得很少" },
+        { key: "D", text: "跳脫身分貴賤的框架，以誠待人", rate: "48.70", reason: "正確（身為宰相卻「必以年」入座，「以心與人相索」）" }
+      ]
+    },
+    {
+      id: 6,
+      skill: "文言字詞",
+      ref: "115 年會考國文科第 39 題｜全體答對率 51.53%",
+      passageTitle: "",
+      passage: "僮僕遂者，閩之海山人，至忠。吾妻劉孺人逝時，遂侵曉起，私市餺飥，漬茗跪進於靈次，拜不止。他僮笑之，遂怒曰：「我孝主母，弗類若不孝也！」嘗從余客荔城，過綿亭山，輿翻，遂咎輿夫曰：「明日再跌，當擇其平坦者，勿令碎吾主人輿中物也。」其愚如此。余來杭城，遂哭，將從余，余止之。後得家書，遂乃以今年五月十八日被疫死矣。嗚呼！吾聞南方多疫，勞者先死，是必吾家役之無方耳，傳之亦所以志余過也。<br>——改寫自林紓〈僮遂小傳〉<br><br>餺飥：湯餅",
+      stem: "根據本文，下列「」中的字何者當動詞使用？",
+      answer: "C",
+      tip: "看前後的字：前面是「我的、他的」多半是名詞；後面直接接地點，就可能是動詞。",
+      extraNote: "補充說明：「客荔城」的「客」是旅居、客居，後面直接接地名。「志余過」的動詞是「志」（記下），「余過」是「我的過錯」。",
+      options: [
+        { key: "A", text: "「至」忠", rate: "10.08", reason: "「至」是「非常、極」，用來修飾「忠」，是副詞" },
+        { key: "B", text: "弗類「若」不孝也", rate: "8.05", reason: "「若」是「你、你們」，是代詞，整句是「不像你們這樣不孝」" },
+        { key: "C", text: "嘗從余「客」荔城", rate: "51.53", reason: "正確（客居、旅居，名詞當動詞用）" },
+        { key: "D", text: "傳之亦所以志余「過」也", rate: "30.08", reason: "同一篇的「過綿亭山」是動詞，但這裡是「我的過錯」，是名詞" }
+      ]
+    }
+  ];
+
+  var SINGLE_RESULT_COPY = {
+    "字形辨識": "你卡在：字形辨識。成語會唸，寫的時候卻常被同音字騙。預約免費試教，讓老師幫你看。",
+    "成語運用": "你卡在：成語運用。常用字面猜成語的意思，放進句子就出錯。預約免費試教，讓老師幫你看。",
+    "白話閱讀": "你卡在：白話閱讀。文章看得懂，題目的問法卻容易漏看。預約免費試教，讓老師幫你看。",
+    "詩歌理解": "你卡在：詩歌理解。比喻對象沒分清楚，容易把詩句解讀錯。預約免費試教，讓老師幫你看。",
+    "文言閱讀": "你卡在：文言閱讀。常憑印象選答案，沒有回到原文找證據。預約免費試教，讓老師幫你看。",
+    "文言字詞": "你卡在：文言字詞。同一個字換了位置，詞性和意思就容易判斷錯。預約免費試教，讓老師幫你看。"
+  };
+
+  var ALL_CORRECT_COPY = "你六題全對！會考國文基礎很穩，想挑戰更難的題目嗎？預約免費試教，讓老師幫你看。";
+
+  var selectedGrade = "";
+  var currentIndex = 0;
+  var userAnswers = [];
+
+  var screenIntro = document.getElementById("screen-intro");
+  var screenQuiz = document.getElementById("screen-quiz");
+  var screenResult = document.getElementById("screen-result");
+
+  var gradeBtns = document.querySelectorAll(".grade-btn");
+  var btnStart = document.getElementById("btn-start");
+  var btnNext = document.getElementById("btn-next");
+  var btnRetry = document.getElementById("btn-retry");
+
+  var qStep = document.getElementById("q-step");
+  var qTag = document.getElementById("q-tag");
+  var qProgress = document.getElementById("q-progress");
+  var qRef = document.getElementById("q-ref");
+  var qPassage = document.getElementById("q-passage");
+  var qStem = document.getElementById("q-stem");
+  var optList = document.getElementById("opt-list");
+  var feedbackBox = document.getElementById("feedback-box");
+  var feedbackHead = document.getElementById("feedback-head");
+  var feedbackTip = document.getElementById("feedback-tip");
+  var feedbackDetail = document.getElementById("feedback-detail");
+  var nextWrap = document.getElementById("next-wrap");
+
+  var FORM_BASE_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfV0DgDnflbURkFvsO0v_cIA_NW4LYOoRU7bpcnkXyn4XZO6g/viewform?usp=pp_url";
+
+  var resultScore = document.getElementById("result-score");
+  var resultGrade = document.getElementById("result-grade");
+  var resultCopy = document.getElementById("result-copy");
+  var resultGradeNote = document.getElementById("result-grade-note");
+  var skillGrid = document.getElementById("skill-grid");
+  var ctaBook = document.getElementById("cta-book");
+  var reviewList = document.getElementById("review-list");
+  var reviewDetails = document.getElementById("review-details");
+
+  Array.prototype.forEach.call(gradeBtns, function (btn) {
+    btn.addEventListener("click", function () {
+      selectedGrade = btn.getAttribute("data-grade");
+      Array.prototype.forEach.call(gradeBtns, function (b) {
+        b.setAttribute("aria-checked", b === btn ? "true" : "false");
+      });
+      btnStart.disabled = false;
+    });
+  });
+
+  btnStart.addEventListener("click", function () {
+    if (typeof window.gtag === "function") window.gtag("event", "quiz_start", { quiz_subject: "chinese" });
+    currentIndex = 0;
+    userAnswers = [];
+    screenIntro.classList.add("is-hidden");
+    screenResult.classList.add("is-hidden");
+    screenQuiz.classList.remove("is-hidden");
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  btnNext.addEventListener("click", function () {
+    if (currentIndex < QUESTIONS.length - 1) {
+      currentIndex += 1;
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      renderResult();
+    }
+  });
+
+  btnRetry.addEventListener("click", function () {
+    currentIndex = 0;
+    userAnswers = [];
+    reviewDetails.removeAttribute("open");
+    screenResult.classList.add("is-hidden");
+    screenQuiz.classList.remove("is-hidden");
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  function renderQuestion() {
+    var q = QUESTIONS[currentIndex];
+    qStep.textContent = "第 " + (currentIndex + 1) + " 題 / 共 " + QUESTIONS.length + " 題";
+    qTag.textContent = q.skill;
+    qProgress.style.width = ((currentIndex + 1) / QUESTIONS.length * 100) + "%";
+    qRef.textContent = q.ref;
+
+    if (q.passage) {
+      qPassage.classList.remove("is-hidden");
+      qPassage.innerHTML = (q.passageTitle ? '<div class="q-passage-title">' + q.passageTitle + "</div>" : "") + q.passage;
+    } else {
+      qPassage.classList.add("is-hidden");
+      qPassage.innerHTML = "";
+    }
+
+    qStem.innerHTML = q.stem;
+    optList.innerHTML = "";
+
+    feedbackBox.classList.add("is-hidden");
+    feedbackBox.classList.remove("is-correct", "is-wrong");
+    nextWrap.classList.add("is-hidden");
+    btnNext.textContent = currentIndex === QUESTIONS.length - 1 ? "看診斷結果" : "下一題";
+
+    q.options.forEach(function (opt) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+      btn.setAttribute("data-key", opt.key);
+      btn.innerHTML = '<span class="opt-key">' + opt.key + '</span><span>' + opt.text + "</span>";
+      btn.addEventListener("click", function () {
+        handleChoice(opt.key);
+      });
+      optList.appendChild(btn);
+    });
+  }
+
+  function handleChoice(chosenKey) {
+    var q = QUESTIONS[currentIndex];
+    var isCorrect = chosenKey === q.answer;
+    userAnswers[currentIndex] = chosenKey;
+
+    var chosenOpt = q.options.filter(function (o) { return o.key === chosenKey; })[0];
+    var buttons = optList.querySelectorAll(".opt-btn");
+    Array.prototype.forEach.call(buttons, function (btn) {
+      var k = btn.getAttribute("data-key");
+      btn.disabled = true;
+      if (k === q.answer) btn.classList.add("is-correct");
+      if (k === chosenKey && !isCorrect) btn.classList.add("is-wrong");
+    });
+
+    feedbackBox.classList.remove("is-hidden");
+    feedbackBox.classList.add(isCorrect ? "is-correct" : "is-wrong");
+
+    if (isCorrect) {
+      feedbackHead.textContent = "答對了（答案：" + q.answer + "）";
+      feedbackTip.textContent = "這一題的「" + q.skill + "」觀念很穩。";
+      feedbackDetail.innerHTML = q.extraNote || "";
+    } else {
+      feedbackHead.textContent = "這題答錯了（正確答案：" + q.answer + "）";
+      feedbackTip.textContent = q.tip;
+      feedbackDetail.innerHTML = "你選的 (" + chosenKey + ")，全國有 " + chosenOpt.rate + "% 的考生也這樣選。常見錯法：" + chosenOpt.reason + (q.extraNote ? "｜" + q.extraNote : "");
+    }
+
+    nextWrap.classList.remove("is-hidden");
+  }
+
+  function renderResult() {
+    screenQuiz.classList.add("is-hidden");
+    screenResult.classList.remove("is-hidden");
+
+    var correctCount = 0;
+    var weakSkills = [];
+
+    skillGrid.innerHTML = "";
+    reviewList.innerHTML = "";
+
+    QUESTIONS.forEach(function (q, idx) {
+      var chosen = userAnswers[idx];
+      var ok = chosen === q.answer;
+      if (ok) {
+        correctCount += 1;
+      } else {
+        weakSkills.push(q.skill);
+      }
+
+      var pill = document.createElement("div");
+      pill.className = "skill-pill " + (ok ? "is-ok" : "is-weak");
+      pill.innerHTML = '<div class="skill-pill-name">' + q.skill + '</div><div class="skill-pill-state">' + (ok ? "穩健" : "待補強") + "</div>";
+      skillGrid.appendChild(pill);
+
+      var item = document.createElement("div");
+      item.className = "review-item";
+      var optHtml = q.options.map(function (o) {
+        var mark = o.key === q.answer ? "（正解）" : (o.key === chosen ? "（你的選擇）" : "");
+        return "<li><strong>" + o.key + "</strong> " + o.text + mark + "（" + o.rate + "% 選）— " + o.reason + "</li>";
+      }).join("");
+
+      item.innerHTML =
+        '<div class="review-item-head">' +
+          '<span class="review-item-title">第 ' + q.id + " 題｜" + q.skill + "</span>" +
+          '<span class="review-badge ' + (ok ? "is-ok" : "is-weak") + '">' + (ok ? "答對" : "答錯") + "</span>" +
+        "</div>" +
+        '<p class="review-ans-line">你的選擇：' + chosen + "｜正確答案：" + q.answer + "</p>" +
+        '<ul class="review-opts">' + optHtml + "</ul>" +
+        (q.extraNote ? '<p class="review-extra">' + q.extraNote + "</p>" : "");
+      reviewList.appendChild(item);
+    });
+
+    var gradeText = selectedGrade || "國中生";
+    resultScore.textContent = "答對 " + correctCount + " / " + QUESTIONS.length + " 題";
+    if (typeof window.gtag === "function") window.gtag("event", "quiz_complete", { quiz_subject: "chinese", score: correctCount });
+    resultGrade.textContent = gradeText;
+
+    if (weakSkills.length === 0) {
+      resultCopy.textContent = ALL_CORRECT_COPY;
+    } else if (weakSkills.length === 1) {
+      resultCopy.textContent = SINGLE_RESULT_COPY[weakSkills[0]];
+    } else {
+      resultCopy.textContent = "你卡在：" + weakSkills.join("、") + "。多處卡關，先釐清補強順序。預約免費試教，讓老師幫你看。";
+    }
+
+    var gradeNote = "";
+    if ((gradeText === "國一" || gradeText === "國二") && (weakSkills.indexOf("文言閱讀") !== -1 || weakSkills.indexOf("文言字詞") !== -1)) {
+      gradeNote = "這是國三會考的文言文難度，現在還讀不順很正常，先從課本裡的文言文練起。";
+    } else if (gradeText === "國三") {
+      gradeNote = "離會考只剩幾個月，弱點越早補越來得及。";
+    }
+
+    if (gradeNote) {
+      resultGradeNote.textContent = gradeNote;
+      resultGradeNote.classList.remove("is-hidden");
+    } else {
+      resultGradeNote.textContent = "";
+      resultGradeNote.classList.add("is-hidden");
+    }
+
+    var formPrefill = "國文能力測驗｜" + gradeText + "｜答對 " + correctCount + "/" + QUESTIONS.length + "｜弱點：" + (weakSkills.length ? weakSkills.join("、") : "無");
+    var formUrl = FORM_BASE_URL +
+      "&entry.1670616827=" + encodeURIComponent("官方網站") +
+      "&entry.2010676688=" + encodeURIComponent(gradeText) +
+      "&entry.498788554=" + encodeURIComponent("國文") +
+      "&entry.1890431458=" + encodeURIComponent(formPrefill);
+    ctaBook.setAttribute("href", formUrl);
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+})();
+</script>
+<script src="../../js/main.js"></script>
+</body>
+</html>
