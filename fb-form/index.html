@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>前往預約試教表單</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-68QYFS7PCG"></script>
+<script>
+  // 保留正確大小寫的 Google 表單 ID，來源預填「fb主頁」（並濾掉 fbclid）
+  const TARGET_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfV0DgDnflbURkFvsO0v_cIA_NW4LYOoRU7bpcnkXyn4XZO6g/viewform?usp=pp_url&entry.1670616827=fb%E4%B8%BB%E9%A0%81";
+  const params = new URLSearchParams(window.location.search);
+  const utmSource = params.get("utm_source") || "facebook";
+  const utmMedium = params.get("utm_medium") || "social";
+  const utmCampaign = params.get("utm_campaign") || "page";
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag("js", new Date());
+  gtag("config", "G-68QYFS7PCG", {
+    page_title: "FB 主頁報名表單轉址",
+    send_page_view: true
+  });
+
+  let redirected = false;
+  function go() {
+    if (redirected) return;
+    redirected = true;
+    // replace 而非 href：避免使用者按上一頁時又被彈回轉址頁
+    location.replace(TARGET_URL);
+  }
+
+  gtag("event", "form_click", {
+    source: utmSource,
+    medium: utmMedium,
+    campaign: utmCampaign,
+    prefill: "fb主頁",
+    transport_type: "beacon",
+    event_callback: go
+  });
+
+  // 避免廣告阻擋器或弱網導致卡畫面，最多等 350ms 就直接跳轉
+  setTimeout(go, 350);
+</script>
+<noscript>
+  <meta http-equiv="refresh" content="0; url=https://docs.google.com/forms/d/e/1FAIpQLSfV0DgDnflbURkFvsO0v_cIA_NW4LYOoRU7bpcnkXyn4XZO6g/viewform?usp=pp_url&amp;entry.1670616827=fb%E4%B8%BB%E9%A0%81">
+</noscript>
+<style>
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: #faf8f3;
+    color: #6e6a60;
+    text-align: center;
+    padding: 80px 24px;
+    line-height: 1.9;
+  }
+  a.btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 12px 24px;
+    background: #1d2d3f;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+  <p>正在前往預約試教表單……</p>
+  <p>若未自動跳轉，請點擊下方按鈕開啟：</p>
+  <p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfV0DgDnflbURkFvsO0v_cIA_NW4LYOoRU7bpcnkXyn4XZO6g/viewform?usp=pp_url&amp;entry.1670616827=fb%E4%B8%BB%E9%A0%81">前往報名表單</a></p>
+</body>
+</html>
